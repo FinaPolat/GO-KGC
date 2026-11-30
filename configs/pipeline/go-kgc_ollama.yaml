@@ -1,0 +1,17 @@
+# GO-KGC Q4_K_M on a local Ollama: the "modest hardware" setting (no GPU needed).
+# The model is pulled from Hugging Face on first use. For Q6_K / Q8_0, change the tag.
+#   python -m go_kgc.pipeline run my_docs/ --ontology my_ontology/ \
+#       --config configs/pipeline/go-kgc_ollama.yaml --out_dir my_kg
+api: ollama
+model: hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q4_K_M
+ollama_prompt_format: qwen3   # Qwen3's chat format with thinking off, exactly as vLLM fed the model
+num_ctx: 10240                # = vLLM's --max-model-len; Ollama's own default is too small
+max_tokens: 4096
+concurrency: 4                # Ollama answers OLLAMA_NUM_PARALLEL requests at a time
+window: 2
+stride: 1
+kb: dictionary
+dictionary: data/go-kgc/kb/entities.json
+top_k: 10
+seed: 13
+link_target: wikidata

@@ -1,0 +1,14 @@
+# Baseline: GPT-6-luna through the OpenAI API, with the same prompts, windows, KB and
+# candidates as GO-KGC. The key comes from the OPENAI_API_KEY environment variable.
+#   ... --config configs/pipeline/gpt-6-luna.yaml --out_dir kg_out_openai/test/gpt-6-luna_dictionary/1_Airport
+api: openai
+model: gpt-6-luna
+max_tokens: 4096
+concurrency: 8
+window: 2
+stride: 1
+kb: dictionary
+dictionary: data/go-kgc/kb/entities.json
+top_k: 10
+seed: 13
+link_target: wikidata

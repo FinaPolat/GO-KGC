@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Secrets
+.env
+*.token
+
+# Cluster logs and server registries
+slurm-*.out
+server_registry/
+*.log
+
+# Model files (released on Hugging Face)
+*.gguf
+*.safetensors
+*.bin
+ollama_build/
+hf_model/
+
+# Data, run outputs and results (released on Zenodo)
+data/
+kg_out*/
+results/
+*_cache/
+llm_cache.jsonl
+ollama_cache.jsonl

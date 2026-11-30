@@ -1,0 +1,14 @@
+# GO-KGC GGUF (Q8_0, Q6_K, Q4_K_M) on llama.cpp (serving/llamacpp/serve_gguf.sh, commit 7d9b931):
+# the setting of the paper's quantization results. llama.cpp speaks the same API as vLLM.
+#   ... --server_info server_registry/server_info_<JOB>.json \
+#       --config configs/pipeline/go-kgc_llamacpp.yaml
+api: vllm
+max_tokens: 4096
+concurrency: 16           # = the server's PARALLEL slots
+window: 2
+stride: 1
+kb: dictionary
+dictionary: data/go-kgc/kb/entities.json
+top_k: 10
+seed: 13
+link_target: wikidata

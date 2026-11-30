@@ -1,0 +1,17 @@
+# GO-KGC, full precision on vLLM: the setting of the paper's main results.
+# Also used for Qwen3-8B (base model) and the ablation models: only the server differs.
+#   python -m go_kgc.pipeline run data/go-kgc/documents/test/docs/1_Airport \
+#       --ontology data/go-kgc/documents/test/ontologies/1_Airport \
+#       --server_info server_registry/server_info_<JOB>.json \
+#       --config configs/pipeline/go-kgc.yaml --out_dir kg_out/test/1_Airport
+# Two models (extraction-only + linking-only): add --linking_server_info <linker's file>.
+api: vllm
+max_tokens: 4096
+concurrency: 24
+window: 2                 # sentences per window
+stride: 1                 # sentences the window moves; every sentence is read twice
+kb: dictionary            # closed KB: the dataset's 96,715 candidate pages, BM25 retrieval
+dictionary: data/go-kgc/kb/entities.json
+top_k: 10                 # candidates shown to the linker
+seed: 13                  # candidate shuffle, per mention, as in training
+link_target: wikidata     # entity IRIs in kg.ttl; DBpedia and Wikipedia IRIs as owl:sameAs

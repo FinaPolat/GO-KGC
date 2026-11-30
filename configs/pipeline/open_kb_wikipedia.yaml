@@ -1,0 +1,13 @@
+# Open KB: candidates from the live Wikipedia API (all of English Wikipedia), searched and
+# described as for the linking training data. Needs network; set a real contact address.
+# Compare with go-kgc.yaml (closed KB) to show how much the closed KB eases retrieval.
+api: vllm
+max_tokens: 4096
+concurrency: 24
+window: 2
+stride: 1
+kb: wikipedia
+user_agent: "GO-KGC/1.0 (contact: you@example.org)"
+top_k: 10
+seed: 13
+link_target: wikidata
