@@ -1,0 +1,111 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:aircraftFighter rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+dbo:aircraftHelicopter rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+dbo:battle rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Event .
+
+dbo:capital rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:ceremonialCounty rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:chief rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:city rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:class rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:country rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:countySeat rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:currency rdfs:domain dbo:Place ;
+    rdfs:range dbo:Currency .
+
+dbo:demonym rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:division rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:Species .
+
+dbo:foundingYear rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:gYear .
+
+dbo:headquarter rdfs:domain dbo:Organisation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:hubAirport rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:ArchitecturalStructure .
+
+dbo:iataLocationIdentifier rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+dbo:icaoLocationIdentifier rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+dbo:isPartOf rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:jurisdiction rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:language rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:largestCity rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:leader rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:leaderParty rdfs:domain dbo:Place ;
+    rdfs:range dbo:Organisation .
+
+dbo:leaderTitle rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:location rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Organisation ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:locationIdentifier rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+dbo:mayor rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+dbo:officialLanguage rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:order rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:owner rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Place .
+
+dbo:runwayLength rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+<https://HeraclesWang.github.io/OSKGC/1_Airport/constraints> a owl:Ontology ;
+    rdfs:comment "OSKGC usage constraints on DBpedia terms (domains, ranges and class edges that DBpedia itself does not state)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/1_Airport> .
+
