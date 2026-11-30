@@ -1,0 +1,13 @@
+# Training environment (GPU, CUDA 13.0): the versions of the released GO-KGC run
+# (Qwen3-8B-GO-KGC-sft-joint, slurm log of job 29431820). Install into its own
+# environment, not the one of the go-kgc package:
+#   uv venv --python 3.12 .venv-train && source .venv-train/bin/activate
+#   uv pip install -r training/requirements.txt --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple
+torch==2.12.1
+transformers==5.12.1
+trl==1.6.0
+peft==0.19.1
+accelerate==1.14.0
+datasets==5.0.0
+huggingface-hub==1.20.1
+tensorboard

@@ -1,0 +1,27 @@
+# accelerate config for LoRA SFT with FSDP on one node, for any Qwen3 size (8B/14B/32B).
+# Use:  accelerate launch --config_file training/fsdp_4gpu.yaml --num_processes <GPUs> training/train_sft.py ...
+# run_sft_joint_fsdp.sh passes --num_processes from the job's GPU count, which overrides the
+# num_processes below, so the file needs no change for 2 or 4 GPUs. With 1 GPU the job script
+# does not use this file. If a model does not fit, set fsdp_offload_params: true (much slower).
+compute_environment: LOCAL_MACHINE
+distributed_type: FSDP
+mixed_precision: bf16
+num_machines: 1
+num_processes: 4
+machine_rank: 0
+main_training_function: main
+rdzv_backend: static
+same_network: true
+use_cpu: false
+fsdp_config:
+  fsdp_version: 1
+  fsdp_sharding_strategy: FULL_SHARD          # split weights, gradients and optimizer state over the GPUs
+  fsdp_auto_wrap_policy: TRANSFORMER_BASED_WRAP   # replaced by PEFT's policy in train_sft.py
+  fsdp_backward_prefetch: BACKWARD_PRE
+  fsdp_forward_prefetch: false
+  fsdp_offload_params: false
+  fsdp_state_dict_type: SHARDED_STATE_DICT    # step checkpoints: adapter only, saved per process
+  fsdp_cpu_ram_efficient_loading: true        # only process 0 reads the weights into CPU RAM ...
+  fsdp_sync_module_states: true               # ... and sends them to the others
+  fsdp_use_orig_params: false                 # as in PEFT's FSDP examples (with its wrap policy)
+  fsdp_activation_checkpointing: false        # checkpointing is done by gradient_checkpointing in train_sft.py
