@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "go-kgc"
+version = "0.1.0"
+description = "Grounded, ontology-based knowledge graph construction with small, locally deployable language models"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "University of Amsterdam (UvA)" }]
+dependencies = [
+    "rdflib",
+    "aiohttp",
+    "requests",
+    "bm25s",
+    "numpy",
+    "nltk>=3.9",
+    "pyyaml",
+]
+
+# The core package needs no GPU, PyTorch or vLLM: it talks to a model server over HTTP
+# (Ollama, llama.cpp, vLLM or an OpenAI-compatible API). The GPU environments for
+# training and vLLM serving have their own pinned requirements files
+# (training/requirements.txt, serving/vllm/requirements.txt).
+[project.optional-dependencies]
+eval = ["unidecode", "python-dateutil"]
+app = ["gradio"]
+check-template = ["transformers"]   # python -m go_kgc.ollama_client check_template <model_dir>
+dev = ["pytest", "unidecode", "python-dateutil"]
+
+[project.scripts]
+go-kgc = "go_kgc.pipeline:main"
+
+[tool.setuptools]
+packages = ["go_kgc"]
