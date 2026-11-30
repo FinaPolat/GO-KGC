@@ -1,6 +1,7 @@
 # GO-KGC
 
-**Grounded, Ontology-based Knowledge Graph Construction with large and small, locally deployable language models.**
+**Grounded, ontology-based knowledge graph construction with large and small, locally deployable
+language models.**
 
 GO-KGC builds an RDF knowledge graph from text under a given ontology, using one fine-tuned
 8B model (Qwen3-8B) that runs locally, on a GPU server or, quantized to 4 bits, on a laptop
@@ -14,12 +15,12 @@ without a GPU.
 
 | Resource | Where | Licence |
 |---|---|---|
-| Pipeline, apps, evaluation, training, dataset construction (this repository) | `https://github.com/FinaPolat/GO-KGC` | Apache-2.0 |
-| GO-KGC dataset: 10,171 texts with grounded triples, DBpedia-aligned ontologies, entity links, KB, prompts, annotation record | Zenodo, `10.5281/zenodo.24691470` | CC BY-NC-SA 4.0 (Wikipedia text CC BY-SA 4.0) |
+| Pipeline, apps, evaluation, training, dataset construction (this repository) | [https://github.com/FinaPolat/GO-KGC](https://github.com/FinaPolat/GO-KGC) | Apache-2.0 |
+| GO-KGC dataset: 10,171 texts with grounded triples, DBpedia-aligned ontologies, entity links, KB, prompts, annotation record | Zenodo, [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470) | CC BY-NC-SA 4.0 (Wikipedia text CC BY-SA 4.0) |
 | Model, full precision | [FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1) | see the model card |
 | Model, GGUF (Q8_0, Q6_K, Q4_K_M) | [FinaPolat/Qwen3-8B-GO-KGC-joint-gguf](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf) | see the model card |
 
-**Contents**
+**Contents:**
 [1. Quick installation](#1-quick-installation) ·
 [2. The apps](#2-the-apps) ·
 [3. The pipeline with a model server](#3-the-pipeline-with-a-model-server) ·
@@ -70,11 +71,11 @@ model version takes.
 The experiments, training, evaluation and the dataset rebuild read the dataset from
 `data/go-kgc/` in the repository folder. The apps and the demo run without it.
 
-**1. Download** `GO-KGC-dataset-v1.0.zip` (97 MB) from Zenodo, `<ZENODO DOI>`, in the
+**1. Download** `GO-KGC-dataset-v1.0.zip` (97 MB) from Zenodo, [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470), in the
 browser or with:
 
 ```bash
-wget -O GO-KGC-dataset-v1.0.zip "https://zenodo.org/records/<RECORD ID>/files/GO-KGC-dataset-v1.0.zip?download=1"
+wget -O GO-KGC-dataset-v1.0.zip "https://zenodo.org/records/24691470/files/GO-KGC-dataset-v1.0.zip?download=1"
 ```
 
 **2. Unpack it into `data/go-kgc/`** (the zip holds one folder, `GO-KGC-dataset-v1.0/`,
@@ -215,7 +216,7 @@ Details:
   requests for 14B and 32B models;
 - [docs/ollama.md](docs/ollama.md): what the Ollama backend keeps the same as vLLM;
 - [configs/README.md](configs/README.md): the config and model server of every experiment
-  in the paper (GO-KGC, base model, ablations, quantized models, GPT baseline, open KB).
+  in our experiments (GO-KGC, base model, ablations, quantized models, GPT baseline, open KB).
 
 ## 4. Rebuilding the dataset
 
@@ -391,7 +392,16 @@ see their cards.
 
 ## Citation
 
+If you use the code, the models or the dataset, please cite the software and the dataset:
+
 ```bibtex
+@software{polat2026gokgc,
+  title     = {{GO-KGC}: grounded, ontology-based knowledge graph construction},
+  author    = {Polat, Fina and Tiddi, Ilaria and Groth, Paul},
+  url       = {https://github.com/FinaPolat/GO-KGC},
+  year      = {2026}
+}
+
 @dataset{polat2026gokgc_data,
   title     = {{GO-KGC} dataset},
   author    = {Polat, Fina and Tiddi, Ilaria and Groth, Paul},
