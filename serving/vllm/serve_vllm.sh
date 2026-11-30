@@ -13,19 +13,22 @@
 ##SBATCH --mail-user=you@example.org     # remove one # to get job e-mails
 
 # -------------------------
-# Usage: sbatch serve_vllm.slurm <hf_model> [port] [served_name]
+# Usage (from the repository root): sbatch serving/vllm/serve_vllm.sh <hf_model> [port] [served_name]
 #
-#   <hf_model>     e.g. FinaPolat/Qwen3-8B-GO-KGC-sft-epoch1
+#   <hf_model>     e.g. FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1 (the paper's GO-KGC model)
 #   [port]         default 8000; use different ports to serve several models at once
 #   [served_name]  name clients must send in the "model" field; default <hf_model>
 #
-# Example (both epochs at once):
-#   sbatch serve_vllm.slurm FinaPolat/Qwen3-8B-GO-KGC-sft-epoch1 8001
-#   sbatch serve_vllm.slurm FinaPolat/Qwen3-8B-GO-KGC-sft-epoch2 8002
+# Example (two models at once, e.g. the extraction-only and linking-only ablation models):
+#   sbatch serving/vllm/serve_vllm.sh <extraction model> 8001
+#   sbatch serving/vllm/serve_vllm.sh <linking model> 8002
 #
 # Writes $REGISTRY_DIR/server_info_<JOB_ID>.json with node, port and model name;
-# batch_client_inference.slurm reads it. Submit both jobs from the same folder,
-# or set REGISTRY_DIR for both.
+# scripts/slurm/run_gokgc.sh and evaluation/component/batch_client_inference.sh read it.
+# Submit both jobs from the same folder, or set REGISTRY_DIR for both.
+#
+# The Python environment with vLLM (serving/vllm/requirements.txt):
+#   VLLM_ENV=/path/to/venv sbatch ...   (default: $HOME/.oskgc_vllm_new)
 # -------------------------
 
 MODEL=${1:-}
@@ -33,7 +36,7 @@ PORT=${2:-8000}
 SERVED_NAME=${3:-$MODEL}
 
 if [ -z "$MODEL" ]; then
-  echo "Usage: sbatch serve_vllm.slurm <hf_model> [port] [served_name]"
+  echo "Usage: sbatch serving/vllm/serve_vllm.sh <hf_model> [port] [served_name]"
   exit 1
 fi
 
@@ -47,7 +50,8 @@ module load CUDA/12.8.0
 module load cuDNN/9.10.1.4-CUDA-12.8.0
 
 #manage environment
-source $HOME/.oskgc_vllm_new/bin/activate
+VLLM_ENV=${VLLM_ENV:-$HOME/.oskgc_vllm_new}
+source "$VLLM_ENV/bin/activate"
 
 uv pip list | grep -iE "torch|transformers|trl|peft|accelerate|datasets|huggingface"
 python -c "import torch; print('torch build:', torch.__version__, '| cuda:', torch.version.cuda)"
@@ -79,13 +83,22 @@ mkdir -p "$REGISTRY_DIR"
 echo "{\"job_id\":\"$JOB_ID\",\"node\":\"$NODE\",\"port\":$PORT,\"model\":\"$MODEL\",\"served_model_name\":\"$SERVED_NAME\"}" > "$REGISTER_FILE"
 echo "Server info written to $REGISTER_FILE"
 
-# --max-model-len 8192: prompts are at most ~2.5k tokens and outputs are capped at
-# 4,096 by the client, so 8k is enough and leaves more GPU memory for KV cache
-# (= more requests in parallel) than the previous 20,000.
+# --max-model-len 10240: prompts are at most ~2.5k tokens and outputs are capped at
+# 4,096 by the client; the same context as the Ollama and llama.cpp runs (num_ctx 10240).
+# --tensor-parallel-size: the job's GPUs, so larger models are spread over them
+#   (Qwen3-14B fits on one A100 40 GB; Qwen3-32B needs 2: sbatch --gpus-per-node=2 ...).
+#   TP can be set by hand; otherwise it is the number of GPUs this job can see.
+NGPU=$(nvidia-smi -L 2>/dev/null | grep -c "^GPU")
+TP=${TP:-${NGPU:-${SLURM_GPUS_ON_NODE:-1}}}
+[ "$TP" -ge 1 ] 2>/dev/null || TP=1
+echo "GPUs: $TP (tensor parallel)"
+case "$MODEL" in
+  *32B*) [ "$TP" -lt 2 ] && echo "WARNING: a 32B model in bf16 (~64 GB) does not fit on one 40 GB A100; submit with --gpus-per-node=2" ;;
+esac
 python -m vllm.entrypoints.openai.api_server \
   --model "$MODEL" \
   --served-model-name "$SERVED_NAME" \
-  --tensor-parallel-size 1 \
+  --tensor-parallel-size "$TP" \
   --dtype bfloat16 \
   --max-model-len 10240 \
   --gpu-memory-utilization 0.9 \
