@@ -30,3 +30,4 @@ results/
 *_cache/
 llm_cache.jsonl
 ollama_cache.jsonl
+sft_checkpoints/
