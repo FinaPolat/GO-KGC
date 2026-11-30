@@ -1,7 +1,6 @@
 # GO-KGC
 
-**Grounded, ontology-based knowledge graph construction with small, locally deployable
-language models.**
+**Grounded, Ontology-based Knowledge Graph Construction with large and small, locally deployable language models.**
 
 GO-KGC builds an RDF knowledge graph from text under a given ontology, using one fine-tuned
 8B model (Qwen3-8B) that runs locally, on a GPU server or, quantized to 4 bits, on a laptop
@@ -15,12 +14,12 @@ without a GPU.
 
 | Resource | Where | Licence |
 |---|---|---|
-| Pipeline, apps, evaluation, training, dataset construction (this repository) | `<GITHUB URL>` | Apache-2.0 |
-| GO-KGC dataset: 10,171 texts with grounded triples, DBpedia-aligned ontologies, entity links, KB, prompts, annotation record | Zenodo, `<ZENODO DOI>` | CC BY-NC-SA 4.0 (Wikipedia text CC BY-SA 4.0) |
+| Pipeline, apps, evaluation, training, dataset construction (this repository) | `https://github.com/FinaPolat/GO-KGC` | Apache-2.0 |
+| GO-KGC dataset: 10,171 texts with grounded triples, DBpedia-aligned ontologies, entity links, KB, prompts, annotation record | Zenodo, `10.5281/zenodo.24691470` | CC BY-NC-SA 4.0 (Wikipedia text CC BY-SA 4.0) |
 | Model, full precision | [FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1) | see the model card |
 | Model, GGUF (Q8_0, Q6_K, Q4_K_M) | [FinaPolat/Qwen3-8B-GO-KGC-joint-gguf](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf) | see the model card |
 
-**Contents:**
+**Contents**
 [1. Quick installation](#1-quick-installation) ·
 [2. The apps](#2-the-apps) ·
 [3. The pipeline with a model server](#3-the-pipeline-with-a-model-server) ·
@@ -55,7 +54,7 @@ is [Ollama](https://ollama.com/download) (CPU or any GPU); on a GPU server, vLLM
 llama.cpp. With Python 3.10 or later:
 
 ```bash
-git clone <GITHUB URL> GO-KGC && cd GO-KGC
+git clone https://github.com/FinaPolat/GO-KGC GO-KGC && cd GO-KGC
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[app,eval]"                           # the pipeline, the apps and the evaluation
 python -m nltk.downloader punkt_tab
@@ -66,12 +65,56 @@ the evaluation. Training, vLLM and quantization have their own GPU environments:
 [docs/installation.md](docs/installation.md) lists what each use needs, with the memory each
 model version takes.
 
-**The dataset** (for the experiments, training and evaluation; the apps run without it):
-download it from Zenodo (`<ZENODO DOI>`) and unpack it into `data/go-kgc/`:
+### The dataset
+
+The experiments, training, evaluation and the dataset rebuild read the dataset from
+`data/go-kgc/` in the repository folder. The apps and the demo run without it.
+
+**1. Download** `GO-KGC-dataset-v1.0.zip` (97 MB) from Zenodo, `<ZENODO DOI>`, in the
+browser or with:
 
 ```bash
-unzip GO-KGC-dataset-v1.0.zip && mkdir -p data && mv GO-KGC-dataset-v1.0 data/go-kgc
-cd data/go-kgc && sha256sum -c SHA256SUMS --quiet && cd ../..     # prints nothing if complete
+wget -O GO-KGC-dataset-v1.0.zip "https://zenodo.org/records/<RECORD ID>/files/GO-KGC-dataset-v1.0.zip?download=1"
+```
+
+**2. Unpack it into `data/go-kgc/`** (the zip holds one folder, `GO-KGC-dataset-v1.0/`,
+which becomes `data/go-kgc/`), and check that it is complete:
+
+```bash
+unzip -q GO-KGC-dataset-v1.0.zip
+mkdir -p data && mv GO-KGC-dataset-v1.0 data/go-kgc
+(cd data/go-kgc && sha256sum -c SHA256SUMS --quiet) && echo "dataset complete"
+```
+
+If the data lives elsewhere (e.g. on a scratch disk), a link works too:
+`mkdir -p data && ln -s /path/to/GO-KGC-dataset-v1.0 data/go-kgc`.
+
+**3. Only to rebuild the dataset** (section 4): the DBpedia ontology, which is not
+redistributed, goes next to it:
+
+```bash
+wget -O data/dbo.ttl https://raw.githubusercontent.com/dbpedia/ontology-tracker/master/databus/dbpedia/ontology/dbo-snapshots/dbo-snapshots.ttl
+```
+
+The repository then looks like this (`data/` and `build/` are in `.gitignore`):
+
+```
+GO-KGC/
+├── go_kgc/  apps/  configs/  docs/  training/  evaluation/  ...
+├── data/
+│   ├── go-kgc/                 the dataset
+│   │   ├── README.md           the dataset card: contents, format, licences
+│   │   ├── data/               train / dev / test.jsonl: texts, ontology, grounded triples, entities
+│   │   ├── documents/          dev/, test/, train/: the pipeline's input documents and ontologies
+│   │   ├── ontology/           classes/, relations/ (DBpedia-aligned), alignments/, hierarchy.xml
+│   │   ├── prompts/            extraction/ and linking/ training and evaluation prompts
+│   │   ├── kb/entities.json    the closed knowledge base
+│   │   ├── candidates/         the top-50 linking candidates per mention
+│   │   ├── annotation/         the stored LLM, Wikipedia and human steps
+│   │   ├── sources/oskgc/      the OSKGC sources (CC BY-NC-SA 4.0)
+│   │   └── reports/  SHA256SUMS  MANIFEST.json  croissant.json  CITATION.cff  LICENSE
+│   └── dbo.ttl                 only for the rebuild
+└── build/                      written by the rebuild (section 4)
 ```
 
 All commands below run from the repository root.
@@ -349,12 +392,13 @@ see their cards.
 ## Citation
 
 ```bibtex
-@inproceedings{polat2027gokgc,
-  title     = {{GO-KGC}: Grounded, Ontology-based Knowledge Graph Construction with Small, Locally Deployable Language Models},
+@dataset{polat2026gokgc_data,
+  title     = {{GO-KGC} dataset},
   author    = {Polat, Fina and Tiddi, Ilaria and Groth, Paul},
-  booktitle = {},
-  note      = {},
-  year      = {2027}
+  version   = {1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24691470},
+  year      = {2026}
 }
 ```
 
