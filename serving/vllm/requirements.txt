@@ -1,0 +1,8 @@
+# Full-precision serving with vLLM (GPU): the versions of the reported runs (vLLM engine
+# v0.27.1, torch 2.13.0+cu130, transformers 5.16.1). vLLM pins its own torch, so give it
+# its own environment:
+#   uv venv --python 3.12 .venv-vllm && source .venv-vllm/bin/activate
+#   uv pip install -r serving/vllm/requirements.txt
+vllm==0.27.1
+transformers==5.16.1
+huggingface-hub==1.30.0
