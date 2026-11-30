@@ -1,0 +1,25 @@
+# Class corrections, applied to every category ontology and to the hierarchy before the alignment.
+#   parent <Class> <NewParent>   replace the class's parent(s) with <NewParent>
+#   local  <Class>               a dbo: class used with another meaning becomes a local class
+# Every change is listed in corrections_report.md.
+
+# subClassOf edges that DBpedia does not have: use DBpedia's parent
+parent Architect  Person        # was Scientist
+parent Economist  Person        # was Scientist
+parent Hospital   Building      # was Organisation
+parent Project    UnitOfWork    # was Work
+
+# dbo:Family is a family of people; the data uses it for the plant rank (Poaceae)
+local  Family
+
+# Domains / ranges that the two parent fixes above made inconsistent with the gold data
+# (build_datapoints.py report: 4 domain and 14 range violations, all Hospital or ResearchProject).
+#   domain <relation> <Class> [...]   replace the domain (several classes -> owl:unionOf)
+#   range  <relation> <Class> [...]   replace the range
+domain bedCount   Hospital                          # was Organisation; DBpedia: Hospital
+range  deathPlace Place ArchitecturalStructure      # was Organisation | Place; like birthPlace
+range  discoverer Person Place Work Project         # was Person | Place | Work; ResearchProject is a Project
+
+# Classes the data uses but a category ontology does not declare
+#   add <Class> <Parent> [<category> ...]   new local class under <Parent> (all categories if none named)
+add AthleticFunction PersonFunction 1_Athlete   # 4 triples in 1_Athlete; the hierarchy has it under PersonFunction

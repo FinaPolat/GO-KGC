@@ -1,0 +1,55 @@
+# Relations whose values are names, codes, titles or numbers-as-labels, not entities.
+# One relation name per line (rdfs:label or local name); everything after '#' is a comment.
+# Used by align_ontology.py --literal_relations: these become owl:DatatypeProperty with
+# rdfs:range xsd:string, and build_datapoints.py then writes their objects as literals.
+# STARTER LIST - review it: add what your annotation shows, remove what you disagree with.
+
+# names
+runwayName
+nativeName
+longName                  # text-valued in DBpedia (dbo:longName)
+alternativeName           # text-valued in DBpedia (dbo:alternativeName)
+
+# codes / identifiers
+iataLocationIdentifier
+icaoLocationIdentifier
+locationIdentifier
+
+# titles / descriptions that DBpedia models as text
+leaderTitle               # text-valued in DBpedia (dbo:leaderTitle)
+demonym                   # text-valued in DBpedia (dbo:demonym); "Tejano" as a word, not a people
+background                # text-valued in DBpedia (dbo:background), e.g. "solo_singer"
+
+# Added after the full run (alignment_report.md, "Kind mismatch"): DBpedia defines all of
+# these as text-valued, and their values are codes, names or titles (66 entries in 21
+# relations: these 16 plus the 5 kept as they are, below).
+# codes
+areaCode
+postalCode
+imdbId
+cosparId                  # e.g. 2005-040A
+gridReference
+# names
+birthName
+formerName                # e.g. asteroid designations such as 1928_PC
+latinName
+abbreviation
+# titles and text
+title
+chairmanTitle
+office                    # e.g. Member of the Connecticut Senate from the 26th District
+address                   # e.g. 101 Ukrop Way
+transmission              # e.g. 5-speed manual
+status
+fate
+
+# NOT text-valued, on purpose:
+#   representative, course  same name as a dbo: property with another meaning (DBpedia:
+#                           a number); OSKGC means a person / a meal course -> stay local
+#   cuisine, mascot, certification  decide after the entity-link review
+
+# Added after the entity-link review (apply's relation summary). No dbo: counterpart (only
+# dbp: infobox properties); a code or a name by definition:
+codenCode                 # journal CODEN codes, e.g. AAIDBI (20 of 20 objects marked string)
+nickname                  # 16 of 19 entity objects marked string
+fullName                  # a name, even when it equals a page title (11 marked string, 65 linked)

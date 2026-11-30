@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it and the paper below."
+type: dataset
+title: "GO-KGC dataset"
+version: "1.0"
+doi: "<ZENODO DOI>"
+license: CC-BY-NC-SA-4.0
+authors:
+  - family-names: Polat
+    given-names: Fina
+    affiliation: University of Amsterdam
+    email: f.yilmazpolat@uva.nl
+  - family-names: Tiddi
+    given-names: Ilaria
+    affiliation: Vrije Universiteit Amsterdam
+  - family-names: Groth
+    given-names: Paul
+    affiliation: University of Amsterdam
+keywords:
+  - knowledge graph construction
+  - ontology-based information extraction
+  - entity linking
+  - grounding
+  - DBpedia
+  - Wikidata
+preferred-citation:
+  type: conference-paper
+  title: "GO-KGC: Grounded, Ontology-based Knowledge Graph Construction with Small, Locally Deployable Language Models"
+  authors:
+    - family-names: Polat
+      given-names: Fina
+    - family-names: Tiddi
+      given-names: Ilaria
+    - family-names: Groth
+      given-names: Paul
+  conference:
+    name: "Extended Semantic Web Conference (ESWC 2027)"
+  year: 2027
+  notes: "Submitted"
+references:
+  - type: data
+    title: "OSKGC: A benchmark for Ontology Schema-based Knowledge Graph Construction from Text"
+    authors:
+      - family-names: Wang
+        given-names: Dali
+      - family-names: Iwaihara
+        given-names: Mizuho
+    year: 2025
+    doi: "10.5281/zenodo.15297020"

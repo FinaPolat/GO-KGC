@@ -1,0 +1,13 @@
+[
+  {"index": "3_Politician_train_148", "op": "set_grounding", "triplet": 2, "role": "object",
+   "anchor": {"anchor_text": "Polish", "anchor_type": "entity", "span": [[94, 100]]},
+   "reason": "Adam Koc nationality Poland was grounded on the first 'Polish' (55-61), which is the language of 'Poland, where Polish is the language'; its own occurrence is 'of Polish nationality' (94-100)."},
+  {"index": "3_Politician_train_162", "op": "set_grounding", "triplet": 1, "role": "object",
+   "anchor": {"anchor_text": "Spanish", "anchor_type": "entity", "span": [[101, 108]]},
+   "reason": "Abel Caballero nationality Spain was grounded on 'The Spanish language' (4-11); its own occurrence is 'Abel Caballero is Spanish' (101-108)."},
+  {"index": "3_Politician_train_162", "op": "set_grounding", "triplet": 1, "role": "relation",
+   "anchor": {"anchor_text": "is", "anchor_type": "relation", "span": [[98, 100]]},
+   "reason": "The same triplet's relation was grounded on the 'is' of 'Spanish language is spoken' (21-23) instead of 'Abel Caballero is Spanish' (98-100)."},
+  {"index": "3_WrittenWork_dev_24", "op": "delete_triplet", "triplet": 0,
+   "reason": "AIDS academicDiscipline HIV: the text names only 'HIV/AIDS', which grounds the gold triple AIDS academicDiscipline HIV/AIDS; HIV cannot be grounded on its own."}
+]
