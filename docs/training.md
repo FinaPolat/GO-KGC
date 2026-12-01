@@ -35,8 +35,18 @@ Prompts and gold completions come from `compile_extraction_prompts.py`
 
 The job scripts copy the repository to the node and run the training scripts from its
 `training/` folder. The prompts come from the dataset release in `data/go-kgc/prompts/`
-(extraction: `extraction/<split>.jsonl`; linking: `linking/train_sampled.jsonl` for
-training, `linking/dev.jsonl` or `dev_sampled.jsonl` for validation). The extraction
+(extraction: `extraction/<split>.jsonl`, all rows; linking: the sampled files, as for the
+released models). The linking sample is much smaller than the full files on purpose:
+
+| File | Rows | Used for |
+|---|---|---|
+| `linking/train_sampled.jsonl` | 3,000 of 17,950 | training (at most 3 mentions per entity, so frequent entities do not dominate; linking is 30% of the joint rows) |
+| `linking/dev_sampled.jsonl` | 500 of 2,502 | validation loss in `run_sft.sh` (quick); `run_sft_joint_fsdp.sh` uses the full `dev.jsonl` |
+| `linking/train.jsonl`, `dev.jsonl` | 17,950, 2,502 | all mentions; `test.jsonl` (5,547) is what the linker is evaluated on |
+
+To train or validate on the full files: `sbatch --export=ALL,L_TRAIN=data/go-kgc/prompts/linking/train.jsonl,L_VAL=data/go-kgc/prompts/linking/dev.jsonl,RUN_NAME=... training/run_sft.sh`
+(linking then makes up 72% of the joint rows, and an epoch has 2.5 times as many rows).
+`sample_linking_train.py` (`docs/dataset_construction/6_linking.md`) makes other samples. The extraction
 sanity check needs the gold triplets and anchors, so it reads `build/full/dev_full.jsonl`,
 rebuilt by `dataset_construction/` (see its README).
 
@@ -131,14 +141,39 @@ compensates with as many rows as extraction.
 
 ### One GPU (8B)
 
-On Snellius, edit the settings at the top of `training/run_sft.sh` (`BASE_MODEL`, `RUN_NAME`,
-`HUB_REPO`, `REPO_DIR`, the data folders, `EPOCHS`, `EVAL_STEPS`) and the wall time, then submit:
+Submit from the repository root. Settings are given with `--export=ALL,NAME=value,...`
+(plain `NAME=value sbatch ...` is not passed on to the job when `SBATCH_EXPORT=NONE` is set):
 
 ```bash
-sbatch --export=ALL,TASK=joint training/run_sft.sh
+# the released model's setup: joint, 1 epoch, Qwen3-8B
+sbatch --export=ALL,RUN_NAME=Qwen3-8B-GO-KGC-sft-joint-v2 training/run_sft.sh
+
+# the ablation models
+sbatch --export=ALL,TASK=extraction,RUN_NAME=Qwen3-8B-GO-KGC-sft-extraction-v2 training/run_sft.sh
+sbatch --export=ALL,TASK=linking,RUN_NAME=Qwen3-8B-GO-KGC-sft-linking-v2 training/run_sft.sh
+
+# two epochs, one more epoch on a trained model, other prompt files
+sbatch -t 05:00:00 --export=ALL,EPOCHS=2,RUN_NAME=Qwen3-8B-GO-KGC-sft-joint-2ep training/run_sft.sh
+sbatch --export=ALL,BASE_MODEL=FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1,RUN_NAME=Qwen3-8B-GO-KGC-sft-joint-plus1 training/run_sft.sh
+sbatch --export=ALL,PROMPT_DIR=build/prompts/v2,RUN_NAME=Qwen3-8B-GO-KGC-sft-joint-prompts-v2 training/run_sft.sh
 ```
 
-The script checks that every data file exists before loading the model.
+| Setting | Default | |
+|---|---|---|
+| `TASK` | `joint` | `joint`, `extraction` or `linking` |
+| `BASE_MODEL` | `Qwen/Qwen3-8B` | the model to fine-tune (a Hub name) |
+| `RUN_NAME` | from the task | names the checkpoints and the Hub repos `<HF user>/<RUN_NAME>-epochN`; give every run its own |
+| `EPOCHS` | 1 | the learning-rate schedule spans all epochs |
+| `PROMPT_DIR` | `data/go-kgc/prompts` | a folder with the same layout, e.g. from `scripts/rebuild_prompts.sh` |
+| `L_TRAIN`, `L_VAL` | `linking/train_sampled.jsonl`, `linking/dev_sampled.jsonl` | other linking files |
+| `HOLD_OUT`, `TRAIN_DOMAINS` | none | leave domains out (below) |
+| `HUB_USER` | `FinaPolat` | the Hugging Face account or organisation to push to: set your own |
+| `ALLOW_OVERWRITE` | 0 | 1: push even if the Hub repos exist |
+
+The first log lines show what the job got (`TASK=... RUN_NAME=... -> Hub: ...`, the linking
+files, the held-out domains). The script checks that every data file exists before loading
+the model, and stops if a Hub repo it would push to already exists, unless it is resuming
+the same run.
 
 Directly, the equivalent command is:
 
@@ -168,10 +203,15 @@ For an extraction-only run, pass only the extraction file to each data argument.
 `run_sft_joint_fsdp.sh` takes the model and the number of GPUs at submission:
 
 ```bash
-BASE_MODEL=Qwen/Qwen3-8B  sbatch --gpus-per-node=1 training/run_sft_joint_fsdp.sh
-BASE_MODEL=Qwen/Qwen3-14B sbatch --gpus-per-node=2 training/run_sft_joint_fsdp.sh
-BASE_MODEL=Qwen/Qwen3-32B sbatch --gpus-per-node=4 training/run_sft_joint_fsdp.sh
+sbatch --gpus-per-node=2 -t 06:00:00 --export=ALL,BASE_MODEL=Qwen/Qwen3-14B,RUN_NAME=Qwen3-14B-GO-KGC-sft-joint,\
+L_VAL=data/go-kgc/prompts/linking/dev_sampled.jsonl training/run_sft_joint_fsdp.sh
+sbatch --gpus-per-node=4 -t 08:00:00 --export=ALL,BASE_MODEL=Qwen/Qwen3-32B,RUN_NAME=Qwen3-32B-GO-KGC-sft-joint,\
+L_VAL=data/go-kgc/prompts/linking/dev_sampled.jsonl training/run_sft_joint_fsdp.sh
 ```
+
+`L_VAL=...dev_sampled.jsonl` validates on the same 500 linking rows as `run_sft.sh`; without
+it the script validates on all 2,502 dev mentions (slower, same training data). The default
+`BASE_MODEL` of this script is Qwen3-32B, so always give it.
 
 | Model | GPUs (A100 40 GB) | Merged model on the Hub |
 |---|---|---|
@@ -192,11 +232,11 @@ What the script does:
 - **Launch:** with 2 or more GPUs, `accelerate launch --config_file training/fsdp_4gpu.yaml
   --num_processes <GPUs>`; with 1 GPU, a single process as in `training/run_sft.sh`.
 
-**Run the smoke test first.** The FSDP path has been tested in parts, not yet end to end on
-GPUs. The smoke test trains Qwen3-0.6B for 2 epochs on a few rows of every file, in minutes:
+**Run the smoke test first**, with the number of GPUs of the real run. It trains Qwen3-0.6B
+for 2 epochs on a few rows of every file in about 3 minutes (tested end to end on 2 A100s):
 
 ```bash
-SMOKE_TEST=1 sbatch --gpus-per-node=2 -t 00:45:00 training/run_sft_joint_fsdp.sh
+sbatch --gpus-per-node=2 -t 00:20:00 --export=ALL,SMOKE_TEST=1 training/run_sft_joint_fsdp.sh
 ```
 
 It should log `FSDP enabled on 2 processes`, save `epoch_adapters/epoch-1` and `epoch-2`, and
@@ -215,6 +255,19 @@ With FSDP (`train_sft.py` detects several processes through accelerate):
   per-task eval losses remain, and the rendered training examples are still printed.
 
 If a model does not fit, set `fsdp_offload_params: true` in `fsdp_4gpu.yaml` (much slower).
+
+## Leaving domains out
+
+For in-domain / out-of-domain experiments, `HOLD_OUT=webnlg2020` (Film, MusicalWork,
+Scientist), `HOLD_OUT=<Domain>:<Domain>` or `TRAIN_DOMAINS=<Domain>:...` trains without the
+other domains: the job filters the prompts, re-samples the linking sample from the kept
+mentions, and logs `Domains held out: ...`. Works for both job scripts:
+
+```bash
+sbatch --export=ALL,HOLD_OUT=webnlg2020,RUN_NAME=Qwen3-8B-GO-KGC-sft-joint-heldout-webnlg2020 training/run_sft.sh
+```
+
+The split, its numbers and the evaluation of each side: [`docs/domain_split.md`](domain_split.md).
 
 ## What happens during a run
 
@@ -314,11 +367,10 @@ On one A100 with the previous, extraction-only data (4,357 training rows, prompt
 tokens on average), one epoch of 8B took about 72 minutes, and one merge + push about 5 minutes.
 Scale this by your training-set size.
 
-The joint runs have not been timed yet. Joint training has about twice the rows (~7,000
-extraction + ~7,000 sampled linking), but linking prompts are shorter, so expect roughly
-1.5 to 2 times the extraction-only time per epoch for the same amount of extraction data. The
-wall times in the job scripts (4 hours for 8B on one GPU, 12 hours for the FSDP script) are
-estimates; check the first epoch's duration in the log and adjust.
+The released joint model (Qwen3-8B, 7,080 extraction + 3,000 sampled linking rows) took about
+2.2 hours per epoch on one A100, plus a few minutes per merge + push. `training/run_sft.sh` asks
+for 3 hours, enough for one epoch; give more with `-t` for several epochs (e.g. `-t 14:00:00`
+for 5), or resubmit after a time-out (it resumes). Check the first epoch's duration in the log.
 
 ## After training
 
@@ -331,3 +383,19 @@ evaluation folder:
 
 Choose the epoch on dev only, then report its test numbers. The chosen checkpoint is the
 `--LLM_model` for the GRPO "with SFT warm-start" arm.
+
+## Evaluating every epoch as soon as it is pushed
+
+`scripts/slurm/watch_and_eval.sh` waits for models to appear on the Hub and, for each one,
+submits a vLLM server, the component client on dev and test, the component scoring
+(`scripts/slurm/eval_components.sh`), the pipeline on dev and test (which scores itself), and
+a small job that stops the server when all clients are done. It can run alongside training:
+
+```bash
+R=FinaPolat/Qwen3-8B-GO-KGC-sft-joint-plus1-cont
+sbatch scripts/slurm/watch_and_eval.sh FinaPolat/Qwen3-8B-GO-KGC-sft-joint-plus1-epoch1 $R-epoch{1..5}
+```
+
+Results: `results/<model>/components_{dev,test}/` and `results/{dev,test}_<model>/`; job logs in
+`logs/`; what was submitted for which model in `watch_state/`. Settings (splits, times, pipeline
+on/off) are listed at the top of the script.
