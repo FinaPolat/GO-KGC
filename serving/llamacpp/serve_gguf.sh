@@ -41,6 +41,22 @@
 
 GGUF=${1:-}
 PORT=${2:-8000}
+
+# A node can run several jobs; take the first free port from the requested one upward.
+# The clients read the port from the server_info file, so any port works.
+PORT=$(python3 - "$PORT" <<'PYEOF'
+import socket, sys
+p = int(sys.argv[1])
+for port in range(p, p + 200):
+    with socket.socket() as s:
+        try:
+            s.bind(("0.0.0.0", port)); print(port); break
+        except OSError:
+            continue
+else:
+    print(p)
+PYEOF
+)
 if [ -z "$GGUF" ]; then
   echo "Usage: sbatch serve_gguf.sh <repo>:<QUANT> | <file.gguf> [port] [served_name]"
   exit 1
