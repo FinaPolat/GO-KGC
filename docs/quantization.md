@@ -21,18 +21,54 @@ Edit the settings block at the top of `quantization/quantize_gguf.sh` first, the
 right:
 
 ```bash
-STAGES=build sbatch quantization/quantize_gguf.sh
-STAGES=push  sbatch -t 00:45:00 quantization/quantize_gguf.sh
+sbatch --export=ALL,STAGES=build quantization/quantize_gguf.sh
+sbatch --export=ALL,STAGES=push -t 00:45:00 quantization/quantize_gguf.sh
 ```
 
-**Another model**: `HF_MODEL=FinaPolat/<model> sbatch quantization/quantize_gguf.sh`.
+**Another model** (e.g. one you trained): pass it with `--export`; the file names and the
+repo follow from its name, so the released GGUFs are never touched:
+
+```bash
+sbatch --export=ALL,HF_MODEL=FinaPolat/Qwen3-14B-GO-KGC-sft-joint-epoch1 quantization/quantize_gguf.sh
+# -> Qwen3-14B-GO-KGC-joint-{Q8_0,Q6_K,Q4_K_M}.gguf in FinaPolat/Qwen3-14B-GO-KGC-joint-gguf
+```
+
+| Model (`HF_MODEL`) | Files (`NAME`) | Repo (`GGUF_REPO`) |
+|---|---|---|
+| `FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1` (first release; kept under the tag `epoch1`) | `Qwen3-8B-GO-KGC-joint-*.gguf` | `FinaPolat/Qwen3-8B-GO-KGC-joint-gguf` |
+| `FinaPolat/Qwen3-8B-GO-KGC-sft-joint-plus1-epoch1` | `Qwen3-8B-GO-KGC-joint-plus1-*.gguf` | `FinaPolat/Qwen3-8B-GO-KGC-joint-plus1-gguf` |
+| `FinaPolat/Qwen3-14B-GO-KGC-sft-joint-2ep-epoch2` | `Qwen3-14B-GO-KGC-joint-2ep-epoch2-*.gguf` | `FinaPolat/Qwen3-14B-GO-KGC-joint-2ep-epoch2-gguf` |
+
+(`-sft` and `-epoch1` are dropped; other epochs keep their `-epochN`.) If the repo already
+has GGUF files of that name, the job stops before doing any work, unless it resumes its own
+upload or `ALLOW_OVERWRITE=1` is set.
+
+The published 8B GGUFs are of the 4-epoch model `FinaPolat/Qwen3-8B-GO-KGC`, built into the
+first release's repo and file names, so the apps' Ollama names did not change:
+
+```bash
+huggingface-cli tag FinaPolat/Qwen3-8B-GO-KGC-joint-gguf epoch1     # keep the earlier files
+sbatch --export=ALL,HF_MODEL=FinaPolat/Qwen3-8B-GO-KGC,NAME=Qwen3-8B-GO-KGC-joint,\
+GGUF_REPO=FinaPolat/Qwen3-8B-GO-KGC-joint-gguf,ALLOW_OVERWRITE=1 quantization/quantize_gguf.sh
+```
+
+**Larger models.** Give the job more time, and for 32B two GPUs, since the importance
+matrix is computed on the bf16 model (~30 GB for 14B, ~65 GB for 32B):
+
+```bash
+sbatch -t 03:00:00 --export=ALL,HF_MODEL=FinaPolat/Qwen3-14B-GO-KGC-sft-joint-epoch1 quantization/quantize_gguf.sh
+sbatch -t 06:00:00 --gpus-per-node=2 --export=ALL,HF_MODEL=FinaPolat/Qwen3-32B-GO-KGC-sft-joint-epoch1 quantization/quantize_gguf.sh
+```
+
+`WORK` then needs about 80 GB (14B) or 200 GB (32B) of scratch space.
 Each model gets its own `WORK` folder.
 
 **Right after training**, as an extra step:
 
 ```bash
-TRAIN=$(sbatch --parsable <your training job script>)
-sbatch --dependency=afterok:$TRAIN quantization/quantize_gguf.sh
+TRAIN=$(sbatch --parsable --export=ALL,RUN_NAME=Qwen3-8B-GO-KGC-sft-joint-plus1 training/run_sft.sh)
+sbatch --dependency=afterok:$TRAIN --export=ALL,HF_MODEL=FinaPolat/Qwen3-8B-GO-KGC-sft-joint-plus1-epoch1 \
+    quantization/quantize_gguf.sh
 ```
 
 With `afterok`, the job only starts if training succeeded. It downloads the model from
@@ -51,7 +87,7 @@ mid-write is redone, and the upload resumes.
 |---|---|
 | `build` | the steps below; the versions end up in `$WORK/upload` |
 | `push` | writes `template` (Ollama chat template), `params` (greedy decoding, `num_ctx` 10240) and the model card next to the GGUFs, then uploads them all (resumable) |
-| `card` | only the model card again, e.g. with scores: `EVAL_TABLE=<table.md> STAGES=card sbatch ...` |
+| `card` | only the model card again, e.g. with scores: `sbatch --export=ALL,EVAL_TABLE=<table.md>,STAGES=card ...` |
 
 `build`, in order (the log lines to look for in brackets):
 
@@ -76,13 +112,15 @@ mid-write is redone, and the upload resumes.
 
 ## Settings
 
-At the top of `quantization/quantize_gguf.sh`; `HF_MODEL`, `GGUF_REPO`, `STAGES` and `EVAL_TABLE` can
-also be set at submission (`HF_MODEL=... sbatch ...`).
+At the top of `quantization/quantize_gguf.sh`; `HF_MODEL`, `NAME`, `GGUF_REPO`, `STAGES`,
+`EVAL_TABLE` and `ALLOW_OVERWRITE` can also be set at submission
+(`sbatch --export=ALL,HF_MODEL=...,STAGES=... quantization/quantize_gguf.sh`).
 
 | Setting | Default | |
 |---|---|---|
 | `HF_MODEL` | `FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1` | the model to convert: a Hub repo or a local folder |
-| `GGUF_REPO` | `FinaPolat/Qwen3-8B-GO-KGC-joint-gguf` | where the versions are published |
+| `NAME` | from `HF_MODEL` (`Qwen3-8B-GO-KGC-joint`) | the file names: `<NAME>-<QUANT>.gguf` |
+| `GGUF_REPO` | `<HF user>/<NAME>-gguf` (`FinaPolat/Qwen3-8B-GO-KGC-joint-gguf`) | where the versions are published |
 | `QUANTS` | `Q8_0 Q6_K Q4_K_M` | the versions; files are named `<NAME>-<QUANT>.gguf` |
 | `CALIB_FILES` | `data/go-kgc/prompts/extraction/train.jsonl`, `data/go-kgc/prompts/linking/train.jsonl` | training prompts for the importance matrix |
 | `CALIB_PER_FILE`, `CHUNKS` | 150, 400 | rows sampled per file; imatrix chunks of 512 tokens |
@@ -139,7 +177,7 @@ GGUF_DIR=/scratch-shared/$USER/gokgc_gguf/Qwen3-8B-GO-KGC-sft-joint-epoch1/uploa
 BASELINE=results/dev_Qwen3-8B-GO-KGC-sft-joint-epoch1 \
     bash quantization/eval_quants.sh data/go-kgc/documents/dev
 # -> ollama_build/eval_table.md; then:
-EVAL_TABLE=ollama_build/eval_table.md STAGES=card sbatch -t 00:15:00 quantization/quantize_gguf.sh
+sbatch --export=ALL,EVAL_TABLE=ollama_build/eval_table.md,STAGES=card -t 00:15:00 quantization/quantize_gguf.sh
 ```
 
 The table goes into the model card under *Scores*. To publish with scores from the start,

@@ -21,7 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]   # sibling apps, and go_kgc/ without pip install
-from kg_app import APP_USER_AGENT, DEFAULT_QUANT, QUANTS, build_kg, model_name  # noqa: E402
+from kg_app import APP_USER_AGENT, DEFAULT_QUANT, VERSIONS, build_kg, model_name  # noqa: E402
 
 ONTOLOGY_TYPES = [".ttl", ".owl", ".rdf", ".xml", ".nt", ".n3", ".jsonld", ".trig"]
 PREVIEW_CHARS = 200_000
@@ -150,8 +150,8 @@ def build_ui(default_model="", default_url=""):
                                   ("Dictionary", "dictionary"), ("Wikipedia API", "wikipedia"),
                                   ("Wikidata API", "wikidata"), ("Wikipedia, then Wikidata", "wikipedia+wikidata"),
                                   ("No linking", "none")], value="auto", label="Link entities to")
-                quant = gr.Radio([(f"{k}  ({v})", k) for k, v in QUANTS.items()], value=DEFAULT_QUANT,
-                                 label="Model version (downloaded once, on the first run)")
+                quant = gr.Dropdown([(v, k) for k, v in VERSIONS.items()], value=f"8B:{DEFAULT_QUANT}",
+                                    label="Model version (downloaded once, on the first run)")
                 with gr.Accordion("Settings", open=False):
                     model = gr.Textbox(label="Other Ollama model (empty: the version above)", value=default_model)
                     url = gr.Textbox(label="Ollama URL (empty: $OLLAMA_HOST or http://localhost:11434)",

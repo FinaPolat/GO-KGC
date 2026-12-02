@@ -157,9 +157,9 @@ def write_croissant(O):
                            "(from OSKGC/WebNLG) with gold triples under DBpedia-aligned ontologies, every subject, "
                            "relation and object grounded in a text span, and every entity linked to DBpedia, "
                            "Wikipedia and Wikidata per mention.",
-            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "url": "https://doi.org/<ZENODO DOI>",
-            "citeAs": "Polat, F., Tiddi, I., Groth, P.: GO-KGC: Grounded, Ontology-based Knowledge Graph Construction "
-                      "with Small, Locally Deployable Language Models. ESWC 2027 (submitted).",
+            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "url": "https://doi.org/10.5281/zenodo.24691470",
+            "citeAs": "Polat, F., Tiddi, I., Groth, P.: GO-KGC dataset (version 1.0). Zenodo (2026). "
+                      "https://doi.org/10.5281/zenodo.24691470",
             "creator": [{"@type": "sc:Person", "name": n, "affiliation": {"@type": "sc:Organization", "name": o}}
                         for n, o in (("Fina Polat", "University of Amsterdam"), ("Ilaria Tiddi", "Vrije Universiteit Amsterdam"),
                                      ("Paul Groth", "University of Amsterdam"))],

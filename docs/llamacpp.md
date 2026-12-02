@@ -18,7 +18,7 @@ sbatch -t 04:00:00 serving/llamacpp/serve_gguf.sh FinaPolat/Qwen3-8B-GO-KGC-join
 # -> Submitted batch job <JOB_ID>
 
 # 2. the pipeline, right away (it waits for the server)
-sbatch scripts/slurm/run_gokgc.sh --split data/go-kgc/documents/dev server_registry/server_info_<JOB_ID>.json kg_out_gguf/dev/Q8_0 -- \
+sbatch --dependency=after:<JOB_ID> scripts/slurm/run_gokgc.sh --split data/go-kgc/documents/dev server_registry/server_info_<JOB_ID>.json kg_out_gguf/dev/Q8_0 -- \
     --kb dictionary --dictionary data/go-kgc/kb/entities.json \
     --concurrency 16
 
@@ -43,14 +43,14 @@ scancel <JOB_ID>
 - The server info file lands in `server_registry/` of the folder `serve_gguf.sh` is
   submitted from: here `server_registry/`, hence the path in step 2. To keep all
   info files in `server_registry/`, submit with
-  `REGISTRY_DIR=$PWD/server_registry sbatch ...` from anywhere else and give that path.
+  `sbatch --export=ALL,REGISTRY_DIR=$PWD/server_registry ...` from anywhere else and give that path.
 
 **Per-text inference** on the OSKGC prompts, with your usual client. From the inference
 folder:
 
 ```bash
 sbatch serving/llamacpp/serve_gguf.sh FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q8_0 8001
-CONCURRENCY=16 sbatch evaluation/component/batch_client_inference.sh <input_dir> predictions/GO-KGC-joint-gguf-Q8_0 \
+sbatch --export=ALL,CONCURRENCY=16 --dependency=after:<JOB_ID> evaluation/component/batch_client_inference.sh <input_dir> predictions/GO-KGC-joint-gguf-Q8_0 \
     server_registry/server_info_<JOB_ID>.json
 python evaluation/evaluate.py --predictions predictions/GO-KGC-joint-gguf-Q8_0/dev_messages_predictions.jsonl \
     --source build/full/dev_full.jsonl --hierarchy_xml data/go-kgc/ontology/hierarchy.xml \
@@ -79,7 +79,7 @@ sbatch serving/llamacpp/serve_gguf.sh <gguf> [port] [served_name]
 | `[port]` | default 8000; one port per server running at the same time |
 | `[served_name]` | the name clients send as `model`; default `<gguf>` (for a file, its name without `.gguf`) |
 
-Set in the environment when submitting (`PARALLEL=8 sbatch serving/llamacpp/serve_gguf.sh ...`):
+Set in the environment when submitting (`sbatch --export=ALL,PARALLEL=8 serving/llamacpp/serve_gguf.sh ...`):
 
 | Setting | Default | |
 |---|---|---|
@@ -90,8 +90,20 @@ Set in the environment when submitting (`PARALLEL=8 sbatch serving/llamacpp/serv
 | `REGISTRY_DIR` | `server_registry/` in the folder you submit from | as for `serve_vllm.sh` |
 | `VENV` | `~/.gokgc_gguf` | the quantization job's environment (only `huggingface_hub` is needed) |
 
-On an A100 (40 GB), 16 slots fit for `Q8_0`: 8.7 GB of weights plus about 1.5 GB of
-cache per slot. The time limit is 1:30, an estimate for the per-text client on dev + test
+Each slot reserves the cache for a full 10,240-token context, so `PARALLEL` depends on the
+model size. On one A100 (40 GB), estimated from the architecture (the server log shows the
+real numbers; an out-of-memory error there means `PARALLEL` is too high):
+
+| Model | Cache per slot | Q4_K_M | Q6_K | Q8_0 |
+|---|---|---|---|---|
+| 8B | ~1.4 GB | 16 | 16 | 16 |
+| 14B | ~1.6 GB | 16 | 12 | 8 |
+| 32B | ~2.5 GB | 6 | 4 | needs 2 GPUs: 12 |
+
+On 2 GPUs (`--gpus-per-node=2`; llama.cpp splits the layers over them), the 32B versions fit
+20 (Q4_K_M), 16 (Q6_K) and 12 (Q8_0) slots, which is usually faster and cheaper overall than
+one GPU with few slots. Give the client and the pipeline the same number
+(`CONCURRENCY=<n>`, `-- --concurrency <n>`). The time limit is 1:30, an estimate for the per-text client on dev + test
 with one version. For the pipeline on a whole split, submit the server with `-t 04:00:00`
 (longer than the pipeline job's 3 hours), and adjust both after the first run.
 

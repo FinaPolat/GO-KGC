@@ -20,7 +20,7 @@ The pipeline turns the OSKGC benchmark into DBpedia-aligned ontologies and one J
 - Datapoints: one JSON line per text with the text, the category's classes, relations and hierarchy, the gold triples and the gold entity links.
 - Reports for every stage, listing what changed and what still needs a decision.
 
-Three scripts do the work: `align_ontology.py` (stages 1–4), `build_datapoints.py` (stage 5) and `check_entity_links.py` with its review page (stage 6); `count_link_changes.py` summarizes the corrected links for the paper. All decisions live in two plain-text files, `literal_relations.txt` and `class_corrections.txt`.
+Three scripts do the work: `align_ontology.py` (stages 1–4), `build_datapoints.py` (stage 5) and `check_entity_links.py` with its review page (stage 6); `count_link_changes.py` summarizes the corrected links. All decisions live in two plain-text files, `literal_relations.txt` and `class_corrections.txt`.
 
 ## Pipeline at a glance
 
@@ -282,7 +282,7 @@ curl -L -o dbo.ttl https://raw.githubusercontent.com/dbpedia/ontology-tracker/ma
 
 ```bash
 python dataset_construction/1_ontology/align_ontology.py --ontologies data/go-kgc/sources/oskgc/ontology/rdf --hierarchy data/go-kgc/sources/oskgc/hierarchy.ttl \
-    --dbpedia dbo.ttl --out_dir build/alignment --union_domain_range \
+    --dbpedia data/dbo.ttl --out_dir build/alignment --union_domain_range \
     --literal_relations dataset_construction/1_ontology/literal_relations.txt --class_corrections dataset_construction/1_ontology/class_corrections.txt
 ```
 

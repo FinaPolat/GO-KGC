@@ -25,7 +25,7 @@ dependencies = [
 # training and vLLM serving have their own pinned requirements files
 # (training/requirements.txt, serving/vllm/requirements.txt).
 [project.optional-dependencies]
-eval = ["unidecode", "python-dateutil"]
+eval = ["unidecode", "python-dateutil", "matplotlib"]
 app = ["gradio"]
 check-template = ["transformers"]   # python -m go_kgc.ollama_client check_template <model_dir>
 dev = ["pytest", "unidecode", "python-dateutil"]

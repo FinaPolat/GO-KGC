@@ -12,7 +12,7 @@ the rebuilt folder is then compared with the release, file by file (all 1,940 fi
 
 ```bash
 python dataset_construction/7_release/assemble_release.py \
-    --release data/go-kgc --dbpedia dbo.ttl --out build/release
+    --release data/go-kgc --dbpedia data/dbo.ttl --out build/release
 ```
 
 It runs offline in about a minute. The inputs are the OSKGC sources, the DBpedia ontology
@@ -30,7 +30,7 @@ made in (with its earlier layout: `data_preparation/`, `prompt_preparation/`,
 ```bash
 python dataset_construction/7_release/assemble_release.py \
     --root <working folder> --gpt_answers <folder of GPT-6-luna answers> \
-    --dbpedia dbo.ttl --out GO-KGC-dataset-v1.0
+    --dbpedia data/dbo.ttl --out GO-KGC-dataset-v1.0
 ```
 
 Both modes stage their inputs under fixed names and run every stage with relative paths,

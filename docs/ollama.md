@@ -17,90 +17,8 @@ merging, candidate retrieval, linking and RDF output. Only the model runs in Oll
 
 ## For users
 
-### Install
-
-1. [Ollama](https://ollama.com/download), then start it (the app, or `ollama serve`).
-2. The app's Python packages:
-
-```bash
-pip install -r requirements_app.txt
-python -m nltk.downloader punkt_tab
-```
-
-The model is downloaded on the first run (once, about 9 GB for the default version).
-
-### Run
-
-**Command line:**
-
-```bash
-python apps/kg_app.py my_docs/ --schema my_ontology/ --out my_kg
-python apps/kg_app.py report.txt --schema onto_classes.ttl onto_relations.ttl --dictionary entities.json --out my_kg
-```
-
-**In the browser:**
-
-```bash
-python apps/kg_app_ui.py          # then open http://localhost:7860
-```
-
-Upload the documents (or paste a text) and the ontology files, and optionally a
-dictionary. Pick a model version and click *Build knowledge graph*. Download `kg.ttl`,
-`prov.ttl` and `report.json`, or one zip.
-
-| Input | Format |
-|---|---|
-| documents | `.txt` / `.md` files or folders; a document's ID is its file name |
-| schema | ontology files (Turtle, RDF/XML, N-Triples, ...) or one folder of them; a category's classes and relations files are merged; keep to one ontology per run |
-| dictionary (optional) | `{id: {title, short_description, long_description, sameAs, is_disambiguation}}` JSON (the format of the dataset's `kb/entities.json`; see `docs/local_kb.md`), or JSONL with an `id` and the same keys |
-
-**Linking** (`--kb`, or *Link entities to* in the browser app): where each entity's
-candidates come from. The model then picks one of them, or none.
-
-| `--kb` | Candidates from | Internet |
-|---|---|---|
-| `auto` (default) | the dictionary if one is given, else the Wikipedia API; with no internet, no linking (with a warning) | if no dictionary |
-| `dictionary` | BM25 over `--dictionary` | no |
-| `wikipedia` | Wikipedia search, exactly as for the linking training data | yes |
-| `wikidata` | Wikidata's name search (labels and aliases) | yes |
-| `wikipedia+wikidata` | Wikipedia's candidates, then Wikidata items not among them, for entities without an English article | yes |
-| `none` | no linking: entities get IRIs under `--base` | no |
-
-- `wikipedia` is what the linker was trained on, and its scores carry over.
-- With `wikidata`, a candidate is shown with only its label and short description, not a
-  Wikipedia intro, and labels carry no qualifier ("Belgium" can be the country or a
-  village). Expect somewhat lower linking accuracy, and evaluate it before relying on it.
-- Linked entities get Wikidata IRIs (`wd:Q31`) in every case (`--link_target`).
-- The searches are cached in `<out>/wikipedia_cache/`, so a rerun asks again only for
-  new names.
-- Wikimedia asks every client for a User-Agent with a contact. The app sends
-  `GO-KGC-app/1.0 (<model repo URL>)`; for heavy use, set your own with
-  `--user_agent "my-project/1.0 (me@uni.nl)"`.
-
-**Model versions** (`--quant`, or the choice in the browser app):
-
-| `--quant` | Download | |
-|---|---|---|
-| `Q4_K_M` (default) | ~5.0 GB | fits in 8 GB of RAM; within 0.4 points of full precision |
-| `Q6_K` | ~6.7 GB | in between |
-| `Q8_0` | ~8.7 GB | closest to the original model |
-
-The model card on Hugging Face has the scores of each version. `--model` takes any other
-Ollama model, and any `go-kgc run` option goes after `--`, e.g.
-`python apps/kg_app.py docs/ --schema onto/ --out kg -- --window 3 --classes Airport,City`.
-`python apps/kg_app.py --help` lists the rest.
-
-### Troubleshooting
-
-- `cannot reach Ollama`: start it, or give `--ollama_url http://host:11434`.
-- `cannot reach the Wikipedia API`: no internet, or a proxy blocks it; give a `--dictionary`, or `--kb none`.
-- `cannot pull ...`: check the internet connection, or pull by hand:
-  `ollama pull hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q4_K_M`.
-- Slow, or requests time out (CPU only): use `-- --concurrency 1`, or
-  `-- --request_timeout 1800`.
-- Many `unparseable` or `truncated` windows in `report.json`: don't lower `--num_ctx`.
-
----
+Installing Ollama, managing the model, and running `kg_app.py`, `kg_app_ui.py` and the
+demo with the example files: see [`docs/apps.md`](apps.md).
 
 ## What the Ollama backend keeps the same as vLLM
 
@@ -135,13 +53,13 @@ Three steps, from the repository root. `quantization/` is maintainer tooling, no
 
 ```bash
 # 1. GGUFs: merge (if LoRA), check the chat template, convert, importance matrix, quantize
-HF_MODEL=FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1 STAGES=build sbatch quantization/quantize_gguf.sh
+sbatch --export=ALL,HF_MODEL=FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1,STAGES=build quantization/quantize_gguf.sh
 
 # 2. score each version on dev (on a machine with Ollama; see below)
 MODEL_BASE=gokgc-local BASELINE=results/dev_<vLLM run> bash quantization/eval_quants.sh data/go-kgc/documents/dev
 
 # 3. template, params, model card (with the table of step 2), upload
-HF_TOKEN=... EVAL_TABLE=ollama_build/eval_table.md STAGES=push sbatch quantization/quantize_gguf.sh
+sbatch --export=ALL,HF_TOKEN=...,EVAL_TABLE=ollama_build/eval_table.md,STAGES=push quantization/quantize_gguf.sh
 ```
 
 **`build`** writes `$WORK/upload/Qwen3-8B-GO-KGC-joint-{Q8_0,Q6_K,Q4_K_M}.gguf` (`WORK` is set at the top of the script):
@@ -182,10 +100,13 @@ check an upload.
 Keep the repo public (the default): users pull without an account. `PRIVATE=1` makes it
 private, and then every user needs access.
 
-**Ollama on Snellius**: install it without root from the Linux archive at
-ollama.com/download (manual install), start it on a GPU node with `ollama serve &`, and
-keep its models out of `$HOME` with `OLLAMA_MODELS=$TMPDIR/ollama`. For faster
-evaluation, set `OLLAMA_NUM_PARALLEL=8` and pass `CONCURRENCY=8` to `quantization/eval_quants.sh`.
+**On a cluster**, the GGUF versions are served without Ollama, by llama.cpp's
+`llama-server` (`serving/llamacpp/serve_gguf.sh`, see `docs/llamacpp.md`); that is how the
+paper's quantization results were made. To check the Ollama path itself there: install
+Ollama without root from the Linux archive at ollama.com/download (see `docs/apps.md`),
+start it on a GPU node with `ollama serve &`, keep its models out of `$HOME` with
+`OLLAMA_MODELS=$TMPDIR/ollama`, and run `quantization/eval_quants.sh`. For faster
+evaluation, set `OLLAMA_NUM_PARALLEL=8` and pass `CONCURRENCY=8`.
 
 **A new model version**: run the same three steps with the new `<hf_model>`. Each upload
 replaces the files of the same name. Users get the new weights after `ollama pull` (or by

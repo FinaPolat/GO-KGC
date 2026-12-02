@@ -5,7 +5,7 @@
 #If the job times out, resubmit it unchanged: finished files (download, bf16 GGUF,
 # importance matrix, quantizations, llama.cpp build) are kept in WORK and skipped, and the
 # upload resumes.
-#SBATCH -t 01:30:00
+#SBATCH -t 01:00:00
 #SBATCH -p gpu_a100
 #SBATCH --gpus-per-node=1
 ##SBATCH --mail-type=BEGIN,END

@@ -10,16 +10,15 @@ pages, 50 retrieved candidates per mention, the training and evaluation prompts,
 complete annotation record: LLM answers, review decisions and reports.
 
 GO-KGC is an adaptation of the OSKGC benchmark (Wang and Iwaihara, 2025), which is built on
-WebNLG. It is the dataset of the paper *GO-KGC: Grounded, Ontology-based Knowledge Graph
-Construction with Small, Locally Deployable Language Models* (Polat, Tiddi and Groth,
-submitted to ESWC 2027).
+WebNLG.
 
 | | |
 |---|---|
 | Version | 1.0 |
-| DOI | `<ZENODO DOI>` |
-| Code | `<GITHUB URL>` (the pipeline, the evaluation and the scripts that built this dataset) |
-| Models | [FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1), GGUF: [FinaPolat/Qwen3-8B-GO-KGC-joint-gguf](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf) |
+| DOI | [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470) |
+| Code | [https://github.com/FinaPolat/GO-KGC](https://github.com/FinaPolat/GO-KGC) (the pipeline, the evaluation and the scripts that built this dataset) |
+| Hugging Face | [FinaPolat/GO-KGC](https://huggingface.co/datasets/FinaPolat/GO-KGC): the same files, with a dataset viewer and `datasets` loading |
+| Models | [FinaPolat/Qwen3-8B-GO-KGC](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC) (recommended); all GO-KGC models and the experiment checkpoints are in the collections of [FinaPolat](https://huggingface.co/FinaPolat) |
 | Licence | data CC BY-NC-SA 4.0; code Apache-2.0; Wikipedia text CC BY-SA 4.0 (see `LICENSE`) |
 | Language | English |
 | Contact | Fina Polat, University of Amsterdam, f.yilmazpolat@uva.nl |
@@ -161,8 +160,8 @@ released one byte for byte.
    and Wikidata item. Uncertain mappings were decided by hand (76 overrides), such as redirects to a section of
    another page or disambiguation pages. For every mention, the top 50
    Wikipedia search results became the candidates. Their descriptions (title, short
-   description, introduction) make up `kb/entities.json`, retrieved from Wikipedia on
-   `<RETRIEVAL DATE>`.
+   description, introduction) make up `kb/entities.json`, retrieved from Wikipedia and
+   Wikidata in November 2026.
 6. **Release.** A consistency check of all records (`reports/check_report.md`) found 3
    records where one entity anchor span grounded two different entities. These were fixed (`provenance.release_corrections`):
    - Two nationality triples were grounded on the wrong occurrence of "Polish" or "Spanish".
@@ -240,22 +239,16 @@ GO-KGC is not endorsed by, or affiliated with, the authors of OSKGC.
 
 ## Citation
 
-```bibtex
-@inproceedings{polat2027gokgc,
-  title     = {{GO-KGC}: Grounded, Ontology-based Knowledge Graph Construction with Small, Locally Deployable Language Models},
-  author    = {Polat, Fina and Tiddi, Ilaria and Groth, Paul},
-  booktitle = {The Semantic Web -- ESWC 2027},
-  note      = {Submitted},
-  year      = {2027}
-}
+If you use this dataset, please cite it:
 
-@dataset{polat2027gokgc_data,
+```bibtex
+@dataset{polat2026gokgc_data,
   title     = {{GO-KGC} dataset},
   author    = {Polat, Fina and Tiddi, Ilaria and Groth, Paul},
   version   = {1.0},
   publisher = {Zenodo},
-  doi       = {<ZENODO DOI>},
-  year      = {2027}
+  doi       = {10.5281/zenodo.24691470},
+  year      = {2026}
 }
 ```
 

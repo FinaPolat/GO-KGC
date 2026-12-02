@@ -1,6 +1,6 @@
 # GO-KGC
 
-**Grounded, ontology-based knowledge graph construction with large and small, locally deployable
+**Grounded, ontology-based knowledge graph construction with small, locally deployable
 language models.**
 
 GO-KGC builds an RDF knowledge graph from text under a given ontology, using one fine-tuned
@@ -16,11 +16,12 @@ without a GPU.
 | Resource | Where | Licence |
 |---|---|---|
 | Pipeline, apps, evaluation, training, dataset construction (this repository) | [https://github.com/FinaPolat/GO-KGC](https://github.com/FinaPolat/GO-KGC) | Apache-2.0 |
-| GO-KGC dataset: 10,171 texts with grounded triples, DBpedia-aligned ontologies, entity links, KB, prompts, annotation record | Zenodo, [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470) | CC BY-NC-SA 4.0 (Wikipedia text CC BY-SA 4.0) |
-| Model, full precision | [FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1) | see the model card |
-| Model, GGUF (Q8_0, Q6_K, Q4_K_M) | [FinaPolat/Qwen3-8B-GO-KGC-joint-gguf](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf) | see the model card |
+| GO-KGC dataset: 10,171 texts with grounded triples, DBpedia-aligned ontologies, entity links, KB, prompts, annotation record | Zenodo, [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470); a copy on Hugging Face, [FinaPolat/GO-KGC](https://huggingface.co/datasets/FinaPolat/GO-KGC), with a dataset viewer | CC BY-NC-SA 4.0 (Wikipedia text CC BY-SA 4.0) |
+| Model, full precision | [FinaPolat/Qwen3-8B-GO-KGC](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC) (4 epochs; see [Results](#results)) | see the model card |
+| Model, GGUF (Q8_0, Q6_K, Q4_K_M) | [FinaPolat/Qwen3-8B-GO-KGC-joint-gguf](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf), of the same model; used by the apps | see the model card |
 
 **Contents:**
+[Results](#results) ·
 [1. Quick installation](#1-quick-installation) ·
 [2. The apps](#2-the-apps) ·
 [3. The pipeline with a model server](#3-the-pipeline-with-a-model-server) ·
@@ -31,7 +32,7 @@ without a GPU.
 
 ## How it works
 
-1. **Windows.** A document is split into overlapping windows of sentences (2 sentences,
+1. **Sliding Windows.** A document is split into overlapping windows of sentences (2 sentences,
    moving 1 at a time), so every sentence is read twice, once with each neighbour.
 2. **Extraction.** For each window, the model gets the ontology as a schema (classes,
    relations with domains and ranges, class hierarchy) and returns triples. Each subject,
@@ -47,6 +48,39 @@ without a GPU.
    `owl:sameAs`, typed literals. `prov.ttl` holds the provenance: the document as a
    `nif:Context`, every anchor as a `nif:Phrase`, every triple as an `rdf:Statement` with its
    evidence (the anchors, the sentence and the window), and the run as a `prov:Activity`.
+
+## Results
+
+Full pipeline on the GO-KGC multi-sentence documents (windows, extraction, merging, linking),
+Qwen3-8B, scores in %. The checkpoint was chosen on the development set: after **4 epochs** it
+had the best end-to-end linking F1 and a triple F1 within 0.1 of the best; it is published as
+[Qwen3-8B-GO-KGC](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC).
+
+| Training epochs | Dev triple F1 | Dev linking F1 | Test triple F1 | Test typing F1 | Test structural similarity | Test anchor F1 | Test schema conformance | Test linking F1 |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 88.1 | 87.8 | 86.5 | 91.6 | 66.3 | 83.8 | 95.8 | 86.6 |
+| 3 | 89.5 | 87.8 | 88.4 | 92.1 | **68.1** | **84.3** | **96.6** | 86.6 |
+| **4 (Qwen3-8B-GO-KGC)** | 89.5 | **89.4** | 88.1 | **92.5** | **68.1** | 84.1 | 96.4 | **87.4** |
+| 5 | **89.6** | 88.8 | 88.3 | 91.5 | 66.6 | 83.6 | 96.2 | 87.1 |
+| 6 | 89.2 | 88.9 | **88.9** | 92.3 | 67.0 | 83.5 | 96.2 | 87.1 |
+| 7 | 88.6 | 88.7 | 88.1 | 91.7 | 66.5 | 83.3 | 95.6 | 86.9 |
+
+- **Triple F1:** a predicted triple counts when subject, relation and object all match a gold
+  triple exactly.
+- **Typing F1:** the (entity, class) pairs.
+- **Structural similarity:** the OSKGC graph-level similarity of the predicted and gold graphs,
+  using the class hierarchy.
+- **Anchor F1:** the text spans the triples are grounded in.
+- **Schema conformance:** the share of triples whose relation is in the ontology and whose
+  subject and object classes fit its domain and range.
+- **Linking F1:** end-to-end entity linking over all gold mentions, so a mention that extraction
+  missed counts as a miss. These runs retrieve candidates from the GO-KGC dictionary, which
+  contains the gold pages, so linking is optimistic compared with retrieval from all of
+  Wikipedia (`--kb wikipedia`).
+
+All metrics are described in [docs/pipeline.md](docs/pipeline.md#evaluation). Every checkpoint
+of 1 to 7 epochs, and models trained without three domains, are on the Hub to reproduce these
+experiments; [section 7](#7-evaluation) shows how to score them and plot the results.
 
 ## 1. Quick installation
 
@@ -71,21 +105,37 @@ model version takes.
 The experiments, training, evaluation and the dataset rebuild read the dataset from
 `data/go-kgc/` in the repository folder. The apps and the demo run without it.
 
-**1. Download** `GO-KGC-dataset-v1.0.zip` (97 MB) from Zenodo, [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470), in the
-browser or with:
+**1. Download** the dataset into `data/go-kgc/`, from Zenodo or from Hugging Face; the files
+are the same.
+
+*From Zenodo*, [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470), the
+`GO-KGC-dataset-v1.0.zip` (97 MB), in the browser or with `wget`. The zip holds one folder,
+`GO-KGC-dataset-v1.0/`, which becomes `data/go-kgc/`:
 
 ```bash
 wget -O GO-KGC-dataset-v1.0.zip "https://zenodo.org/records/24691470/files/GO-KGC-dataset-v1.0.zip?download=1"
-```
-
-**2. Unpack it into `data/go-kgc/`** (the zip holds one folder, `GO-KGC-dataset-v1.0/`,
-which becomes `data/go-kgc/`), and check that it is complete:
-
-```bash
 unzip -q GO-KGC-dataset-v1.0.zip
 mkdir -p data && mv GO-KGC-dataset-v1.0 data/go-kgc
-(cd data/go-kgc && sha256sum -c SHA256SUMS --quiet) && echo "dataset complete"
 ```
+
+*Or from Hugging Face*, [FinaPolat/GO-KGC](https://huggingface.co/datasets/FinaPolat/GO-KGC)
+(667 MB unpacked):
+
+```bash
+huggingface-cli download FinaPolat/GO-KGC --repo-type dataset --local-dir data/go-kgc
+```
+
+**2. Check that it is complete.** The Hugging Face copy has its own `README.md` (the dataset
+card with the Hub metadata), so leave that one file out of the check there:
+
+```bash
+(cd data/go-kgc && sha256sum -c SHA256SUMS --quiet) && echo "dataset complete"          # Zenodo
+(cd data/go-kgc && grep -v '  README.md$' SHA256SUMS | sha256sum -c --quiet) && echo "dataset complete"   # Hugging Face
+```
+
+To only look at the data, the dataset viewer on Hugging Face shows the texts, the documents,
+the prompts and the candidates, and `datasets` loads them:
+`load_dataset("FinaPolat/GO-KGC", "texts")`.
 
 If the data lives elsewhere (e.g. on a scratch disk), a link works too:
 `mkdir -p data && ln -s /path/to/GO-KGC-dataset-v1.0 data/go-kgc`.
@@ -349,6 +399,15 @@ python evaluation/evaluate.py --run_dir kg_out/test --source data/go-kgc/documen
 Each `report.txt` has the scores and an error analysis with examples; `scores.json` has every
 number, per domain too. `--domains webnlg2020` / `--exclude_domains webnlg2020` score only the
 held-out or the in-domain side (section 6).
+
+To collect every score under `results/` into one table and plot them:
+
+```bash
+python scripts/plot_results.py --format pdf     # -> figures/summary.csv, summary.md, *.pdf
+```
+
+It writes a model comparison on test, the scores by number of training epochs (dev and test),
+and in-domain vs out-of-domain per model size; each figure is skipped if its runs are missing.
 
 Details:
 - [docs/component_inference.md](docs/component_inference.md): levels 1 and 2, the client,

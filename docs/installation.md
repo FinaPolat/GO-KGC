@@ -9,11 +9,11 @@ software. Each GPU task has its own environment with the versions of the reporte
 
 | Use case | Hardware | Python environment | Model server |
 |---|---|---|---|
-| **Build a KG locally** (laptop, workstation) | CPU, or any GPU Ollama supports | `pip install go-kgc` (+ `[app]` for the web UI) | [Ollama](https://ollama.com) with a GGUF model (Q4_K_M, Q6_K or Q8_0) |
-| **Batch runs on a server with the GGUF models** | GPU recommended; CPU works | `pip install go-kgc` | llama.cpp: `serving/llamacpp/serve_gguf.sh` (built from source) |
-| **Full-precision model** | GPU, about 24 GB (bf16, 8B) | `pip install go-kgc` | vLLM in its own environment: `serving/vllm/requirements.txt` |
-| **OpenAI baseline** | none | `pip install go-kgc` | none; set `OPENAI_API_KEY` |
-| **Evaluation** (scoring predictions) | CPU | `pip install "go-kgc[eval]"` | none |
+| **Build a KG locally** (laptop, workstation) | CPU, or any GPU Ollama supports | `pip install -e ".[app]"` | [Ollama](https://ollama.com) with a GGUF model (Q4_K_M, Q6_K or Q8_0) |
+| **Batch runs on a server with the GGUF models** | GPU recommended; CPU works | `pip install -e .` | llama.cpp: `serving/llamacpp/serve_gguf.sh` (built from source) |
+| **Full-precision model** | GPU, about 24 GB (bf16, 8B) | `pip install -e .` | vLLM in its own environment: `serving/vllm/requirements.txt` |
+| **OpenAI baseline** | none | `pip install -e .` | none; set `OPENAI_API_KEY` |
+| **Evaluation** (scoring predictions) | CPU | `pip install -e ".[eval]"` | none |
 | **Training** | GPU (A100 40/80 GB for 8B, LoRA, bf16) | own environment: `training/requirements.txt` | none |
 | **Quantization** | GPU for the importance matrix; CPU works, slowly | `quantization/requirements.txt` + llama.cpp's converter requirements | none |
 
@@ -27,7 +27,7 @@ python -m nltk.downloader punkt_tab
 ## Local use with Ollama (no GPU needed)
 
 ```bash
-pip install "go-kgc[app]"
+pip install -e ".[app]"                          # from the repository folder
 python -m nltk.downloader punkt_tab
 ollama serve &                                   # if Ollama is not already running
 python apps/kg_app.py examples/docs/ --schema examples/ontology/ \
@@ -38,6 +38,9 @@ The model (`hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q4_K_M` by default; `--qu
 or `--quant Q8_0` for the larger versions) is pulled on first use. The pipeline sends the
 prompts in Qwen3's chat format with thinking turned off, decodes greedily and sets
 `num_ctx` to 10240, the same settings as the evaluated runs.
+
+How to install Ollama, manage the model versions, and run the apps with the example
+files: [`docs/apps.md`](apps.md).
 
 ### Memory (estimates; to be replaced by measurements)
 

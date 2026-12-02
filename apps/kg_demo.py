@@ -3,6 +3,7 @@ documents and ontology, in one browser page. The model runs locally in Ollama.
 
     python kg_demo.py                    # then open http://localhost:7860
     python kg_demo.py --quant Q4_K_M --port 8080
+    python kg_demo.py --size 14B          # a larger GO-KGC model (needs more memory)
 
 Two things in one page:
 
@@ -41,7 +42,7 @@ from rdflib import URIRef
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]   # sibling apps, and go_kgc/ without pip install
 from go_kgc.ollama_client import QWEN3_STOP, base_url, check_ollama, qwen3_prompt  # noqa: E402
-from kg_app import DEFAULT_QUANT, QUANTS, model_name  # noqa: E402
+from kg_app import DEFAULT_QUANT, QUANTS, SIZES, VERSIONS, model_name  # noqa: E402
 from provenance_view import ProvRun  # noqa: E402
 
 CHAT_SYSTEM = ("You are a knowledge graph construction assistant, expert in ontology-based information extraction, "
@@ -71,7 +72,9 @@ CITE_RE = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 STOP_WORDS = set("a an and are as at be by does did for from has have how in is it its of on or the this that "
                  "to was were what when where which who whom why with graph knowledge fact facts".split())
 NUM_CTX, CHAT_MAX_TOKENS = 10240, 2048
-CHARS_PER_TOKEN = 3.2                      # rough, for keeping the prompt inside num_ctx
+CHARS_PER_TOKEN = 2.8                      # conservative, for keeping the prompt inside num_ctx: English prose
+                                           # is ~4 characters per token, but Qwen3 splits numbers into single
+                                           # digits (Wikidata IDs, offsets) and IRIs and Turtle split finely
 CONTEXT_MAX_CHARS = 16000                  # about 5,000 tokens of run material at most; the rest is the chat
 KG_NOTE = "📊"                              # app messages in the chat that the model does not see
 GRAPH_NOTE_RE = re.compile(r"^_\(answered from the knowledge graph[^)]*\)_\s*")
@@ -679,7 +682,7 @@ def prov_open(prov_file, kg_file, onto_files, record_files, state):
     return state, f"Opened `{Path(prov_file).name}`.", gr.update(interactive=bool(state["facts"]))
 
 
-def build_ui(default_quant=DEFAULT_QUANT, default_model="", default_url=""):
+def build_ui(default_quant=f"8B:{DEFAULT_QUANT}", default_model="", default_url=""):
     import gradio as gr
     from kg_app_ui import ONTOLOGY_TYPES
 
@@ -720,8 +723,8 @@ def build_ui(default_quant=DEFAULT_QUANT, default_model="", default_url=""):
                         with gr.Accordion("Progress", open=False):
                             log = gr.Textbox(lines=12, max_lines=12, show_label=False, autoscroll=True)
                         with gr.Accordion("Model", open=False):
-                            quant = gr.Radio([(f"{k}  ({v})", k) for k, v in QUANTS.items()], value=default_quant,
-                                             label="GO-KGC version (downloaded once)")
+                            quant = gr.Dropdown([(v, k) for k, v in VERSIONS.items()], value=default_quant,
+                                                label="GO-KGC version (downloaded once)")
                             model = gr.Textbox(label="Other Ollama model (empty: the version above)", value=default_model)
                             url = gr.Textbox(label="Ollama URL (empty: $OLLAMA_HOST or http://localhost:11434)",
                                              value=default_url)
@@ -789,11 +792,12 @@ def main():
     ap.add_argument("--port", type=int, default=None,
                     help="port of the page (default: the first free one from 7860 up)")
     ap.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to reach the demo from other machines")
-    ap.add_argument("--quant", default=DEFAULT_QUANT, choices=list(QUANTS), help="default GO-KGC version")
+    ap.add_argument("--size", default="8B", choices=list(SIZES), help="default GO-KGC model size")
+    ap.add_argument("--quant", default=DEFAULT_QUANT, choices=list(QUANTS), help="default GO-KGC quantization")
     ap.add_argument("--model", default="", help="preset another Ollama model")
     ap.add_argument("--ollama_url", default="", help="default Ollama URL")
     a = ap.parse_args()
-    build_ui(a.quant, a.model, a.ollama_url).queue().launch(server_name=a.host, server_port=a.port)
+    build_ui(f"{a.size}:{a.quant}", a.model, a.ollama_url).queue().launch(server_name=a.host, server_port=a.port)
 
 
 if __name__ == "__main__":

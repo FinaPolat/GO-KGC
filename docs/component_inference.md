@@ -70,7 +70,7 @@ eval_inputs/
    once, even if Slurm puts them on the same node:
 ```bash
 cd ~/inference
-sbatch serving/vllm/serve_vllm.sh FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1 8001
+sbatch serving/vllm/serve_vllm.sh FinaPolat/Qwen3-8B-GO-KGC 8001
 ```
    Usage: `sbatch serving/vllm/serve_vllm.sh <hf_model> [port] [served_name]`. The port defaults
    to 8000, and the served name (what clients must send as `model`) defaults to the
@@ -80,7 +80,7 @@ sbatch serving/vllm/serve_vllm.sh FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1 800
 2. **Start a client per server**, using the job IDs that `sbatch` printed. Use one
    output folder per model:
 ```bash
-sbatch evaluation/component/batch_client_inference.sh eval_inputs predictions/GO-KGC-joint-epoch1 server_registry/server_info_<JOB1>.json
+sbatch --dependency=after:<JOB1> evaluation/component/batch_client_inference.sh eval_inputs predictions/GO-KGC-joint-epoch1 server_registry/server_info_<JOB1>.json
 ```
  
    Usage: `sbatch evaluation/component/batch_client_inference.sh <input_dir> <output_dir> <server_info.json>`.
@@ -161,7 +161,7 @@ through:
 | `CLIENT` | `evaluation/component/async_client_inference.py` | client script used by the batch job |
 | `REGISTRY_DIR` | `$SLURM_SUBMIT_DIR/server_registry` | where `serve_vllm.sh` writes the server info |
  
-For example: `CONCURRENCY=48 sbatch evaluation/component/batch_client_inference.sh ...`
+For example: `sbatch --export=ALL,CONCURRENCY=48 evaluation/component/batch_client_inference.sh ...`
  
 ## Timing (vLLM)
  
@@ -253,7 +253,7 @@ Optional settings, set in front of `sbatch`:
 | `TEMPERATURE` | 0 | sampling temperature (`-1` to not send one) |
 | `MAX_RETRIES` | 5 | attempts per request |
  
-For example: `MAX_OUTPUT_TOKENS=16000 sbatch evaluation/component/run_openai_inference.sh ...`. Some clusters
+For example: `sbatch --export=ALL,MAX_OUTPUT_TOKENS=16000 evaluation/component/run_openai_inference.sh ...`. Some clusters
 don't pass such variables on to the job. If a setting doesn't seem to take effect,
 check the settings line at the top of the job log.
  

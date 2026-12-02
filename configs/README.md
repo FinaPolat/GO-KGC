@@ -1,6 +1,6 @@
 # Run configurations
 
-`configs/pipeline/*.yaml` hold the pipeline settings of each experiment in the paper. Pass
+`configs/pipeline/*.yaml` hold the pipeline settings of each of our experiments. Pass
 one with `--config`. Options given on the command line override the file. The inputs, the
 ontology, `--out_dir` and the server (`--server_info`, which serving/ writes) stay on the
 command line, because they change from run to run.
@@ -18,7 +18,8 @@ runs a whole split.
 
 | Experiment | Config | Model server |
 |---|---|---|
-| GO-KGC, full precision (main results) | `go-kgc.yaml` | `serving/vllm/serve_vllm.sh FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1` |
+| GO-KGC, full precision (main results) | `go-kgc.yaml` | `serving/vllm/serve_vllm.sh FinaPolat/Qwen3-8B-GO-KGC` |
+| GO-KGC 14B / 32B | `go-kgc.yaml` | `serve_vllm.sh FinaPolat/Qwen3-14B-GO-KGC-sft-joint-epoch1` (1 GPU) / `...-32B-...` (2 GPUs) |
 | Qwen3-8B, not fine-tuned | `go-kgc.yaml` | `serve_vllm.sh Qwen/Qwen3-8B` |
 | Ablation: extraction-only + linking-only models | `go-kgc.yaml` + `--linking_server_info <linker>` | two vLLM servers |
 | GO-KGC Q8_0 / Q6_K / Q4_K_M (quantization results) | `go-kgc_llamacpp.yaml` | `serving/llamacpp/serve_gguf.sh FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:<QUANT>` |

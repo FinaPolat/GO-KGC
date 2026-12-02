@@ -92,7 +92,7 @@ sbatch serving/vllm/serve_vllm.sh FinaPolat/$M                  # -> server_info
 mkdir -p eval_inputs
 ln -sf ../data/go-kgc/prompts/extraction/test.jsonl eval_inputs/test_extraction.jsonl
 ln -sf ../data/go-kgc/prompts/linking/test.jsonl    eval_inputs/test_linking.jsonl
-sbatch evaluation/component/batch_client_inference.sh eval_inputs predictions/$M server_registry/server_info_<JOB>.json
+sbatch --dependency=after:<JOB> evaluation/component/batch_client_inference.sh eval_inputs predictions/$M server_registry/server_info_<JOB>.json
 
 for side in "--exclude_domains webnlg2020 in" "--domains webnlg2020 out"; do
   set -- $side

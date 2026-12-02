@@ -107,7 +107,7 @@ sbatch serving/vllm/serve_vllm.sh <hf_model> 8000
 **3. Run the pipeline** on one category (submit right away, the job waits for the server):
 
 ```bash
-sbatch scripts/slurm/run_gokgc.sh server_registry/server_info_<JOB_ID>.json kg_out/dev/1_Airport \
+sbatch --dependency=after:<JOB_ID> scripts/slurm/run_gokgc.sh server_registry/server_info_<JOB_ID>.json kg_out/dev/1_Airport \
     data/go-kgc/documents/dev/docs/1_Airport -- \
     --ontology data/go-kgc/documents/dev/ontologies/1_Airport \
     --kb dictionary --dictionary data/go-kgc/kb/entities.json
@@ -136,6 +136,74 @@ python evaluation/evaluate.py --run_dir kg_out/test --source data/go-kgc/documen
 ```bash
 sbatch scripts/slurm/run_gokgc_openai.sh data/go-kgc/documents/test kg_out_openai/test/gpt-4.1 gpt-4.1
 ```
+
+## On your own machine (no cluster)
+
+`scripts/run_split.py` runs every category of a split, each with its own ontology, and
+scores the split, exactly as the Slurm jobs do. It is plain Python, so it works on Windows,
+macOS and Linux. The model runs on whatever the machine has.
+
+**Ollama (any machine: CPU, laptop GPU, workstation GPU).** Install Ollama
+(`docs/apps.md`, section 1) and keep it running. It uses an NVIDIA, AMD or Apple GPU
+automatically when there is one, and the CPU otherwise. The model is downloaded on the
+first run.
+
+```bash
+python scripts/run_split.py data/go-kgc/documents/test --config configs/pipeline/go-kgc_ollama.yaml
+```
+
+This runs Q4_K_M with the reference settings (windows of 2 sentences, stride 1, the closed
+KB, top 10, `num_ctx` 10240). Pick the version and the number of parallel requests for the
+hardware; everything after `--` goes to `go-kgc run`:
+
+| Hardware | Version | Parallel requests | Command after `--` |
+|---|---|---|---|
+| CPU only, 8-16 GB RAM | Q4_K_M | 1 | `--concurrency 1` |
+| Laptop GPU, 8 GB VRAM | Q4_K_M | 1-2 | `--concurrency 2` |
+| GPU with 16-24 GB | Q8_0 | 4 (the default) | `--model hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q8_0` |
+| A100 / H100 (40-80 GB) | Q8_0 | 8 | `--model ...:Q8_0 --concurrency 8` |
+
+Ollama answers `OLLAMA_NUM_PARALLEL` requests at a time (default 1; more requests wait), so
+for more than one, set it before starting the server, e.g.
+`OLLAMA_NUM_PARALLEL=8 ollama serve` (Windows: set it as a user environment variable and
+restart Ollama). Each parallel request needs about 1.5 GB more memory (the 10,240-token
+context). `ollama ps` shows whether the model runs on the GPU (`100% GPU`) or partly on the
+CPU, which is much slower: then use a smaller version or fewer parallel requests.
+
+On a CPU, expect a split to take hours (the test split has 237 documents, each several
+windows plus one linking prompt per entity mention). Try a few categories first:
+`--categories 1_Airport 2_Building`. An interrupted run resumes where it stopped: run the
+same command again.
+
+**vLLM (a Linux machine with a GPU of 24 GB or more): the full-precision model**, the
+setting of our main results. Start the server in one terminal, in vLLM's own
+environment (`serving/vllm/requirements.txt`), with the settings of `serve_vllm.sh`:
+
+```bash
+vllm serve FinaPolat/Qwen3-8B-GO-KGC --dtype bfloat16 --max-model-len 10240 \
+    --gpu-memory-utilization 0.9 --seed 42 --port 8000
+```
+
+and run the split in another, in the go-kgc environment:
+
+```bash
+python scripts/run_split.py data/go-kgc/documents/test --config configs/pipeline/go-kgc.yaml -- \
+    --url http://localhost:8000/v1/chat/completions --model FinaPolat/Qwen3-8B-GO-KGC
+```
+
+The 8B model in bf16 needs about 17 GB of GPU memory plus the KV cache: an A100 runs it
+with the config's 24 parallel requests; on 24 GB, add `--concurrency 8`. vLLM does not run
+on Windows itself (use WSL2, or Ollama).
+
+**llama.cpp's `llama-server`** (the engine of our GGUF results; no Ollama needed),
+built on your own machine: start it as `serve_gguf.sh` does (`-ngl 999 -c $((4*10240)) -np 4
+--jinja --reasoning-format none --seed 42`, see `docs/llamacpp.md`), then run the split with
+`--config configs/pipeline/go-kgc_llamacpp.yaml -- --url http://localhost:8080/v1/chat/completions
+--model <the name given with --alias> --concurrency 4`.
+
+**Output** (all three): the graphs in `kg_out/<split>_<model or config>/<category>/`, the scores
+in `results/<split>_<model or config>/report.txt` (`--out` and `--results` to change them).
+`python scripts/run_split.py --help` lists the options.
 
 ## Data
 
@@ -251,7 +319,7 @@ sbatch scripts/slurm/run_gokgc.sh <server_info.json> <out_dir> <input> [<input> 
 Offline linking, with BM25 over the linking data's candidate descriptions:
 
 ```bash
-sbatch scripts/slurm/run_gokgc.sh server_registry/server_info_<JOB_ID>.json kg_out/dev/1_Airport \
+sbatch --dependency=after:<JOB_ID> scripts/slurm/run_gokgc.sh server_registry/server_info_<JOB_ID>.json kg_out/dev/1_Airport \
     data/go-kgc/documents/dev/docs/1_Airport -- \
     --ontology data/go-kgc/documents/dev/ontologies/1_Airport \
     --kb dictionary --dictionary data/go-kgc/kb/entities.json
@@ -261,7 +329,7 @@ Online linking through the Wikipedia API, as in training (the node must reach
 Wikipedia; the pipeline checks before it starts):
 
 ```bash
-sbatch scripts/slurm/run_gokgc.sh server_registry/server_info_<JOB_ID>.json kg_out/dev/1_Airport \
+sbatch --dependency=after:<JOB_ID> scripts/slurm/run_gokgc.sh server_registry/server_info_<JOB_ID>.json kg_out/dev/1_Airport \
     data/go-kgc/documents/dev/docs/1_Airport -- \
     --ontology data/go-kgc/documents/dev/ontologies/1_Airport \
     --kb wikipedia --user_agent "GO-KGC/1.0 (your.name@uva.nl)"
@@ -272,7 +340,7 @@ sbatch scripts/slurm/run_gokgc.sh server_registry/server_info_<JOB_ID>.json kg_o
   model to load, checks that the server serves the model named in the file, and only
   then runs the pipeline. The job needs no GPU.
 - **Submit from the repository root**: the job runs the `go_kgc` of the folder it is
-  submitted from (or the one set with `ROOT=/path/to/go-kgc sbatch ...`), with
+  submitted from (or the one set with `sbatch --export=ALL,ROOT=/path/to/go-kgc ...`), with
   the environment `~/.venv`.
 - **Its log** is `slurm-<JOB_ID>.out` in the folder you submitted from: the server checks, then the
   pipeline's progress and counts. `tail -f slurm-<JOB_ID>.out` follows it.
@@ -406,7 +474,7 @@ runs the pipeline per category, with input `<split>/docs/<category>`, ontology
 `<split>/ontologies/<category>` and output `<out_root>/<category>`:
 
 ```bash
-sbatch scripts/slurm/run_gokgc.sh --split data/go-kgc/documents/dev server_registry/server_info_<JOB_ID>.json kg_out/dev -- \
+sbatch --dependency=after:<JOB_ID> scripts/slurm/run_gokgc.sh --split data/go-kgc/documents/dev server_registry/server_info_<JOB_ID>.json kg_out/dev -- \
     --kb dictionary --dictionary data/go-kgc/kb/entities.json
 ```
 
@@ -419,11 +487,11 @@ sbatch scripts/slurm/run_gokgc.sh --split data/go-kgc/documents/dev server_regis
 
 - **Scores at the end.** After the last category, the job runs `evaluate.py` on
   `<out_root>` against `<split_dir>/documents_source.jsonl`, into
-  `results/<split>_<model>/` (e.g. `results/test_Qwen3-8B-GO-KGC-sft-joint-epoch1/report.txt`),
+  `results/<split>_<model>/` (e.g. `results/test_Qwen3-8B-GO-KGC/report.txt`),
   with `data/go-kgc/ontology/hierarchy.xml` for SS. `RESULTS=<folder>` changes where the scores go,
   `EVALUATE=0` skips them, `HIERARCHY=<file>` takes another hierarchy. If categories
   failed, what is there is scored anyway; evaluate again once they are complete.
-- **Some categories only:** `CATEGORIES="1_Airport 2_Airport 3_Airport" sbatch scripts/slurm/run_gokgc.sh --split ...`.
+- **Some categories only:** `sbatch --export=ALL,CATEGORIES="1_Airport 2_Airport 3_Airport" scripts/slurm/run_gokgc.sh --split ...`.
 - **A failed category doesn't stop the others.** The log ends with how many categories
   finished and which failed; the job then exits with code 1. Submit the same command
   again: every category's answers are in its `llm_cache.jsonl`, so only the missing
@@ -804,6 +872,8 @@ python evaluation/evaluate.py --predictions <dev_messages_predictions.jsonl> \
 
 Run from the repository root. The first four need no data files, network or server.
 `test_pipeline`, `test_kg_writer`, `test_demo` and `test_ollama` need NLTK's `punkt_tab`.
+`test_demo` and `test_demo_context` also need Gradio (`pip install -e '.[app]'`) and are
+skipped without it.
 
 | Test | Command | Checks |
 |---|---|---|

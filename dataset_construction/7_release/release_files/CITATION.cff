@@ -1,10 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this dataset, please cite it and the paper below."
+message: "If you use this dataset, please cite it."
 type: dataset
 title: "GO-KGC dataset"
 version: "1.0"
-doi: "<ZENODO DOI>"
+doi: "10.5281/zenodo.24691470"
 license: CC-BY-NC-SA-4.0
+repository-code: "https://github.com/FinaPolat/GO-KGC"
+url: "https://doi.org/10.5281/zenodo.24691470"
 authors:
   - family-names: Polat
     given-names: Fina
@@ -23,20 +25,6 @@ keywords:
   - grounding
   - DBpedia
   - Wikidata
-preferred-citation:
-  type: conference-paper
-  title: "GO-KGC: Grounded, Ontology-based Knowledge Graph Construction with Small, Locally Deployable Language Models"
-  authors:
-    - family-names: Polat
-      given-names: Fina
-    - family-names: Tiddi
-      given-names: Ilaria
-    - family-names: Groth
-      given-names: Paul
-  conference:
-    name: "Extended Semantic Web Conference (ESWC 2027)"
-  year: 2027
-  notes: "Submitted"
 references:
   - type: data
     title: "OSKGC: A benchmark for Ontology Schema-based Knowledge Graph Construction from Text"

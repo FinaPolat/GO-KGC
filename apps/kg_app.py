@@ -1,18 +1,18 @@
 """GO-KGC app: documents + ontology (+ an optional candidate dictionary) -> knowledge graph,
 with the fine-tuned GO-KGC model running locally in Ollama.
 
-    python kg_app.py my_docs/ --schema my_ontology.ttl --out my_kg
-    python kg_app.py report.txt notes.md --schema onto/ --dictionary entities.json --out my_kg
+    python apps/kg_app.py examples/docs/ --schema examples/ontology/ --dictionary examples/entities.json --out my_kg
+    python apps/kg_app.py report.txt notes.md --schema onto/ --out my_kg
 
 Writes my_kg/kg.ttl (the graph) and my_kg/prov.ttl (where in the text every triple was
 found), with report.json listing what was skipped or doubtful.
 
   documents   .txt / .md files, or folders of them
   --schema    the ontology: Turtle, RDF/XML, N-Triples, ... files, or one folder of them
-              (an ontology and its constraints file are merged)
-  --dictionary  optional: entities to link to, as {id: {wikipedia_title, short_description,
-              wikipedia_summary, wikidata_id}} JSON or JSONL with id, label, description,
-              aliases.
+              (e.g. a category's classes and relations files; they are merged)
+  --dictionary  optional: entities to link to, as {id: {title, short_description,
+              long_description, sameAs, is_disambiguation}} JSON (the dataset's kb/entities.json;
+              the earlier keys work too), or JSONL with an id and the same keys.
   --kb        where link candidates come from. auto (default): the dictionary if given,
               else the Wikipedia API (as for the training data), else, with no internet,
               no linking (entities get minted IRIs). Or: dictionary, wikipedia, wikidata,
@@ -21,8 +21,9 @@ found), with report.json listing what was skipped or doubtful.
 
 Ollama must be running (`ollama serve` or the Ollama app). The model is the GO-KGC GGUF
 on Hugging Face (hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf); Ollama downloads it on the
-first run (--quant picks the version, --model any other Ollama model). Any option of
-`pipeline.py run` can be added after `--`, e.g. `-- --window 3 --classes Airport,City`.
+first run. --size picks 8B (default), 14B or 32B, --quant the quantization (Q4_K_M default,
+Q6_K, Q8_0), --model any other Ollama model. Any option of
+`go-kgc run` can be added after `--`, e.g. `-- --window 3 --classes Airport,City`.
 """
 import argparse
 import sys
@@ -33,15 +34,34 @@ sys.path[:0] = [str(HERE), str(HERE.parent)]   # sibling apps, and go_kgc/ witho
 from go_kgc import pipeline  # noqa: E402
 
 HF_REPO = "FinaPolat/Qwen3-8B-GO-KGC-joint-gguf"
-QUANTS = {"Q4_K_M": "5.0 GB, fits in 8 GB of RAM; within 0.4 points of full precision",
-          "Q6_K": "6.7 GB",
-          "Q8_0": "8.7 GB, closest to the original model"}
+# the published GO-KGC GGUFs: size -> Hugging Face repo, and file size in GB per quantization
+SIZES = {"8B": "FinaPolat/Qwen3-8B-GO-KGC-joint-gguf",
+         "14B": "FinaPolat/Qwen3-14B-GO-KGC-joint-gguf",
+         "32B": "FinaPolat/Qwen3-32B-GO-KGC-joint-gguf"}
+GGUF_GB = {"8B": {"Q4_K_M": 5.0, "Q6_K": 6.7, "Q8_0": 8.7},
+           "14B": {"Q4_K_M": 9.0, "Q6_K": 12.1, "Q8_0": 15.7},
+           "32B": {"Q4_K_M": 19.8, "Q6_K": 26.9, "Q8_0": 34.8}}
+QUANTS = {"Q4_K_M": "smallest; runs without a GPU",
+          "Q6_K": "in between",
+          "Q8_0": "closest to the original model"}
+DEFAULT_SIZE = "8B"
 DEFAULT_QUANT = "Q4_K_M"   # runs without a GPU on most machines; see docs/installation.md
+# every published version as "<size>:<quant>"; a bare quant ("Q4_K_M") means the 8B model
+VERSIONS = {f"{s}:{q}": f"GO-KGC {s} {q} ({GGUF_GB[s][q]:g} GB; {QUANTS[q]})"
+            for s in SIZES for q in QUANTS}
 
 
-def model_name(quant=DEFAULT_QUANT):
-    """The Ollama name of a published GO-KGC quantization."""
-    return f"hf.co/{HF_REPO}:{quant}"
+def split_version(version=DEFAULT_QUANT, size=None):
+    """'14B:Q6_K' -> ('14B', 'Q6_K'); 'Q6_K' -> (size or '8B', 'Q6_K')."""
+    s, _, q = version.rpartition(":")
+    return (s or size or DEFAULT_SIZE), q
+
+
+def model_name(quant=DEFAULT_QUANT, size=None):
+    """The Ollama name of a published GO-KGC quantization: model_name('Q4_K_M'),
+    model_name('Q4_K_M', '14B') or model_name('14B:Q4_K_M')."""
+    s, q = split_version(quant, size)
+    return f"hf.co/{SIZES[s]}:{q}"
 
 
 DEFAULT_MODEL = model_name()
@@ -106,8 +126,12 @@ def main(argv=None):
     ap.add_argument("--user_agent", help="User-Agent for the Wikipedia/Wikidata APIs, with your contact, "
                                          f"e.g. 'my-app/1.0 (me@uni.nl)' (default: {APP_USER_AGENT})")
     ap.add_argument("--out", default="kg_out", help="output folder (default: %(default)s)")
+    ap.add_argument("--size", default=DEFAULT_SIZE, choices=list(SIZES),
+                    help="GO-KGC model size (default: %(default)s); larger sizes need more "
+                         "memory: " + "; ".join(f"{s} {GGUF_GB[s]['Q4_K_M']:g}-{GGUF_GB[s]['Q8_0']:g} GB"
+                                                for s in SIZES))
     ap.add_argument("--quant", default=DEFAULT_QUANT, choices=list(QUANTS),
-                    help="which GO-KGC version: " + "; ".join(f"{k} {v}" for k, v in QUANTS.items())
+                    help="quantization: " + "; ".join(f"{k} {v}" for k, v in QUANTS.items())
                          + " (default: %(default)s)")
     ap.add_argument("--model", help="any other Ollama model instead, e.g. a local build (overrides --quant)")
     ap.add_argument("--ollama_url", help="Ollama server (default: $OLLAMA_HOST or http://localhost:11434)")
@@ -116,7 +140,7 @@ def main(argv=None):
     ap.add_argument("--strict", action="store_true",
                     help="drop triples outside the relation's domain or range (default: keep and report)")
     a = ap.parse_args(argv)
-    return build_kg(a.documents, a.schema, a.out, a.model or model_name(a.quant), a.dictionary, a.kb, a.user_agent,
+    return build_kg(a.documents, a.schema, a.out, a.model or model_name(a.quant, a.size), a.dictionary, a.kb, a.user_agent,
                     a.ollama_url, a.link_target, a.strict, extra)
 
 

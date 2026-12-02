@@ -9,7 +9,7 @@ No GPU is needed; a GPU makes it faster.
 | `apps/kg_app_ui.py` | the same in a browser page | `python apps/kg_app_ui.py`, then open the address it prints |
 | `apps/kg_demo.py` | demo: chat with the model, build a graph, ask about it, see how each triple was found | `python apps/kg_demo.py`, then open the address it prints |
 
-All three run the same pipeline as the paper's experiments (`go-kgc run` with the Ollama
+All three run the same pipeline as our experiments (`go-kgc run` with the Ollama
 backend): the training prompts, sentence windows, grounding, linking and RDF output.
 
 ## 1. Install
@@ -45,16 +45,21 @@ each model version needs.
 
 ## 2. The model in Ollama
 
-The GO-KGC model is published as GGUF files on Hugging Face
-([FinaPolat/Qwen3-8B-GO-KGC-joint-gguf](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf)),
-in three versions. The apps download the one they need on first use, so the commands below
+The GO-KGC models are published as GGUF files on Hugging Face, in three sizes and three
+quantizations each. The apps download the one they need on first use, so the commands below
 are only needed to download ahead of time, check, or free disk space.
 
-| Version | Ollama name | Download | |
-|---|---|---|---|
-| Q4_K_M (default) | `hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q4_K_M` | ~5.0 GB | fits in 8 GB of RAM; within 0.4 points of full precision |
-| Q6_K | `hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q6_K` | ~6.7 GB | in between |
-| Q8_0 | `hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q8_0` | ~8.7 GB | closest to the original model |
+| Size | Hugging Face | Q4_K_M (default) | Q6_K | Q8_0 |
+|---|---|---|---|---|
+| **8B** (default; 4 epochs, recommended) | [Qwen3-8B-GO-KGC-joint-gguf](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf) | 5.0 GB | 6.7 GB | 8.7 GB |
+| 14B (1 epoch) | [Qwen3-14B-GO-KGC-joint-gguf](https://huggingface.co/FinaPolat/Qwen3-14B-GO-KGC-joint-gguf) | 9.0 GB | 12.1 GB | 15.7 GB |
+| 32B (1 epoch) | [Qwen3-32B-GO-KGC-joint-gguf](https://huggingface.co/FinaPolat/Qwen3-32B-GO-KGC-joint-gguf) | 19.8 GB | 26.9 GB | 34.8 GB |
+
+The Ollama name is `hf.co/<repo>:<quantization>`, e.g.
+`hf.co/FinaPolat/Qwen3-14B-GO-KGC-joint-gguf:Q4_K_M`. A model needs about its file size in
+memory (RAM, or GPU memory if it fits there) plus 1-2 GB for the context: the 8B Q4_K_M runs
+in 8 GB of RAM without a GPU; the 32B needs a machine with 24 GB or more. Q4_K_M is the
+smallest; Q8_0 is closest to the original model.
 
 ```bash
 M=hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf
@@ -67,8 +72,8 @@ ollama stop $M:Q4_K_M        # unload it from memory (it stays on disk)
 ollama rm $M:Q4_K_M          # delete it from disk
 ```
 
-- The apps pick the version with `--quant` (or *Model version* in the browser pages); any
-  other Ollama model can be given with `--model`.
+- The apps pick the model with `--size` (8B, 14B, 32B) and `--quant` (or *Model version* in
+  the browser pages); any other Ollama model can be given with `--model`.
 - Models are stored in `~/.ollama/models` (macOS, and Linux when you start `ollama serve`
   yourself), `/usr/share/ollama/.ollama/models` (Linux service) or
   `C:\Users\<you>\.ollama\models` (Windows). To store them elsewhere, for example on a larger
@@ -131,7 +136,7 @@ python apps/kg_app.py examples/docs/ --schema examples/ontology/ --out my_kg -- 
 
 `python apps/kg_app.py --help` lists every option.
 
-To run and score a whole split of the dataset (all categories, as in the paper) on your own
+To run and score a whole split of the dataset (all categories, as in our experiments) on your own
 machine, with Ollama on a CPU or GPU or with vLLM on a GPU: `scripts/run_split.py`, see
 [`docs/pipeline.md`](pipeline.md#on-your-own-machine-no-cluster).
 
@@ -181,7 +186,7 @@ With the example files:
 2. **Ontology:** drop both files of `examples/ontology/` in *Ontology / schema*.
 3. **Dictionary:** drop `examples/entities.json` in *Candidate dictionary*.
 4. **Link entities to:** keep *auto* (the dictionary when one is given).
-5. **Model version:** Q4_K_M, or a bigger version if you have the memory.
+5. **Model version:** GO-KGC 8B Q4_K_M, or a larger quantization or size if you have the memory.
 6. Press **Build knowledge graph**. *Progress* shows the pipeline's log; when it is done,
    *kg.ttl* shows the graph and *Download* has `kg.ttl`, `prov.ttl`, `report.json` and a zip
    of all three.
@@ -212,7 +217,8 @@ extracted. It uses the app's pipeline (`kg_app.py`) and changes nothing in it.
 
 ```bash
 python apps/kg_demo.py                     # Q4_K_M; then open the address it prints
-python apps/kg_demo.py --quant Q8_0        # the largest version
+python apps/kg_demo.py --quant Q8_0        # the 8B model, closest to full precision
+python apps/kg_demo.py --size 14B          # the 14B model (Q4_K_M, 9 GB)
 ```
 
 A first try with the example files:
@@ -340,8 +346,8 @@ used them; otherwise add them under *Open an earlier run*.
 
 ### Settings
 
-- `--quant` (Q4_K_M, the default; Q6_K; Q8_0) picks the version; the page has the same choice
-  under *Model*.
+- `--size` (8B, the default; 14B; 32B) and `--quant` (Q4_K_M, the default; Q6_K; Q8_0) pick
+  the model; the page has the same choice under *Model*.
 - `--model` presets another Ollama model, and `--ollama_url` another Ollama server.
 - `--host 0.0.0.0` makes the page reachable from other machines on your network, and
   `--port` changes the port.
