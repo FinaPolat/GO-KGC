@@ -33,7 +33,10 @@ ollama -v              # prints the version; if it says it cannot connect, start
 ollama serve           # in a separate terminal (not needed when the Ollama app is running)
 ```
 
-**GO-KGC.** From the repository's folder, with Python 3.10 or later:
+**GO-KGC.** From the repository's folder, with Python 3.10 or later (on a Mac, `python3` is
+often Apple's 3.9: `brew install python@3.12`, then `python3.12 -m venv .venv && source
+.venv/bin/activate`). `bash scripts/quickstart.sh` does all of this section and the next, and
+builds the example graph:
 
 ```bash
 pip install -e ".[app]"            # the pipeline, plus Gradio for the browser pages

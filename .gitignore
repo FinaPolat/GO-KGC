@@ -37,3 +37,7 @@ predictions/
 eval_inputs/
 eval_inputs_devtest/
 logs/
+
+# quickstart.sh
+pip_install.log
+ollama_serve.log

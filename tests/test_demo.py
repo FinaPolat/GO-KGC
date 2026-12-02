@@ -18,9 +18,16 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parent / "apps")]
 sys.path.insert(0, str(HERE))
 
+try:
+    import gradio  # noqa: F401
+except ImportError:
+    print("SKIP: the demo needs Gradio: pip install -e '.[app]'")
+    sys.exit(0)
+
 import test_ollama as T  # noqa: E402  (fake server, documents, ontology, dictionary)
 import kg_demo as D  # noqa: E402
-from kg_app import DEFAULT_MODEL  # noqa: E402
+from kg_app import model_name  # noqa: E402
+DEFAULT_MODEL = model_name("Q8_0")   # the version the tests below ask for
 
 CHAT = []   # (prompt, options) of every streamed request
 
@@ -93,6 +100,11 @@ def main():
     srv, url = start()
     chat = lambda msg, hist, state=None, graph=False, temp=0.7: last(D.respond(
         msg, hist, state or {}, graph, temp, D.CHAT_SYSTEM, "Q8_0", "", url))
+
+    # 0. versions: a bare quantization is the 8B model; "<size>:<quant>" picks the size
+    assert model_name("Q8_0") == "hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q8_0"
+    assert D.current_model("14B:Q4_K_M", "") == "hf.co/FinaPolat/Qwen3-14B-GO-KGC-joint-gguf:Q4_K_M"
+    assert D.current_model("32B:Q6_K", " my-model ") == "my-model"
 
     # 1. split_thinking
     assert D.split_thinking("Hi") == ("", "Hi", True)

@@ -62,7 +62,7 @@ sbatch -t 02:00:00 --dependency=after:$S scripts/slurm/run_gokgc.sh --split data
     server_registry/server_info_$S.json kg_out/test_$M -- --config configs/pipeline/go-kgc.yaml
 ```
 
-Score them as in `README.md` ("Evaluate"), with `--linking_gold build/prompts/v2/linking/test.jsonl`.
+Score them as in [reproducing.md](reproducing.md#2-evaluation), with `--linking_gold build/prompts/v2/linking/test.jsonl`.
 
 ## Keep in mind
 

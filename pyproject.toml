@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "go-kgc"
 version = "0.1.0"
 description = "Grounded, ontology-based knowledge graph construction with small, locally deployable language models"
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "University of Amsterdam (UvA)" }]
 dependencies = [
@@ -25,10 +26,10 @@ dependencies = [
 # training and vLLM serving have their own pinned requirements files
 # (training/requirements.txt, serving/vllm/requirements.txt).
 [project.optional-dependencies]
-eval = ["unidecode", "python-dateutil", "matplotlib"]
+eval = ["unidecode", "python-dateutil", "matplotlib"]   # matplotlib: scripts/plot_results.py
 app = ["gradio"]
 check-template = ["transformers"]   # python -m go_kgc.ollama_client check_template <model_dir>
-dev = ["pytest", "unidecode", "python-dateutil"]
+dev = ["pytest", "unidecode", "python-dateutil", "matplotlib"]
 
 [project.scripts]
 go-kgc = "go_kgc.pipeline:main"

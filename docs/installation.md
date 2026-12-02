@@ -13,7 +13,7 @@ software. Each GPU task has its own environment with the versions of the reporte
 | **Batch runs on a server with the GGUF models** | GPU recommended; CPU works | `pip install -e .` | llama.cpp: `serving/llamacpp/serve_gguf.sh` (built from source) |
 | **Full-precision model** | GPU, about 24 GB (bf16, 8B) | `pip install -e .` | vLLM in its own environment: `serving/vllm/requirements.txt` |
 | **OpenAI baseline** | none | `pip install -e .` | none; set `OPENAI_API_KEY` |
-| **Evaluation** (scoring predictions) | CPU | `pip install -e ".[eval]"` | none |
+| **Evaluation** (scoring predictions, the result tables and figures; includes matplotlib) | CPU | `pip install -e ".[eval]"` | none |
 | **Training** | GPU (A100 40/80 GB for 8B, LoRA, bf16) | own environment: `training/requirements.txt` | none |
 | **Quantization** | GPU for the importance matrix; CPU works, slowly | `quantization/requirements.txt` + llama.cpp's converter requirements | none |
 
@@ -25,6 +25,9 @@ python -m nltk.downloader punkt_tab
 ```
 
 ## Local use with Ollama (no GPU needed)
+
+On macOS or Linux, `bash scripts/quickstart.sh` does all of this in one command and prints
+how long each step took (README, "Quick start"). By hand:
 
 ```bash
 pip install -e ".[app]"                          # from the repository folder

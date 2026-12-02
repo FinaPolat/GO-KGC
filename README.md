@@ -1,11 +1,11 @@
 # GO-KGC
 
-**Grounded, ontology-based knowledge graph construction with small, locally deployable
-language models.**
+**Grounded, Ontology-based Knowledge Graph Construction with Large and Small, locally deployable
+Language Models.**
 
-GO-KGC builds an RDF knowledge graph from text under a given ontology, using one fine-tuned
-8B model (Qwen3-8B) that runs locally, on a GPU server or, quantized to 4 bits, on a laptop
-without a GPU.
+GO-KGC builds an RDF knowledge graph from text under a given ontology, using fine-tuned
+Qwen3 models (8B, 14B or 32B) that run locally, on a GPU server or, quantized to 4 bits, on a laptop
+without a GPU. **To try it on your own computer, go to the [Quick start](#quick-start-about-15-minutes).**
 - **Extraction:** the model extracts triples whose subject, relation and object are each
   grounded in a text span, typed by the most specific class of the target ontology.
 - **Linking:** the same model links the entity mentions, including pronouns and other
@@ -16,19 +16,85 @@ without a GPU.
 | Resource | Where | Licence |
 |---|---|---|
 | Pipeline, apps, evaluation, training, dataset construction (this repository) | [https://github.com/FinaPolat/GO-KGC](https://github.com/FinaPolat/GO-KGC) | Apache-2.0 |
-| GO-KGC dataset: 10,171 texts with grounded triples, DBpedia-aligned ontologies, entity links, KB, prompts, annotation record | Zenodo, [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470); a copy on Hugging Face, [FinaPolat/GO-KGC](https://huggingface.co/datasets/FinaPolat/GO-KGC), with a dataset viewer | CC BY-NC-SA 4.0 (Wikipedia text CC BY-SA 4.0) |
-| Model, full precision | [FinaPolat/Qwen3-8B-GO-KGC](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC) (4 epochs; see [Results](#results)) | see the model card |
+| GO-KGC dataset: 10,171 texts with grounded triples, DBpedia-aligned ontologies, entity links, KB, prompts, annotation record | Zenodo, [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470); the texts and prompts also on Hugging Face, [FinaPolat/GO-KGC](https://huggingface.co/datasets/FinaPolat/GO-KGC), with a dataset viewer | CC BY-NC-SA 4.0 (Wikipedia text CC BY-SA 4.0) |
+| Model, full precision | [FinaPolat/Qwen3-8B-GO-KGC](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC) (finetuned for 4 epochs; see [Results](#results)) | see the model card |
 | Model, GGUF (Q8_0, Q6_K, Q4_K_M) | [FinaPolat/Qwen3-8B-GO-KGC-joint-gguf](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf), of the same model; used by the apps | see the model card |
+| Larger models (1 epoch), full precision and GGUF | 14B: [FinaPolat/Qwen3-14B-GO-KGC-sft-joint-epoch1](https://huggingface.co/FinaPolat/Qwen3-14B-GO-KGC-sft-joint-epoch1), [GGUF](https://huggingface.co/FinaPolat/Qwen3-14B-GO-KGC-joint-gguf); 32B: [FinaPolat/Qwen3-32B-GO-KGC-sft-joint-epoch1](https://huggingface.co/FinaPolat/Qwen3-32B-GO-KGC-sft-joint-epoch1), [GGUF](https://huggingface.co/FinaPolat/Qwen3-32B-GO-KGC-joint-gguf) | see the model cards |
 
 **Contents:**
+[Quick start](#quick-start-about-15-minutes) ·
+[How it works](#how-it-works) ·
 [Results](#results) ·
-[1. Quick installation](#1-quick-installation) ·
-[2. The apps](#2-the-apps) ·
-[3. The pipeline with a model server](#3-the-pipeline-with-a-model-server) ·
-[4. Rebuilding the dataset](#4-rebuilding-the-dataset) ·
-[5. Changing the prompts](#5-changing-the-prompts) ·
-[6. Training](#6-training) ·
-[7. Evaluation](#7-evaluation)
+[1. The apps](#1-the-apps) ·
+[2. Memory and speed](#2-memory-and-speed) ·
+[3. The pipeline](#3-the-pipeline) ·
+[4. The dataset](#4-the-dataset) ·
+[5. Reproducing the experiments](#5-reproducing-the-experiments) ·
+[Troubleshooting](#troubleshooting)
+
+## Quick start (about 15 minutes)
+
+Everything runs on your own computer (Linux, macOS or Windows) with
+[Ollama](https://ollama.com); no GPU, cluster or account is needed. Ollama uses an NVIDIA, AMD
+or Apple GPU automatically when there is one, and the CPU otherwise (which works, but slowly).
+
+**What you need:** Python 3.10 or later, [Ollama](https://ollama.com/download), 8 GB of
+memory or more (16 GB recommended), about 8 GB of free disk space (the model is 5 GB) and an
+internet connection for the first run.
+
+**Option A: one command** (Linux and macOS). It checks Python, Ollama and the memory, installs
+GO-KGC in `.venv`, downloads the model, builds a knowledge graph from the two example
+documents in `examples/` and checks the result:
+
+```bash
+git clone https://github.com/FinaPolat/GO-KGC && cd GO-KGC
+bash scripts/quickstart.sh             # --check: only check the setup; --category: also run and score one dataset category
+```
+
+**Option B: step by step** (any system):
+
+```bash
+# 1. Ollama: the installer from ollama.com/download (macOS, Windows) or, on Linux,
+#    curl -fsSL https://ollama.com/install.sh | sh. Check that it runs:
+ollama -v                              # if it cannot connect: `ollama serve` in a second terminal
+
+# 2. GO-KGC, in a virtual environment (Python 3.10 or later: python3 --version)
+git clone https://github.com/FinaPolat/GO-KGC && cd GO-KGC
+python3 -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -e ".[app,eval]"           # the pipeline, the browser apps, the evaluation and plotting (~1 minute)
+python -m nltk.downloader punkt_tab    # the sentence splitter's model
+
+# 3. the model, once (5 GB; shows its progress)
+ollama pull hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q4_K_M
+
+# 4. a first knowledge graph: 2 documents about airports, the Airport ontology, a local
+#    knowledge base to link to (works offline once the model is downloaded)
+python apps/kg_app.py examples/docs/ --schema examples/ontology/ \
+       --dictionary examples/entities.json --out my_kg
+```
+
+**Did it work?** The last lines of the output name the files written to `my_kg/`:
+- `kg.ttl`: the knowledge graph, with the ontology's classes and relations and the entities
+  linked to Wikidata (for example, an airport with its location and runway names);
+- `prov.ttl`: for every triple, the words and the sentence it was read from;
+- `report.json`: what was extracted (`"extraction": {"triplets": ...}`), how the entities
+  were linked (`"linking"`), and any problems (`failed_requests` should be 0).
+
+`scripts/quickstart.sh` prints the number of triples, the linking counts and three example
+triples for you.
+
+**Next:** open the demo in the browser, build the same graph by dropping in the example
+files, chat about it and see where each triple comes from ([1. The apps](#1-the-apps)):
+
+```bash
+python apps/kg_demo.py                 # then open the address it prints, e.g. http://127.0.0.1:7860
+```
+
+To build a graph from your own documents, ontology and knowledge base, use the same command
+with your files, the browser page `python apps/kg_app_ui.py`, or the pipeline
+([3. The pipeline](#3-the-pipeline)); to run the pipeline on the dataset and score it, see
+[3. The pipeline](#3-the-pipeline). If something goes wrong, see
+[Troubleshooting](#troubleshooting).
 
 ## How it works
 
@@ -80,71 +146,224 @@ had the best end-to-end linking F1 and a triple F1 within 0.1 of the best; it is
 
 All metrics are described in [docs/pipeline.md](docs/pipeline.md#evaluation). Every checkpoint
 of 1 to 7 epochs, and models trained without three domains, are on the Hub to reproduce these
-experiments; [section 7](#7-evaluation) shows how to score them and plot the results.
+experiments; [docs/reproducing.md](docs/reproducing.md#2-evaluation) shows how to score them and
+plot the results.
 
-## 1. Quick installation
+**The quantized model on your own computer.** The apps and the Quick start use the 4-bit GGUF
+version of the same model (Q4_K_M), so their scores differ slightly from the table above:
 
-The pipeline and the apps need no GPU: they talk to a model server over HTTP. Locally that
-is [Ollama](https://ollama.com/download) (CPU or any GPU); on a GPU server, vLLM or
-llama.cpp. With Python 3.10 or later:
+| Version | Test triple F1 | Test linking F1 |
+|---|---|---|
+| Full precision (vLLM, the table above) | 88.1 | 87.4 |
+| Q8_0 | *TBD* | *TBD* |
+| Q6_K | *TBD* | *TBD* |
+| Q4_K_M (the apps' default) | *TBD* | *TBD* |
+
+## 1. The apps
+
+Three ways to use the model on your own computer, with Ollama running (Quick start). The
+4-bit model (5 GB) is downloaded on first use if it is not there yet. The repository has a small example in `examples/`: two
+documents about airports, the Airport ontology of the dataset, and a knowledge base to link to.
 
 ```bash
-git clone https://github.com/FinaPolat/GO-KGC GO-KGC && cd GO-KGC
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -e ".[app,eval]"                           # the pipeline, the apps and the evaluation
-python -m nltk.downloader punkt_tab
+# command line: documents + ontology -> kg.ttl, prov.ttl, report.json
+python apps/kg_app.py examples/docs/ --schema examples/ontology/ \
+       --dictionary examples/entities.json --out my_kg
+
+# the same in a browser page (open the address it prints)
+python apps/kg_app_ui.py
+
+# demo: build a graph, chat about it (the model sees the facts, entities, linking
+# candidates and pipeline settings, and cites facts as [n]), and see each triple's provenance
+python apps/kg_demo.py
 ```
 
-`pip install -e .` installs the pipeline alone; `".[app]"` adds the browser apps, `".[eval]"`
-the evaluation. Training, vLLM and quantization have their own GPU environments:
-[docs/installation.md](docs/installation.md) lists what each use needs, with the memory each
-model version takes.
+Other versions of the model: `--quant Q8_0` or `--quant Q6_K`; the larger models:
+`--size 14B` (9 GB) or `--size 32B` (20 GB), see [2. Memory and speed](#2-memory-and-speed)
+for what fits; any Ollama model: `--model <name>`. To link to Wikipedia instead of a local KB:
+`--kb wikipedia` (needs internet, and is slower); your own entities:
+[docs/local_kb.md](docs/local_kb.md). Any option of `go-kgc run` goes after `--`, e.g.
+`-- --concurrency 1`.
 
-### The dataset
+Details: [docs/apps.md](docs/apps.md): installing Ollama, managing the models
+(`ollama pull/list/rm`), every option of the three apps, the demo's chat and provenance
+view, and troubleshooting.
 
-The experiments, training, evaluation and the dataset rebuild read the dataset from
-`data/go-kgc/` in the repository folder. The apps and the demo run without it.
-
-**1. Download** the dataset into `data/go-kgc/`, from Zenodo or from Hugging Face; the files
-are the same.
-
-*From Zenodo*, [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470), the
-`GO-KGC-dataset-v1.0.zip` (97 MB), in the browser or with `wget`. The zip holds one folder,
-`GO-KGC-dataset-v1.0/`, which becomes `data/go-kgc/`:
+**A walk through the demo.** With Ollama running, start it and open the address it prints
+(e.g. http://127.0.0.1:7860):
 
 ```bash
-wget -O GO-KGC-dataset-v1.0.zip "https://zenodo.org/records/24691470/files/GO-KGC-dataset-v1.0.zip?download=1"
+python apps/kg_demo.py
+```
+
+On the right, drop the two files of `examples/docs/`, the two files of `examples/ontology/`
+and `examples/entities.json`, and press *Build knowledge graph*. The model (5 GB, downloaded
+on first use) extracts the triples, links the entities and writes the graph. Then:
+- **ask about the graph** in the chat, e.g. "Which airports are in the graph, and where are
+  they located?"; the answer cites facts as `[3]`, with the sentence each came from;
+- **ask how it was built**, e.g. "Which knowledge base did you use?" or "Which candidates
+  did you consider for Abilene?";
+- **open the Provenance tab** and pick a triple: its words are highlighted in the text, with
+  the type check against the ontology, the linking candidates and the RDF.
+
+[docs/apps.md](docs/apps.md#5-demo-kg_demopy) walks through the demo in full.
+
+## 2. Memory and speed
+
+**Which model fits your computer.** A model needs about its file size in memory, plus its
+context: about 1.5 GB (8B), 1.7 GB (14B) or 2.7 GB (32B) for each request answered at the same
+time. On a GPU this is GPU memory (on Apple Silicon, about two thirds to three quarters of the
+shared memory); a model that does not fit there runs partly on the CPU, which is much slower
+(`ollama ps` shows `100% GPU` when it fits).
+
+| Memory | Model (`--size`, `--quant`) | Requests at the same time |
+|---|---|---|
+| 8 GB | 8B Q4_K_M (the default) | 1 (`-- --concurrency 1`) |
+| 16 GB | 8B Q4_K_M or Q6_K | 4 (the default) |
+| 24-32 GB | 8B Q8_0; 14B Q4_K_M or Q6_K | 4 |
+| 36 GB or more | 32B Q4_K_M (48 GB for Q6_K, 64 GB for Q8_0) | 1-2 |
+
+The 8B model is the recommended one: it was trained for 4 epochs and chosen on the
+development set; the 14B and 32B models were trained for 1 epoch.
+
+**Making it faster.**
+- **Let Ollama answer several requests at once.** The apps and the pipeline send 4 requests
+  at a time, but Ollama answers `OLLAMA_NUM_PARALLEL` of them at once (by default 1) and
+  queues the rest. With 16 GB or more, start Ollama with 4:
+  ```bash
+  OLLAMA_NUM_PARALLEL=4 ollama serve
+  ```
+  For the Ollama app, set the variable as the [Ollama FAQ](https://docs.ollama.com/faq)
+  describes for your system (macOS: `launchctl setenv OLLAMA_NUM_PARALLEL 4`; Windows: a user
+  environment variable), then restart the app.
+  With 8 GB, keep 1 and add `-- --concurrency 1` to the commands instead.
+- **Or use llama.cpp's `llama-server` instead of Ollama.** It is the engine of our GGUF
+  results and answers several requests at once without further setup. Install llama.cpp
+  (`brew install llama.cpp` on macOS and Linux, `winget install llama.cpp` on Windows, or a
+  release from [github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp/releases)),
+  start the server, which downloads the model on first use, and run the pipeline in a second
+  terminal:
+  ```bash
+  # terminal 1: the model server
+  llama-server -hf FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q4_K_M --alias go-kgc \
+      -c 40960 -np 4 -ngl 999 --jinja --reasoning-format none --seed 42 --port 8080
+
+  # terminal 2: the same run as the Quick start's kg_app.py command
+  go-kgc run examples/docs/ --ontology examples/ontology/ \
+      --config configs/pipeline/go-kgc_llamacpp.yaml \
+      --url http://localhost:8080/v1/chat/completions --model go-kgc --concurrency 4 \
+      --dictionary examples/entities.json --out_dir my_kg
+  ```
+  For your own data, replace the `examples/` paths with your documents, ontology and
+  knowledge base. `--model` is the server's `--alias`, `--concurrency` matches its `-np`
+  (requests answered at the same time), and `-c` is `-np` times the 10,240-token context of
+  the evaluated runs. `-ngl 999` puts the model on the GPU if there is one; with 8 GB of
+  memory, use `-c 10240 -np 1` and `--concurrency 1`. Other versions: `:Q6_K`, `:Q8_0`, or
+  the 14B and 32B repos.
+- **Keep the model loaded.** Ollama unloads a model 5 minutes after its last request, and
+  loading it again takes a while. Between runs, set `OLLAMA_KEEP_ALIVE=1h` the same way as
+  above.
+- **Use the smallest version that fits.** Q4_K_M is the fastest; Q8_0 is closest to the
+  full-precision model.
+- **Link to a local knowledge base.** `--dictionary` (the example's `examples/entities.json`,
+  or the dataset's `kb/entities.json`) works offline; `--kb wikipedia` asks the Wikipedia API
+  for every mention.
+- **Rerunning is cheap.** The model's answers are cached in the output folder: a run that was
+  interrupted, or the same command again, asks the model only what is not answered yet.
+- **Run one thing at a time.** The apps, the demo and the pipeline share one Ollama.
+
+[docs/pipeline.md](docs/pipeline.md#on-your-own-machine-no-cluster) has settings for other
+hardware, from a CPU to an A100.
+
+## 3. The pipeline
+
+`go-kgc run` is the pipeline the apps and the experiments use: documents and an ontology in,
+`kg.ttl`, `prov.ttl` and `report.json` out. It talks to a model server over HTTP: Ollama, or
+llama.cpp's `llama-server` (the engine of our GGUF results), vLLM or an OpenAI-compatible API.
+
+**a. Your own text, ontology and knowledge base.** We recommend trying GO-KGC on your own
+data: a folder of `.txt`/`.md` documents, your ontology (Turtle, RDF/XML, ... files, or a
+folder of them) and, to link the entities, your own knowledge base as JSON
+([docs/local_kb.md](docs/local_kb.md) shows the format). With Ollama running:
+
+```bash
+go-kgc run my_docs/ --ontology my_ontology/ --config configs/pipeline/go-kgc_ollama.yaml \
+    --dictionary my_kb.json --out_dir my_kg
+```
+
+- To try it first on the repository's example: `examples/docs/`, `examples/ontology/` and
+  `examples/entities.json`.
+- With llama.cpp's `llama-server` instead of Ollama, see
+  [Making it faster](#2-memory-and-speed).
+- `--kb wikipedia --user_agent "my-project/1.0 (me@example.org)"` links to Wikipedia instead
+  of a local knowledge base; `--kb none` mints an IRI for each entity;
+  `--strict` keeps only the triples that fit the relations' domains and ranges;
+  `go-kgc run --help` lists every option.
+
+**b. One category of the dataset, scored** (about 10 minutes with the download). Each of the
+57 categories has its own documents and ontology. This needs the dataset in `data/go-kgc/`
+([4. The dataset](#4-the-dataset)), or let `bash scripts/quickstart.sh --category` download it:
+
+```bash
+python scripts/run_split.py data/go-kgc/documents/dev --config configs/pipeline/go-kgc_ollama.yaml \
+    --categories 1_Airport
+# -> kg_out/dev_go-kgc_ollama/1_Airport/ (the graph) and results/dev_go-kgc_ollama/report.txt (the scores)
+```
+
+**c. A whole split** (hours on a laptop). The test
+split has 237 documents in 57 categories. An interrupted run resumes when the same command is
+run again:
+
+```bash
+python scripts/run_split.py data/go-kgc/documents/test --config configs/pipeline/go-kgc_ollama.yaml
+```
+
+The Results table comes from the full-precision model on a GPU server (vLLM), so a run with
+Q4_K_M scores slightly differently ([Results](#results)). The cluster setups (vLLM for the
+full-precision model, llama.cpp for the GGUFs) are in
+[docs/reproducing.md](docs/reproducing.md#1-the-pipeline-on-a-cluster).
+
+Details: [docs/pipeline.md](docs/pipeline.md) (every step and option, own-machine runs,
+OpenAI models, outputs, the metrics) and [configs/README.md](configs/README.md) (the config
+and model server of every experiment).
+
+## 4. The dataset
+
+The pipeline on the dataset (3b, 3c), training, evaluation and the dataset rebuild read the
+dataset from `data/go-kgc/` in the repository folder. The apps and the demo run without it.
+
+**1. Download** the release from Zenodo,
+[10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470): `GO-KGC-dataset-v1.0.zip`
+(97 MB). The zip holds one folder, `GO-KGC-dataset-v1.0/`, which becomes `data/go-kgc/`:
+
+```bash
+curl -L -o GO-KGC-dataset-v1.0.zip "https://zenodo.org/records/24691470/files/GO-KGC-dataset-v1.0.zip?download=1"
 unzip -q GO-KGC-dataset-v1.0.zip
 mkdir -p data && mv GO-KGC-dataset-v1.0 data/go-kgc
 ```
 
-*Or from Hugging Face*, [FinaPolat/GO-KGC](https://huggingface.co/datasets/FinaPolat/GO-KGC)
-(667 MB unpacked):
+**2. Check that it is complete:**
 
 ```bash
-huggingface-cli download FinaPolat/GO-KGC --repo-type dataset --local-dir data/go-kgc
+(cd data/go-kgc && shasum -a 256 -c SHA256SUMS --quiet) && echo "dataset complete"     # macOS
+(cd data/go-kgc && sha256sum -c SHA256SUMS --quiet) && echo "dataset complete"         # Linux
 ```
 
-**2. Check that it is complete.** The Hugging Face copy has its own `README.md` (the dataset
-card with the Hub metadata), so leave that one file out of the check there:
-
-```bash
-(cd data/go-kgc && sha256sum -c SHA256SUMS --quiet) && echo "dataset complete"          # Zenodo
-(cd data/go-kgc && grep -v '  README.md$' SHA256SUMS | sha256sum -c --quiet) && echo "dataset complete"   # Hugging Face
-```
-
-To only look at the data, the dataset viewer on Hugging Face shows the texts, the documents,
-the prompts and the candidates, and `datasets` loads them:
-`load_dataset("FinaPolat/GO-KGC", "texts")`.
+**Only to look at the data:** Hugging Face,
+[FinaPolat/GO-KGC](https://huggingface.co/datasets/FinaPolat/GO-KGC), has the texts with their
+triples and entities (`data/`) and the extraction and linking prompts (`prompts/`), with a
+dataset viewer; `datasets` loads them: `load_dataset("FinaPolat/GO-KGC", "texts")`. It does
+not have the pipeline's documents, ontologies or knowledge base, so the pipeline needs the
+Zenodo release.
 
 If the data lives elsewhere (e.g. on a scratch disk), a link works too:
 `mkdir -p data && ln -s /path/to/GO-KGC-dataset-v1.0 data/go-kgc`.
 
-**3. Only to rebuild the dataset** (section 4): the DBpedia ontology, which is not
+**3. Only to rebuild the dataset** ([docs/reproducing.md](docs/reproducing.md#4-rebuilding-the-dataset)): the DBpedia ontology, which is not
 redistributed, goes next to it:
 
 ```bash
-wget -O data/dbo.ttl https://raw.githubusercontent.com/dbpedia/ontology-tracker/master/databus/dbpedia/ontology/dbo-snapshots/dbo-snapshots.ttl
+curl -L -o data/dbo.ttl https://raw.githubusercontent.com/dbpedia/ontology-tracker/master/databus/dbpedia/ontology/dbo-snapshots/dbo-snapshots.ttl
 ```
 
 The repository then looks like this (`data/` and `build/` are in `.gitignore`):
@@ -165,255 +384,44 @@ GO-KGC/
 │   │   ├── sources/oskgc/      the OSKGC sources (CC BY-NC-SA 4.0)
 │   │   └── reports/  SHA256SUMS  MANIFEST.json  croissant.json  CITATION.cff  LICENSE
 │   └── dbo.ttl                 only for the rebuild
-└── build/                      written by the rebuild (section 4)
+└── build/                      written by the rebuild
 ```
 
-All commands below run from the repository root.
+All commands run from the repository root.
 
-**Explore the system with the demo first.** With Ollama running, start it and open the
-address it prints (e.g. http://127.0.0.1:7860):
+## 5. Reproducing the experiments
 
-```bash
-python apps/kg_demo.py
-```
+Everything that needs a GPU cluster is in [docs/reproducing.md](docs/reproducing.md):
 
-On the right, drop the two files of `examples/docs/`, the two files of `examples/ontology/`
-and `examples/entities.json`, and press *Build knowledge graph*. The model (5 GB, downloaded
-on first use) extracts the triples, links the entities and writes the graph. Then:
-- **ask about the graph** in the chat, e.g. "Which airports are in the graph, and where are
-  they located?"; the answer cites facts as `[3]`, with the sentence each came from;
-- **ask how it was built**, e.g. "Which knowledge base did you use?" or "Which candidates
-  did you consider for Abilene?";
-- **open the Provenance tab** and pick a triple: its words are highlighted in the text, with
-  the type check against the ontology, the linking candidates and the RDF.
+| What | Where it runs | Details |
+|---|---|---|
+| The pipeline on a split with the full-precision model (vLLM) or the GGUFs (llama.cpp), on Slurm | GPU cluster | [docs/reproducing.md §1](docs/reproducing.md#1-the-pipeline-on-a-cluster) |
+| Evaluation at three levels (extraction, linking, end to end), the tables and figures | GPU for predictions, CPU for scoring | [§2](docs/reproducing.md#2-evaluation), [docs/component_inference.md](docs/component_inference.md) |
+| Training the released model (4 epochs), the ablations, the 14B/32B and held-out models, quantization | GPU cluster | [§3](docs/reproducing.md#3-training), [docs/training.md](docs/training.md), [docs/quantization.md](docs/quantization.md) |
+| Rebuilding the dataset byte for byte from its inputs | CPU, about a minute | [§4](docs/reproducing.md#4-rebuilding-the-dataset), [dataset_construction/README.md](dataset_construction/README.md) |
+| Changing the prompts | CPU, then training | [§5](docs/reproducing.md#5-changing-the-prompts), [docs/prompts.md](docs/prompts.md) |
 
-[docs/apps.md](docs/apps.md#5-demo-kg_demopy) walks through the demo in full.
+Training, vLLM and quantization have their own GPU environments; [docs/installation.md](docs/installation.md)
+lists what each use needs.
 
-## 2. The apps
+## Troubleshooting
 
-Three ways to use the model on your own computer, with Ollama running. The 4-bit model
-(5 GB) is downloaded on first use. The repository has a small example in `examples/`: two
-documents about airports, the Airport ontology of the dataset, and a knowledge base to link to.
+| Message or symptom | What to do |
+|---|---|
+| `requires a different Python` / `Package 'go-kgc' requires ... >=3.10` | install Python 3.10 or later (e.g. on macOS, whose own `python3` is 3.9: `brew install python@3.12`) and create the environment with it: `python3.12 -m venv .venv` |
+| `command not found: go-kgc` or `No module named go_kgc` | activate the environment: `source .venv/bin/activate` |
+| `cannot reach Ollama at http://localhost:11434` | start Ollama: open the app, or `ollama serve` in another terminal |
+| `Connection refused` on port 8080 (`llama-server`) | the server is still loading or downloading the model; wait for `server is listening`, or check its `--port` |
+| `model '...' is not in Ollama` / `cannot pull ...` | check the internet connection, or pull it by hand: `ollama pull hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q4_K_M` |
+| `Resource punkt_tab not found` | `python -m nltk.downloader punkt_tab` |
+| Very slow, the computer swaps, `TimeoutError` | a smaller version (`--quant Q4_K_M`), one request at a time (`-- --concurrency 1`), more time per request (`-- --request_timeout 1800`); `ollama ps` should show `100% GPU` |
+| The first request takes long | the model is being loaded into memory; later requests are faster |
+| `Cannot find empty port` (browser apps) | another app uses the ports from 7860 up: `--port 8080` |
+| `cannot reach the Wikipedia API` | no internet, or a proxy: use `--dictionary` (a local KB) or `--kb none` |
+| Many `unparseable` or `truncated` windows in `report.json` | don't lower `--num_ctx` (10240) |
+| `data/go-kgc/... not found` | the dataset is not downloaded: [4. The dataset](#4-the-dataset) |
 
-```bash
-# command line: documents + ontology -> kg.ttl, prov.ttl, report.json
-python apps/kg_app.py examples/docs/ --schema examples/ontology/ \
-       --dictionary examples/entities.json --out my_kg
-
-# the same in a browser page (open the address it prints)
-python apps/kg_app_ui.py
-
-# demo: build a graph, chat about it (the model sees the facts, entities, linking
-# candidates and pipeline settings, and cites facts as [n]), and see each triple's provenance
-python apps/kg_demo.py
-```
-
-Other versions of the model: `--quant Q8_0` or `--quant Q6_K`; any Ollama model:
-`--model <name>`. To link to Wikipedia instead of a local KB: `--kb wikipedia`; your own
-entities: [docs/local_kb.md](docs/local_kb.md).
-
-Details: [docs/apps.md](docs/apps.md): installing Ollama, managing the models
-(`ollama pull/list/rm`), every option of the three apps, the demo's chat and provenance
-view, and troubleshooting.
-
-## 3. The pipeline with a model server
-
-`go-kgc run` is the pipeline the apps and the experiments use. It runs on documents and an
-ontology, with the settings of a config file:
-
-```bash
-go-kgc run my_docs/ --ontology my_ontology.ttl --config configs/pipeline/go-kgc_ollama.yaml --out_dir my_kg
-go-kgc run --help
-```
-
-For a whole split of the dataset (each of the 57 categories with its own ontology, then
-scored), there are three setups.
-
-**On your own machine, with Ollama** (CPU, laptop GPU or a large GPU; no cluster):
-
-```bash
-python scripts/run_split.py data/go-kgc/documents/test --config configs/pipeline/go-kgc_ollama.yaml
-python scripts/run_split.py data/go-kgc/documents/dev --config configs/pipeline/go-kgc_ollama.yaml \
-    --categories 1_Airport 2_Airport -- --concurrency 1                       # a first try on a CPU
-```
-
-**On a cluster, with vLLM** (the full-precision model; Slurm). Start the model server, then
-the pipeline job, which starts when the server starts:
-
-```bash
-S=$(sbatch --parsable -t 02:30:00 serving/vllm/serve_vllm.sh FinaPolat/Qwen3-8B-GO-KGC-sft-joint-epoch1)
-sbatch -t 02:00:00 --dependency=after:$S scripts/slurm/run_gokgc.sh --split data/go-kgc/documents/test \
-    server_registry/server_info_$S.json kg_out/test -- --config configs/pipeline/go-kgc.yaml
-# when the pipeline job is done:
-scancel $S
-```
-
-**On a cluster, with llama.cpp** (the GGUF versions, the engine Ollama runs on):
-
-```bash
-S=$(sbatch --parsable -t 03:30:00 serving/llamacpp/serve_gguf.sh FinaPolat/Qwen3-8B-GO-KGC-joint-gguf:Q4_K_M)
-sbatch -t 03:00:00 --dependency=after:$S scripts/slurm/run_gokgc.sh --split data/go-kgc/documents/test \
-    server_registry/server_info_$S.json kg_out/test_Q4_K_M -- --config configs/pipeline/go-kgc_llamacpp.yaml
-```
-
-The graphs go to `kg_out/.../<category>/` (`kg.ttl`, `prov.ttl`, `report.json`, the model's
-answers), the scores to `results/test_<model>/report.txt`.
-
-Details:
-- [docs/pipeline.md](docs/pipeline.md): every step and option, own-machine runs (with a
-  table of settings per hardware), OpenAI models, outputs;
-- [docs/llamacpp.md](docs/llamacpp.md): the GGUF server, including the number of parallel
-  requests for 14B and 32B models;
-- [docs/ollama.md](docs/ollama.md): what the Ollama backend keeps the same as vLLM;
-- [configs/README.md](configs/README.md): the config and model server of every experiment
-  in our experiments (GO-KGC, base model, ablations, quantized models, GPT baseline, open KB).
-
-## 4. Rebuilding the dataset
-
-The GO-KGC dataset adapts the OSKGC benchmark:
-- its 57 ontologies are aligned to DBpedia;
-- 4,027 gold entity links are corrected and 901 recovered;
-- every subject, relation and object of the 19,763 triples is grounded in a text span;
-- every entity is linked to DBpedia, Wikipedia and Wikidata per mention.
-
-`dataset_construction/` holds the scripts that built it, stage by stage. The release
-contains every input except the DBpedia ontology, which is not redistributed. One command
-reruns every offline stage and checks that each of the 1,940 files equals the released one
-byte for byte:
-
-```bash
-wget -O data/dbo.ttl https://raw.githubusercontent.com/dbpedia/ontology-tracker/master/databus/dbpedia/ontology/dbo-snapshots/dbo-snapshots.ttl
-python dataset_construction/7_release/assemble_release.py \
-    --release data/go-kgc --dbpedia data/dbo.ttl --out build/release
-# last line: ok  all 1940 files equal those of data/go-kgc
-```
-
-It runs on a CPU in about a minute. The rebuilt files (aligned ontologies, checked
-datapoints, anchors, prompts, linked data) are in `build/`; the stages that needed an LLM,
-Wikipedia or a person are replayed from the stored outputs in the release. To make your own
-version, change a stage's inputs (e.g. the correction lists or review decisions) and run the
-same command: the comparison lists the files that changed.
-
-Details: [dataset_construction/README.md](dataset_construction/README.md) (the stages, what
-is reproduced and what is replayed), and one document per stage in
-[docs/dataset_construction/](docs/dataset_construction/).
-
-## 5. Changing the prompts
-
-The model is trained on exact prompts, and the pipeline sends the same ones. A prompt change
-is: edit the templates, check, rebuild the prompt files, train, evaluate.
-
-```bash
-# 1. edit SYSTEM_PROMPT / EXTRACTION_TEMPLATE / LINKING_TEMPLATE in go_kgc/prompts.py and the
-#    same text in dataset_construction/5_extraction_prompts/compile_extraction_prompts.py and
-#    dataset_construction/6_linking/compile_linking_prompts.py; then check they agree:
-python tests/test_prompts.py --data build/full/dev_full.jsonl
-
-# 2. rebuild every prompt file (needs build/ from section 4); lists the files that changed
-bash scripts/rebuild_prompts.sh build/prompts/v2
-
-# 3. train on them
-sbatch --export=ALL,PROMPT_DIR=build/prompts/v2,RUN_NAME=Qwen3-8B-GO-KGC-sft-joint-prompts-v2 training/run_sft.sh
-```
-
-With unchanged templates, `rebuild_prompts.sh` reproduces the release's prompt files
-exactly. The released models expect the original prompts, so keep a changed version on a
-branch of its own.
-
-Details, including evaluating with the new prompts: [docs/prompts.md](docs/prompts.md).
-
-## 6. Training
-
-LoRA fine-tuning of Qwen3 on the dataset's prompts, on Slurm (one A100 for 8B). Settings
-are passed with `--export=ALL,...`; every run needs its own `RUN_NAME`, which names its
-checkpoints and its Hugging Face repos (`HUB_USER` sets the account):
-
-```bash
-# the released model's setup: joint extraction and linking, 1 epoch, Qwen3-8B (~2 hours)
-sbatch --export=ALL,HUB_USER=<your HF user>,RUN_NAME=Qwen3-8B-GO-KGC-sft-joint-v2 training/run_sft.sh
-
-# the ablation: extraction only, linking only
-sbatch --export=ALL,HUB_USER=<your HF user>,TASK=extraction,RUN_NAME=Qwen3-8B-GO-KGC-sft-extraction-v2 training/run_sft.sh
-sbatch --export=ALL,HUB_USER=<your HF user>,TASK=linking,RUN_NAME=Qwen3-8B-GO-KGC-sft-linking-v2 training/run_sft.sh
-
-# larger models over several GPUs (FSDP): run the smoke test first, then the real run
-sbatch --gpus-per-node=2 -t 00:20:00 --export=ALL,SMOKE_TEST=1 training/run_sft_joint_fsdp.sh
-sbatch --gpus-per-node=2 -t 06:00:00 --export=ALL,HUB_USER=<your HF user>,BASE_MODEL=Qwen/Qwen3-14B,\
-RUN_NAME=Qwen3-14B-GO-KGC-sft-joint,L_VAL=data/go-kgc/prompts/linking/dev_sampled.jsonl training/run_sft_joint_fsdp.sh
-
-# in-domain / out-of-domain: leave out the WebNLG+ 2020 unseen categories (Film, MusicalWork, Scientist)
-sbatch --export=ALL,HUB_USER=<your HF user>,HOLD_OUT=webnlg2020,RUN_NAME=Qwen3-8B-GO-KGC-sft-joint-heldout-webnlg2020 \
-    training/run_sft.sh
-
-# quantize a trained model to GGUF (Q8_0, Q6_K, Q4_K_M) and publish it, with an Ollama template
-sbatch --export=ALL,HF_MODEL=<your HF user>/Qwen3-8B-GO-KGC-sft-joint-v2-epoch1 quantization/quantize_gguf.sh
-```
-
-The merged model of each epoch is pushed to `<HF user>/<RUN_NAME>-epochN`. A job that times
-out continues from its last checkpoint when submitted again unchanged. A job stops before
-training if the Hub repo it would push to already exists.
-
-Details:
-- [docs/training.md](docs/training.md): the data, every setting, several GPUs, restarts,
-  hyperparameters, monitoring;
-- [docs/domain_split.md](docs/domain_split.md): the in-domain / out-of-domain experiments;
-- [docs/quantization.md](docs/quantization.md): the GGUF versions, larger models, the model card.
-
-## 7. Evaluation
-
-Three levels, each with the same prompts and decoding for every model:
-
-| Level | Input | What it measures | Run with |
-|---|---|---|---|
-| 1 Extraction | the 2,101 test texts, one prompt each | triples, typing, anchors, schema compliance | the client job, then `evaluate.py --predictions` |
-| 2 Linking | the 5,547 gold test mentions with their real top-10 candidates | the linker alone | the client job, then `evaluate.py --linking_predictions` |
-| 3 End to end | the 237 test documents | the whole pipeline: windows, extraction, merging, retrieval, linking, RDF | the pipeline job (section 3), which scores itself |
-
-Levels 1 and 2 for a model, with one server for the client job:
-
-```bash
-mkdir -p eval_inputs
-ln -sf ../data/go-kgc/prompts/extraction/test.jsonl eval_inputs/test_extraction.jsonl
-ln -sf ../data/go-kgc/prompts/linking/test.jsonl    eval_inputs/test_linking.jsonl
-
-M=Qwen3-8B-GO-KGC-sft-joint-epoch1
-S=$(sbatch --parsable -t 02:30:00 serving/vllm/serve_vllm.sh FinaPolat/$M)
-sbatch -t 02:00:00 --dependency=after:$S evaluation/component/batch_client_inference.sh \
-    eval_inputs predictions/$M server_registry/server_info_$S.json
-
-# once it is done (CPU, a few minutes):
-python evaluation/evaluate.py --predictions predictions/$M/test_extraction_predictions.jsonl \
-    --source data/go-kgc/data/test.jsonl --hierarchy_xml data/go-kgc/ontology/hierarchy.xml \
-    --output_dir results/$M/test_extraction
-python evaluation/evaluate.py --linking_predictions predictions/$M/test_linking_predictions.jsonl \
-    --linking_gold data/go-kgc/prompts/linking/test.jsonl --output_dir results/$M/test_linking
-```
-
-A pipeline run (level 3) can be scored again at any time:
-
-```bash
-python evaluation/evaluate.py --run_dir kg_out/test --source data/go-kgc/documents/test/documents_source.jsonl \
-    --hierarchy_xml data/go-kgc/ontology/hierarchy.xml --output_dir results/test_pipeline
-```
-
-Each `report.txt` has the scores and an error analysis with examples; `scores.json` has every
-number, per domain too. `--domains webnlg2020` / `--exclude_domains webnlg2020` score only the
-held-out or the in-domain side (section 6).
-
-To collect every score under `results/` into one table and plot them:
-
-```bash
-python scripts/plot_results.py --format pdf     # -> figures/summary.csv, summary.md, *.pdf
-```
-
-It writes a model comparison on test, the scores by number of training epochs (dev and test),
-and in-domain vs out-of-domain per model size; each figure is skipped if its runs are missing.
-
-Details:
-- [docs/component_inference.md](docs/component_inference.md): levels 1 and 2, the client,
-  OpenAI models;
-- [docs/pipeline.md](docs/pipeline.md#evaluation): what each metric measures and the output files;
-- [docs/domain_split.md](docs/domain_split.md): scoring the in-domain and held-out sides.
+More: [docs/apps.md](docs/apps.md#troubleshooting).
 
 ## Repository layout
 
@@ -427,11 +435,12 @@ training/              fine-tuning (one or several GPUs), domain splits
 quantization/          GGUF conversion (Q8_0, Q6_K, Q4_K_M), Hugging Face files, Ollama evaluation
 evaluation/            evaluate.py (all metrics and the error analysis); component/ (levels 1 and 2)
 dataset_construction/  the dataset, stage by stage (1_ontology ... 7_release)
-scripts/               run_split.py (a split on your own machine), rebuild_prompts.sh,
-                       prepare_data.py; slurm/ (pipeline jobs)
+scripts/               quickstart.sh (one-command setup and first run), run_split.py (a split on
+                       your own machine), plot_results.py, rebuild_prompts.sh, prepare_data.py;
+                       slurm/ (cluster jobs)
 tests/                 CPU tests (no GPU, model or network)
 examples/              a small document set, ontology and knowledge base
-docs/                  the detailed documentation
+docs/                  the detailed documentation; reproducing.md for the cluster experiments
 ```
 
 ## Tests
