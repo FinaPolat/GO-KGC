@@ -31,3 +31,9 @@ results/
 llm_cache.jsonl
 ollama_cache.jsonl
 sft_checkpoints/
+watch_state/
+training_logs/
+predictions/
+eval_inputs/
+eval_inputs_devtest/
+logs/
