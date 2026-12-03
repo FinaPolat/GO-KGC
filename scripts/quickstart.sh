@@ -231,8 +231,9 @@ if [ "$MODE" = category ]; then
     mkdir -p data
     curl -L --fail -o data/GO-KGC-dataset-v1.0.zip \
       "https://zenodo.org/records/24691470/files/GO-KGC-dataset-v1.0.zip?download=1" || die "download failed"
-    (cd data && unzip -q GO-KGC-dataset-v1.0.zip && mv GO-KGC-dataset-v1.0 go-kgc && rm GO-KGC-dataset-v1.0.zip) \
-      || die "could not unpack the dataset"
+    # merged into data/go-kgc/, which already holds the test documents from the repository
+    (cd data && unzip -q GO-KGC-dataset-v1.0.zip && mkdir -p go-kgc && cp -R GO-KGC-dataset-v1.0/. go-kgc/ \
+      && rm -r GO-KGC-dataset-v1.0 GO-KGC-dataset-v1.0.zip) || die "could not unpack the dataset"
   fi
   if command -v sha256sum >/dev/null 2>&1; then SHA="sha256sum"; else SHA="shasum -a 256"; fi
   (cd data/go-kgc && $SHA -c SHA256SUMS --quiet) && ok "dataset complete (checksums)" \
