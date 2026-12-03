@@ -1,0 +1,113 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/1_ComicsCharacter/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:alternativeName a owl:DatatypeProperty ;
+    rdfs:label "alternativeName" ;
+    rdfs:domain dbo:FictionalCharacter ;
+    rdfs:range xsd:string .
+
+dbo:award a owl:ObjectProperty ;
+    rdfs:label "award" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Award .
+
+dbo:birthPlace a owl:ObjectProperty ;
+    rdfs:label "birthPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:child a owl:ObjectProperty ;
+    rdfs:label "child" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+dbo:creator a owl:ObjectProperty ;
+    rdfs:label "creator" ;
+    rdfs:domain dbo:FictionalCharacter ;
+    rdfs:range dbo:Person .
+
+dbo:distributor a owl:ObjectProperty ;
+    rdfs:label "distributor" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Organisation .
+
+dbo:foundedBy a owl:ObjectProperty ;
+    rdfs:label "foundedBy" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:keyPerson a owl:ObjectProperty ;
+    rdfs:label "keyPerson" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:nationality a owl:ObjectProperty ;
+    rdfs:label "nationality" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:product a owl:ObjectProperty ;
+    rdfs:label "product" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:series a owl:ObjectProperty ;
+    rdfs:label "series" ;
+    rdfs:domain dbo:FictionalCharacter ;
+    rdfs:range dbo:Work .
+
+dbo:starring a owl:ObjectProperty ;
+    rdfs:label "starring" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:FictionalCharacter dbo:Work ) ] ;
+    rdfs:range dbo:Person .
+
+dbo:voice a owl:ObjectProperty ;
+    rdfs:label "voice" ;
+    rdfs:domain dbo:FictionalCharacter ;
+    rdfs:range dbo:Person .
+
+rel:awardedBy a owl:ObjectProperty ;
+    rdfs:label "awardedBy" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+rel:broadcastedBy a owl:ObjectProperty ;
+    rdfs:label "broadcastedBy" ;
+    rdfs:domain dbo:FictionalCharacter ;
+    rdfs:range dbo:Organisation .
+
+rel:firstAired a owl:DatatypeProperty ;
+    rdfs:label "firstAired" ;
+    rdfs:domain dbo:FictionalCharacter ;
+    rdfs:range xsd:date .
+
+rel:firstAppearanceInFilm a owl:ObjectProperty ;
+    rdfs:label "firstAppearanceInFilm" ;
+    rdfs:domain dbo:FictionalCharacter ;
+    rdfs:range dbo:Work .
+
+rel:fullName a owl:DatatypeProperty ;
+    rdfs:label "fullName" ;
+    rdfs:domain dbo:FictionalCharacter ;
+    rdfs:range xsd:string .
+
+rel:lastAired a owl:DatatypeProperty ;
+    rdfs:label "lastAired" ;
+    rdfs:domain dbo:FictionalCharacter ;
+    rdfs:range xsd:date .
+
+<https://HeraclesWang.github.io/OSKGC/1_ComicsCharacter/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 1_ComicsCharacter: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/1_ComicsCharacter> .
+

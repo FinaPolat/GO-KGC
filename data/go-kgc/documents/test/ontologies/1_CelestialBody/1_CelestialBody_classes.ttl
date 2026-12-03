@@ -1,0 +1,81 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/1_CelestialBody/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:ArchitecturalStructure a owl:Class ;
+    rdfs:label "ArchitecturalStructure" .
+
+dbo:Asteroid a owl:Class ;
+    rdfs:label "Asteroid" .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Disease a owl:Class ;
+    rdfs:label "Disease" .
+
+dbo:ResearchProject a owl:Class ;
+    rdfs:label "ResearchProject" ;
+    rdfs:subClassOf dbo:Project .
+
+dbo:Town a owl:Class ;
+    rdfs:label "Town" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:University a owl:Class ;
+    rdfs:label "University" ;
+    rdfs:subClassOf dbo:EducationalInstitution .
+
+dbo:Work a owl:Class ;
+    rdfs:label "Work" .
+
+<https://HeraclesWang.github.io/OSKGC/1_CelestialBody> a owl:Ontology ;
+    rdfs:label "1_CelestialBody" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/1_CelestialBody/v1> .
+
+cls:Astronomer a owl:Class ;
+    rdfs:label "Astronomer" ;
+    rdfs:subClassOf dbo:Scientist .
+
+dbo:EducationalInstitution a owl:Class ;
+    rdfs:label "EducationalInstitution" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:Project a owl:Class ;
+    rdfs:label "Project" ;
+    rdfs:subClassOf dbo:UnitOfWork .
+
+dbo:Scientist a owl:Class ;
+    rdfs:label "Scientist" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:UnitOfWork a owl:Class ;
+    rdfs:label "UnitOfWork" .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+

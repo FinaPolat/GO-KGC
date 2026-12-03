@@ -1,0 +1,192 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/3_Astronaut/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:affiliation a owl:ObjectProperty ;
+    rdfs:label "affiliation" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:almaMater a owl:ObjectProperty ;
+    rdfs:label "almaMater" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:alternativeName a owl:DatatypeProperty ;
+    rdfs:label "alternativeName" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:string .
+
+dbo:award a owl:ObjectProperty ;
+    rdfs:label "award" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Award .
+
+dbo:bird a owl:ObjectProperty ;
+    rdfs:label "bird" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Species .
+
+dbo:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birthDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:birthPlace a owl:ObjectProperty ;
+    rdfs:label "birthPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:commander a owl:ObjectProperty ;
+    rdfs:label "commander" ;
+    rdfs:domain dbo:Event ;
+    rdfs:range dbo:Person .
+
+dbo:deathDate a owl:DatatypeProperty ;
+    rdfs:label "deathDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:deathPlace a owl:ObjectProperty ;
+    rdfs:label "deathPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Place dbo:ArchitecturalStructure ) ] .
+
+dbo:fossil a owl:ObjectProperty ;
+    rdfs:label "fossil" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Species .
+
+dbo:isPartOf a owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:mission a owl:ObjectProperty ;
+    rdfs:label "mission" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Event .
+
+dbo:nationality a owl:ObjectProperty ;
+    rdfs:label "nationality" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:occupation a owl:ObjectProperty ;
+    rdfs:label "occupation" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:PersonFunction .
+
+dbo:operator a owl:ObjectProperty ;
+    rdfs:label "operator" ;
+    rdfs:domain dbo:Event ;
+    rdfs:range dbo:Organisation .
+
+dbo:president a owl:ObjectProperty ;
+    rdfs:label "president" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:senator a owl:ObjectProperty ;
+    rdfs:label "senator" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+dbo:status a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:string .
+
+dbo:timeInSpace a owl:DatatypeProperty ;
+    rdfs:label "timeInSpace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:decimal .
+
+dbo:title a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:string .
+
+dbo:utcOffset a owl:DatatypeProperty ;
+    rdfs:label "utcOffset" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+rel:awards a owl:DatatypeProperty ;
+    rdfs:label "awards" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:decimal .
+
+rel:backupPilot a owl:ObjectProperty ;
+    rdfs:label "backupPilot" ;
+    rdfs:domain dbo:Event ;
+    rdfs:range dbo:Person .
+
+rel:competeIn a owl:ObjectProperty ;
+    rdfs:label "competeIn" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+rel:crewMembers a owl:ObjectProperty ;
+    rdfs:label "crewMembers" ;
+    rdfs:domain dbo:Event ;
+    rdfs:range dbo:Person .
+
+rel:dateOfRetirement a owl:DatatypeProperty ;
+    rdfs:label "dateOfRetirement" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+rel:gemstone a owl:ObjectProperty ;
+    rdfs:label "gemstone" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:ChemicalSubstance .
+
+rel:higher a owl:ObjectProperty ;
+    rdfs:label "higher" ;
+    rdfs:domain dbo:Award ;
+    rdfs:range dbo:Award .
+
+rel:mascot a owl:ObjectProperty ;
+    rdfs:label "mascot" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:FictionalCharacter .
+
+rel:representative a owl:ObjectProperty ;
+    rdfs:label "representative" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+rel:ribbonAward a owl:ObjectProperty ;
+    rdfs:label "ribbonAward" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Award .
+
+rel:selectedByNasa a owl:DatatypeProperty ;
+    rdfs:label "selectedByNasa" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:gYear .
+
+rel:servedAsChiefOfTheAstronautOfficeIn a owl:DatatypeProperty ;
+    rdfs:label "servedAsChiefOfTheAstronautOfficeIn" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:gYear .
+
+<https://HeraclesWang.github.io/OSKGC/3_Astronaut/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 3_Astronaut: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/3_Astronaut> .
+

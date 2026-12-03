@@ -1,0 +1,88 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/2_MusicalWork/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:artist a owl:ObjectProperty ;
+    rdfs:label "artist" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+dbo:associatedBand a owl:ObjectProperty ;
+    rdfs:label "associatedBand" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:followedBy a owl:ObjectProperty ;
+    rdfs:label "followedBy" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Work .
+
+dbo:genre a owl:ObjectProperty ;
+    rdfs:label "genre" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Work ) ] ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:instrument a owl:ObjectProperty ;
+    rdfs:label "instrument" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:Device .
+
+dbo:musicFusionGenre a owl:ObjectProperty ;
+    rdfs:label "musicFusionGenre" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:musicSubgenre a owl:ObjectProperty ;
+    rdfs:label "musicSubgenre" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:producer a owl:ObjectProperty ;
+    rdfs:label "producer" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:recordLabel a owl:ObjectProperty ;
+    rdfs:label "recordLabel" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Organisation .
+
+dbo:recordedIn a owl:ObjectProperty ;
+    rdfs:label "recordedIn" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Place .
+
+dbo:releaseDate a owl:DatatypeProperty ;
+    rdfs:label "releaseDate" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:date .
+
+dbo:runtime a owl:DatatypeProperty ;
+    rdfs:label "runtime" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+dbo:stylisticOrigin a owl:ObjectProperty ;
+    rdfs:label "stylisticOrigin" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:writer a owl:ObjectProperty ;
+    rdfs:label "writer" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+rel:precededBy a owl:ObjectProperty ;
+    rdfs:label "precededBy" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Work .
+
+<https://HeraclesWang.github.io/OSKGC/2_MusicalWork/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 2_MusicalWork: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/2_MusicalWork> .
+

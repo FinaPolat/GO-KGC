@@ -1,0 +1,141 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/2_Food/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:capital a owl:ObjectProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:carbohydrate a owl:DatatypeProperty ;
+    rdfs:label "carbohydrate" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range xsd:decimal .
+
+dbo:class a owl:ObjectProperty ;
+    rdfs:label "class" ;
+    rdfs:domain dbo:Species ;
+    rdfs:range dbo:Species .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Food dbo:Place ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:creator a owl:ObjectProperty ;
+    rdfs:label "creator" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range dbo:Organisation .
+
+dbo:currency a owl:ObjectProperty ;
+    rdfs:label "currency" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Currency .
+
+dbo:demonym a owl:DatatypeProperty ;
+    rdfs:label "demonym" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:division a owl:ObjectProperty ;
+    rdfs:label "division" ;
+    rdfs:domain dbo:Species ;
+    rdfs:range dbo:Species .
+
+dbo:ethnicGroup a owl:ObjectProperty ;
+    rdfs:label "ethnicGroup" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:EthnicGroup .
+
+dbo:family a owl:ObjectProperty ;
+    rdfs:label "family" ;
+    rdfs:domain dbo:Species ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:fat a owl:DatatypeProperty ;
+    rdfs:label "fat" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range xsd:decimal .
+
+dbo:foundationPlace a owl:ObjectProperty ;
+    rdfs:label "foundationPlace" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:genus a owl:ObjectProperty ;
+    rdfs:label "genus" ;
+    rdfs:domain dbo:Species ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:ingredient a owl:ObjectProperty ;
+    rdfs:label "ingredient" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ChemicalSubstance dbo:Food dbo:Species ) ] .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:order a owl:ObjectProperty ;
+    rdfs:label "order" ;
+    rdfs:domain dbo:Species ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:protein a owl:DatatypeProperty ;
+    rdfs:label "protein" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range xsd:decimal .
+
+dbo:region a owl:ObjectProperty ;
+    rdfs:label "region" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range dbo:Place .
+
+dbo:related a owl:ObjectProperty ;
+    rdfs:label "related" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range dbo:Food .
+
+dbo:year a owl:DatatypeProperty ;
+    rdfs:label "year" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range xsd:gYear .
+
+rel:course a owl:ObjectProperty ;
+    rdfs:label "course" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range dbo:Food .
+
+rel:cuisine a owl:ObjectProperty ;
+    rdfs:label "cuisine" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range dbo:Food .
+
+rel:dishVariation a owl:ObjectProperty ;
+    rdfs:label "dishVariation" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Food dbo:Species ) ] .
+
+rel:mainIngredient a owl:ObjectProperty ;
+    rdfs:label "mainIngredient" ;
+    rdfs:domain dbo:Food ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Food dbo:Species ) ] .
+
+<https://HeraclesWang.github.io/OSKGC/2_Food/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 2_Food: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/2_Food> .
+

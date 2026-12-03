@@ -1,0 +1,215 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/1_Building/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:address a owl:DatatypeProperty ;
+    rdfs:label "address" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+dbo:architect a owl:ObjectProperty ;
+    rdfs:label "architect" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:architecturalStyle a owl:ObjectProperty ;
+    rdfs:label "architecturalStyle" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:bedCount a owl:DatatypeProperty ;
+    rdfs:label "bedCount" ;
+    rdfs:domain dbo:Hospital ;
+    rdfs:range xsd:decimal .
+
+dbo:birthPlace a owl:ObjectProperty ;
+    rdfs:label "birthPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:buildingStartDate a owl:DatatypeProperty ;
+    rdfs:label "buildingStartDate" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:date .
+
+dbo:buildingStartYear a owl:DatatypeProperty ;
+    rdfs:label "buildingStartYear" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:gYear .
+
+dbo:capital a owl:ObjectProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:chancellor a owl:ObjectProperty ;
+    rdfs:label "chancellor" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:completionDate a owl:DatatypeProperty ;
+    rdfs:label "completionDate" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:date .
+
+dbo:cost a owl:DatatypeProperty ;
+    rdfs:label "cost" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Organisation dbo:Person dbo:Place ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:currency a owl:ObjectProperty ;
+    rdfs:label "currency" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Currency .
+
+dbo:deathPlace a owl:ObjectProperty ;
+    rdfs:label "deathPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Place dbo:ArchitecturalStructure ) ] .
+
+dbo:demonym a owl:DatatypeProperty ;
+    rdfs:label "demonym" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:developer a owl:ObjectProperty ;
+    rdfs:label "developer" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Organisation .
+
+dbo:ethnicGroup a owl:ObjectProperty ;
+    rdfs:label "ethnicGroup" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:EthnicGroup .
+
+dbo:floorArea a owl:DatatypeProperty ;
+    rdfs:label "floorArea" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+dbo:floorCount a owl:DatatypeProperty ;
+    rdfs:label "floorCount" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+dbo:formerName a owl:DatatypeProperty ;
+    rdfs:label "formerName" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+dbo:foundationPlace a owl:ObjectProperty ;
+    rdfs:label "foundationPlace" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:governingBody a owl:ObjectProperty ;
+    rdfs:label "governingBody" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Organisation .
+
+dbo:height a owl:DatatypeProperty ;
+    rdfs:label "height" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+dbo:isPartOf a owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:keyPerson a owl:ObjectProperty ;
+    rdfs:label "keyPerson" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Organisation ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:origin a owl:ObjectProperty ;
+    rdfs:label "origin" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:significantBuilding a owl:ObjectProperty ;
+    rdfs:label "significantBuilding" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:tenant a owl:ObjectProperty ;
+    rdfs:label "tenant" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Organisation .
+
+dbo:yearOfConstruction a owl:DatatypeProperty ;
+    rdfs:label "yearOfConstruction" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:gYear .
+
+rel:NationalRegisterOfHistoricPlacesReferenceNumber a owl:DatatypeProperty ;
+    rdfs:label "NationalRegisterOfHistoricPlacesReferenceNumber" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:addedToTheNationalRegisterOfHistoricPlaces a owl:DatatypeProperty ;
+    rdfs:label "addedToTheNationalRegisterOfHistoricPlaces" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:date .
+
+rel:completionYear a owl:DatatypeProperty ;
+    rdfs:label "completionYear" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:gYear .
+
+rel:currentTenants a owl:ObjectProperty ;
+    rdfs:label "currentTenants" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Organisation .
+
+rel:inaugurationDate a owl:DatatypeProperty ;
+    rdfs:label "inaugurationDate" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:date .
+
+<https://HeraclesWang.github.io/OSKGC/1_Building/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 1_Building: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/1_Building> .
+

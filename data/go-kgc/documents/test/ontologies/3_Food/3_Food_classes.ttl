@@ -1,0 +1,218 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/3_Food/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:AdministrativeRegion a owl:Class ;
+    rdfs:label "AdministrativeRegion" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Bird a owl:Class ;
+    rdfs:label "Bird" ;
+    rdfs:subClassOf dbo:Animal .
+
+dbo:ChemicalCompound a owl:Class ;
+    rdfs:label "ChemicalCompound" ;
+    rdfs:subClassOf dbo:ChemicalSubstance .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Currency a owl:Class ;
+    rdfs:label "Currency" .
+
+dbo:EthnicGroup a owl:Class ;
+    rdfs:label "EthnicGroup" .
+
+dbo:Fungus a owl:Class ;
+    rdfs:label "Fungus" ;
+    rdfs:subClassOf dbo:Species .
+
+dbo:Governor a owl:Class ;
+    rdfs:label "Governor" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Island a owl:Class ;
+    rdfs:label "Island" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Language a owl:Class ;
+    rdfs:label "Language" .
+
+dbo:Legislature a owl:Class ;
+    rdfs:label "Legislature" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:MemberOfParliament a owl:Class ;
+    rdfs:label "MemberOfParliament" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Mollusca a owl:Class ;
+    rdfs:label "Mollusca" ;
+    rdfs:subClassOf dbo:Animal .
+
+dbo:Plant a owl:Class ;
+    rdfs:label "Plant" ;
+    rdfs:subClassOf dbo:Species .
+
+dbo:PoliticalFunction a owl:Class ;
+    rdfs:label "PoliticalFunction" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+dbo:President a owl:Class ;
+    rdfs:label "President" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:PrimeMinister a owl:Class ;
+    rdfs:label "PrimeMinister" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Royalty a owl:Class ;
+    rdfs:label "Royalty" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:State a owl:Class ;
+    rdfs:label "State" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:VicePresident a owl:Class ;
+    rdfs:label "VicePresident" ;
+    rdfs:subClassOf dbo:Politician .
+
+<https://HeraclesWang.github.io/OSKGC/3_Food> a owl:Ontology ;
+    rdfs:label "3_Food" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/3_Food/v1> .
+
+cls:Appetiser a owl:Class ;
+    rdfs:label "Appetiser" ;
+    rdfs:subClassOf cls:Dish .
+
+cls:CapitalCity a owl:Class ;
+    rdfs:label "CapitalCity" ;
+    rdfs:subClassOf dbo:City .
+
+cls:ChiefJustice a owl:Class ;
+    rdfs:label "ChiefJustice" ;
+    rdfs:subClassOf dbo:Politician .
+
+cls:Condiment a owl:Class ;
+    rdfs:label "Condiment" ;
+    rdfs:subClassOf dbo:Food .
+
+cls:Course a owl:Class ;
+    rdfs:label "Course" ;
+    rdfs:subClassOf dbo:Food .
+
+cls:Cuisine a owl:Class ;
+    rdfs:label "Cuisine" ;
+    rdfs:subClassOf dbo:Food .
+
+cls:Dessert a owl:Class ;
+    rdfs:label "Dessert" ;
+    rdfs:subClassOf cls:Dish .
+
+cls:Family a owl:Class ;
+    rdfs:label "Family" ;
+    rdfs:subClassOf cls:PlantType .
+
+cls:Fritter a owl:Class ;
+    rdfs:label "Fritter" ;
+    rdfs:subClassOf cls:Dish .
+
+cls:Genus a owl:Class ;
+    rdfs:label "Genus" ;
+    rdfs:subClassOf cls:PlantType .
+
+cls:Ingredient a owl:Class ;
+    rdfs:label "Ingredient" ;
+    rdfs:subClassOf dbo:Food .
+
+cls:MainCourse a owl:Class ;
+    rdfs:label "MainCourse" ;
+    rdfs:subClassOf cls:Dish .
+
+cls:Order a owl:Class ;
+    rdfs:label "Order" ;
+    rdfs:subClassOf cls:PlantType .
+
+cls:Representative a owl:Class ;
+    rdfs:label "Representative" ;
+    rdfs:subClassOf dbo:Politician .
+
+cls:Sandwich a owl:Class ;
+    rdfs:label "Sandwich" ;
+    rdfs:subClassOf cls:Dish .
+
+cls:Sauce a owl:Class ;
+    rdfs:label "Sauce" ;
+    rdfs:subClassOf dbo:Food .
+
+cls:Snack a owl:Class ;
+    rdfs:label "Snack" ;
+    rdfs:subClassOf cls:Dish .
+
+cls:Soup a owl:Class ;
+    rdfs:label "Soup" ;
+    rdfs:subClassOf cls:Dish .
+
+dbo:ChemicalSubstance a owl:Class ;
+    rdfs:label "ChemicalSubstance" .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:PersonFunction a owl:Class ;
+    rdfs:label "PersonFunction" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:TopicalConcept a owl:Class ;
+    rdfs:label "TopicalConcept" .
+
+dbo:Type a owl:Class ;
+    rdfs:label "Type" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:Animal a owl:Class ;
+    rdfs:label "Animal" ;
+    rdfs:subClassOf dbo:Species .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+
+dbo:Species a owl:Class ;
+    rdfs:label "Species" .
+
+cls:PlantType a owl:Class ;
+    rdfs:label "PlantType" ;
+    rdfs:subClassOf dbo:Type .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Food a owl:Class ;
+    rdfs:label "Food" .
+
+dbo:Politician a owl:Class ;
+    rdfs:label "Politician" ;
+    rdfs:subClassOf dbo:Person .
+
+cls:Dish a owl:Class ;
+    rdfs:label "Dish" ;
+    rdfs:subClassOf dbo:Food .
+

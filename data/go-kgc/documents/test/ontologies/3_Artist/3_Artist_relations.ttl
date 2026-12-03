@@ -1,0 +1,165 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:activeYearsStartYear a owl:DatatypeProperty ;
+    rdfs:label "activeYearsStartYear" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:gYear .
+
+dbo:almaMater a owl:ObjectProperty ;
+    rdfs:label "almaMater" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:alternativeName a owl:DatatypeProperty ;
+    rdfs:label "alternativeName" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:string .
+
+dbo:associatedBand a owl:ObjectProperty ;
+    rdfs:label "associatedBand" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:associatedMusicalArtist a owl:ObjectProperty ;
+    rdfs:label "associatedMusicalArtist" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+dbo:background a owl:DatatypeProperty ;
+    rdfs:label "background" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:string .
+
+dbo:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birthDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:birthPlace a owl:ObjectProperty ;
+    rdfs:label "birthPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:birthYear a owl:DatatypeProperty ;
+    rdfs:label "birthYear" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:gYear .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:deathDate a owl:DatatypeProperty ;
+    rdfs:label "deathDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:deathPlace a owl:ObjectProperty ;
+    rdfs:label "deathPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Place dbo:ArchitecturalStructure ) ] .
+
+dbo:demonym a owl:DatatypeProperty ;
+    rdfs:label "demonym" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:derivative a owl:ObjectProperty ;
+    rdfs:label "derivative" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:ethnicGroup a owl:ObjectProperty ;
+    rdfs:label "ethnicGroup" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:EthnicGroup .
+
+dbo:genre a owl:ObjectProperty ;
+    rdfs:label "genre" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:instrument a owl:ObjectProperty ;
+    rdfs:label "instrument" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Person dbo:TopicalConcept ) ] ;
+    rdfs:range dbo:Device .
+
+dbo:isPartOf a owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:musicFusionGenre a owl:ObjectProperty ;
+    rdfs:label "musicFusionGenre" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:musicSubgenre a owl:ObjectProperty ;
+    rdfs:label "musicSubgenre" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:nationality a owl:ObjectProperty ;
+    rdfs:label "nationality" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:occupation a owl:ObjectProperty ;
+    rdfs:label "occupation" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:PersonFunction .
+
+dbo:origin a owl:ObjectProperty ;
+    rdfs:label "origin" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:profession a owl:ObjectProperty ;
+    rdfs:label "profession" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:PersonFunction .
+
+dbo:recordLabel a owl:ObjectProperty ;
+    rdfs:label "recordLabel" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:stylisticOrigin a owl:ObjectProperty ;
+    rdfs:label "stylisticOrigin" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+<https://HeraclesWang.github.io/OSKGC/3_Artist/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 3_Artist: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/3_Artist> .
+

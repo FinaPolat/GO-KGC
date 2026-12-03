@@ -1,0 +1,138 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/2_Astronaut/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:ArchitecturalStructure a owl:Class ;
+    rdfs:label "ArchitecturalStructure" .
+
+dbo:Astronaut a owl:Class ;
+    rdfs:label "Astronaut" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Award a owl:Class ;
+    rdfs:label "Award" .
+
+dbo:Bird a owl:Class ;
+    rdfs:label "Bird" ;
+    rdfs:subClassOf dbo:Animal .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:CityDistrict a owl:Class ;
+    rdfs:label "CityDistrict" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Governor a owl:Class ;
+    rdfs:label "Governor" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Mineral a owl:Class ;
+    rdfs:label "Mineral" ;
+    rdfs:subClassOf dbo:ChemicalSubstance .
+
+dbo:PoliticalFunction a owl:Class ;
+    rdfs:label "PoliticalFunction" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+dbo:President a owl:Class ;
+    rdfs:label "President" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Profession a owl:Class ;
+    rdfs:label "Profession" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+dbo:Province a owl:Class ;
+    rdfs:label "Province" ;
+    rdfs:subClassOf dbo:AdministrativeRegion .
+
+dbo:Senator a owl:Class ;
+    rdfs:label "Senator" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:SpaceMission a owl:Class ;
+    rdfs:label "SpaceMission" ;
+    rdfs:subClassOf dbo:SocietalEvent .
+
+dbo:State a owl:Class ;
+    rdfs:label "State" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:University a owl:Class ;
+    rdfs:label "University" ;
+    rdfs:subClassOf dbo:EducationalInstitution .
+
+<https://HeraclesWang.github.io/OSKGC/2_Astronaut> a owl:Ontology ;
+    rdfs:label "2_Astronaut" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/2_Astronaut/v1> .
+
+cls:Code a owl:Class ;
+    rdfs:label "Code" .
+
+cls:Status a owl:Class ;
+    rdfs:label "Status" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:AdministrativeRegion a owl:Class ;
+    rdfs:label "AdministrativeRegion" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Animal a owl:Class ;
+    rdfs:label "Animal" ;
+    rdfs:subClassOf dbo:Species .
+
+dbo:ChemicalSubstance a owl:Class ;
+    rdfs:label "ChemicalSubstance" .
+
+dbo:EducationalInstitution a owl:Class ;
+    rdfs:label "EducationalInstitution" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Event a owl:Class ;
+    rdfs:label "Event" .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:SocietalEvent a owl:Class ;
+    rdfs:label "SocietalEvent" ;
+    rdfs:subClassOf dbo:Event .
+
+dbo:Species a owl:Class ;
+    rdfs:label "Species" .
+
+dbo:TopicalConcept a owl:Class ;
+    rdfs:label "TopicalConcept" .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+
+dbo:PersonFunction a owl:Class ;
+    rdfs:label "PersonFunction" .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Politician a owl:Class ;
+    rdfs:label "Politician" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+

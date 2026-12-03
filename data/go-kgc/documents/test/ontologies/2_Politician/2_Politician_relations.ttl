@@ -1,0 +1,205 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/2_Politician/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:activeYearsEndDate a owl:DatatypeProperty ;
+    rdfs:label "activeYearsEndDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:activeYearsStartDate a owl:DatatypeProperty ;
+    rdfs:label "activeYearsStartDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:affiliation a owl:ObjectProperty ;
+    rdfs:label "affiliation" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:almaMater a owl:ObjectProperty ;
+    rdfs:label "almaMater" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:award a owl:ObjectProperty ;
+    rdfs:label "award" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Award .
+
+dbo:battle a owl:ObjectProperty ;
+    rdfs:label "battle" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] ;
+    rdfs:range dbo:Event .
+
+dbo:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birthDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:birthPlace a owl:ObjectProperty ;
+    rdfs:label "birthPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:birthYear a owl:DatatypeProperty ;
+    rdfs:label "birthYear" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:gYear .
+
+dbo:colour a owl:ObjectProperty ;
+    rdfs:label "colour" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Colour .
+
+dbo:commander a owl:ObjectProperty ;
+    rdfs:label "commander" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Event dbo:Organisation ) ] ;
+    rdfs:range dbo:Person .
+
+dbo:currency a owl:ObjectProperty ;
+    rdfs:label "currency" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Currency .
+
+dbo:deathDate a owl:DatatypeProperty ;
+    rdfs:label "deathDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:deathPlace a owl:ObjectProperty ;
+    rdfs:label "deathPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Place dbo:ArchitecturalStructure ) ] .
+
+dbo:ethnicGroup a owl:ObjectProperty ;
+    rdfs:label "ethnicGroup" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:EthnicGroup .
+
+dbo:isPartOf a owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:domain dbo:Event ;
+    rdfs:range dbo:Event .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:largestCity a owl:ObjectProperty ;
+    rdfs:label "largestCity" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] ;
+    rdfs:range dbo:Person .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:militaryBranch a owl:ObjectProperty ;
+    rdfs:label "militaryBranch" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:nationality a owl:ObjectProperty ;
+    rdfs:label "nationality" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:office a owl:DatatypeProperty ;
+    rdfs:label "office" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:string .
+
+dbo:officialLanguage a owl:ObjectProperty ;
+    rdfs:label "officialLanguage" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:party a owl:ObjectProperty ;
+    rdfs:label "party" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:predecessor a owl:ObjectProperty ;
+    rdfs:label "predecessor" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+dbo:region a owl:ObjectProperty ;
+    rdfs:label "region" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:residence a owl:ObjectProperty ;
+    rdfs:label "residence" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:serviceStartYear a owl:DatatypeProperty ;
+    rdfs:label "serviceStartYear" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:gYear .
+
+dbo:spouse a owl:ObjectProperty ;
+    rdfs:label "spouse" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+dbo:state a owl:ObjectProperty ;
+    rdfs:label "state" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:successor a owl:ObjectProperty ;
+    rdfs:label "successor" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+rel:hasDeputy a owl:ObjectProperty ;
+    rdfs:label "hasDeputy" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+rel:inOfficeWhileMonarch a owl:ObjectProperty ;
+    rdfs:label "inOfficeWhileMonarch" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+rel:inOfficeWhilePresident a owl:ObjectProperty ;
+    rdfs:label "inOfficeWhilePresident" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+rel:inOfficeWhilePrimeMinister a owl:ObjectProperty ;
+    rdfs:label "inOfficeWhilePrimeMinister" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+rel:inOfficeWhileVicePresident a owl:ObjectProperty ;
+    rdfs:label "inOfficeWhileVicePresident" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+rel:numberOfVotesAttained a owl:DatatypeProperty ;
+    rdfs:label "numberOfVotesAttained" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:decimal .
+
+<https://HeraclesWang.github.io/OSKGC/2_Politician/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 2_Politician: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/2_Politician> .
+

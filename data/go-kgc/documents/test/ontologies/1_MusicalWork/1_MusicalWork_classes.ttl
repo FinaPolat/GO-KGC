@@ -1,0 +1,113 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/1_MusicalWork/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:Album a owl:Class ;
+    rdfs:label "Album" ;
+    rdfs:subClassOf dbo:MusicalWork .
+
+dbo:Award a owl:Class ;
+    rdfs:label "Award" .
+
+dbo:Band a owl:Class ;
+    rdfs:label "Band" ;
+    rdfs:subClassOf dbo:Group .
+
+dbo:BusinessPerson a owl:Class ;
+    rdfs:label "BusinessPerson" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Instrument a owl:Class ;
+    rdfs:label "Instrument" ;
+    rdfs:subClassOf dbo:Device .
+
+dbo:Mayor a owl:Class ;
+    rdfs:label "Mayor" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:MusicGenre a owl:Class ;
+    rdfs:label "MusicGenre" ;
+    rdfs:subClassOf dbo:Genre .
+
+dbo:MusicalArtist a owl:Class ;
+    rdfs:label "MusicalArtist" ;
+    rdfs:subClassOf dbo:Artist .
+
+dbo:RecordLabel a owl:Class ;
+    rdfs:label "RecordLabel" ;
+    rdfs:subClassOf dbo:Company .
+
+dbo:Song a owl:Class ;
+    rdfs:label "Song" ;
+    rdfs:subClassOf dbo:MusicalWork .
+
+<https://HeraclesWang.github.io/OSKGC/1_MusicalWork> a owl:Ontology ;
+    rdfs:label "1_MusicalWork" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/1_MusicalWork/v1> .
+
+cls:Code a owl:Class ;
+    rdfs:label "Code" .
+
+dbo:Artist a owl:Class ;
+    rdfs:label "Artist" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Company a owl:Class ;
+    rdfs:label "Company" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Device a owl:Class ;
+    rdfs:label "Device" .
+
+dbo:Genre a owl:Class ;
+    rdfs:label "Genre" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:Group a owl:Class ;
+    rdfs:label "Group" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:Politician a owl:Class ;
+    rdfs:label "Politician" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:TopicalConcept a owl:Class ;
+    rdfs:label "TopicalConcept" .
+
+dbo:Work a owl:Class ;
+    rdfs:label "Work" .
+
+dbo:MusicalWork a owl:Class ;
+    rdfs:label "MusicalWork" ;
+    rdfs:subClassOf dbo:Work .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+

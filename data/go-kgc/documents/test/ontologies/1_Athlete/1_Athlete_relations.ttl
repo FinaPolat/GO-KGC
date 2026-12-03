@@ -1,0 +1,241 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/1_Athlete/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:activeYearsStartYear a owl:DatatypeProperty ;
+    rdfs:label "activeYearsStartYear" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:gYear .
+
+dbo:anthem a owl:ObjectProperty ;
+    rdfs:label "anthem" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Work .
+
+dbo:areaTotal a owl:DatatypeProperty ;
+    rdfs:label "areaTotal" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birthDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:birthPlace a owl:ObjectProperty ;
+    rdfs:label "birthPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:birthYear a owl:DatatypeProperty ;
+    rdfs:label "birthYear" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:gYear .
+
+dbo:chairman a owl:ObjectProperty ;
+    rdfs:label "chairman" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:city a owl:ObjectProperty ;
+    rdfs:label "city" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:club a owl:ObjectProperty ;
+    rdfs:label "club" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:coach a owl:ObjectProperty ;
+    rdfs:label "coach" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:currency a owl:ObjectProperty ;
+    rdfs:label "currency" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Currency .
+
+dbo:currentTeam a owl:ObjectProperty ;
+    rdfs:label "currentTeam" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:deathPlace a owl:ObjectProperty ;
+    rdfs:label "deathPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Place dbo:ArchitecturalStructure ) ] .
+
+dbo:debutTeam a owl:ObjectProperty ;
+    rdfs:label "debutTeam" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:demonym a owl:DatatypeProperty ;
+    rdfs:label "demonym" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:draftPick a owl:DatatypeProperty ;
+    rdfs:label "draftPick" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:decimal .
+
+dbo:draftRound a owl:DatatypeProperty ;
+    rdfs:label "draftRound" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:decimal .
+
+dbo:draftTeam a owl:ObjectProperty ;
+    rdfs:label "draftTeam" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:draftYear a owl:DatatypeProperty ;
+    rdfs:label "draftYear" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:gYear .
+
+dbo:ethnicGroup a owl:ObjectProperty ;
+    rdfs:label "ethnicGroup" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:EthnicGroup .
+
+dbo:formerTeam a owl:ObjectProperty ;
+    rdfs:label "formerTeam" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:generalManager a owl:ObjectProperty ;
+    rdfs:label "generalManager" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:ground a owl:ObjectProperty ;
+    rdfs:label "ground" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:height a owl:DatatypeProperty ;
+    rdfs:label "height" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:decimal .
+
+dbo:isPartOf a owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:league a owl:ObjectProperty ;
+    rdfs:label "league" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] ;
+    rdfs:range dbo:Organisation .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:manager a owl:ObjectProperty ;
+    rdfs:label "manager" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:officialLanguage a owl:ObjectProperty ;
+    rdfs:label "officialLanguage" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:position a owl:ObjectProperty ;
+    rdfs:label "position" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:PersonFunction .
+
+dbo:season a owl:ObjectProperty ;
+    rdfs:label "season" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:FootballLeagueSeason .
+
+dbo:stadium a owl:ObjectProperty ;
+    rdfs:label "stadium" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:ArchitecturalStructure .
+
+dbo:timeZone a owl:ObjectProperty ;
+    rdfs:label "timeZone" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:utcOffset a owl:DatatypeProperty ;
+    rdfs:label "utcOffset" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:weight a owl:DatatypeProperty ;
+    rdfs:label "weight" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:decimal .
+
+dbo:youthClub a owl:ObjectProperty ;
+    rdfs:label "youthClub" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+rel:currentClub a owl:ObjectProperty ;
+    rdfs:label "currentClub" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+rel:mostChampions a owl:ObjectProperty ;
+    rdfs:label "mostChampions" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+rel:playerNumber a owl:DatatypeProperty ;
+    rdfs:label "playerNumber" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:decimal .
+
+rel:universityTeam a owl:ObjectProperty ;
+    rdfs:label "universityTeam" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+<https://HeraclesWang.github.io/OSKGC/1_Athlete/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 1_Athlete: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/1_Athlete> .
+

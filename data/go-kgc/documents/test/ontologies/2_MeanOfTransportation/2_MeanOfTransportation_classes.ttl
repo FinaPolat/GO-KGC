@@ -1,0 +1,190 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/2_MeanOfTransportation/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:Automobile a owl:Class ;
+    rdfs:label "Automobile" ;
+    rdfs:subClassOf dbo:MeanOfTransportation .
+
+dbo:AutomobileEngine a owl:Class ;
+    rdfs:label "AutomobileEngine" ;
+    rdfs:subClassOf dbo:Engine .
+
+dbo:BusinessPerson a owl:Class ;
+    rdfs:label "BusinessPerson" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Engineer a owl:Class ;
+    rdfs:label "Engineer" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:EthnicGroup a owl:Class ;
+    rdfs:label "EthnicGroup" .
+
+dbo:Factory a owl:Class ;
+    rdfs:label "Factory" ;
+    rdfs:subClassOf dbo:Building .
+
+dbo:Language a owl:Class ;
+    rdfs:label "Language" .
+
+dbo:LaunchPad a owl:Class ;
+    rdfs:label "LaunchPad" ;
+    rdfs:subClassOf dbo:ArchitecturalStructure .
+
+dbo:Locomotive a owl:Class ;
+    rdfs:label "Locomotive" ;
+    rdfs:subClassOf dbo:MeanOfTransportation .
+
+dbo:MilitaryUnit a owl:Class ;
+    rdfs:label "MilitaryUnit" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:NationalAnthem a owl:Class ;
+    rdfs:label "NationalAnthem" ;
+    rdfs:subClassOf dbo:MusicalWork .
+
+dbo:PoliticalFunction a owl:Class ;
+    rdfs:label "PoliticalFunction" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+dbo:President a owl:Class ;
+    rdfs:label "President" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Rocket a owl:Class ;
+    rdfs:label "Rocket" ;
+    rdfs:subClassOf dbo:MeanOfTransportation .
+
+dbo:Ship a owl:Class ;
+    rdfs:label "Ship" ;
+    rdfs:subClassOf dbo:MeanOfTransportation .
+
+dbo:State a owl:Class ;
+    rdfs:label "State" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Town a owl:Class ;
+    rdfs:label "Town" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Weapon a owl:Class ;
+    rdfs:label "Weapon" ;
+    rdfs:subClassOf dbo:Device .
+
+<https://HeraclesWang.github.io/OSKGC/2_MeanOfTransportation> a owl:Ontology ;
+    rdfs:label "2_MeanOfTransportation" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/2_MeanOfTransportation/v1> .
+
+cls:CapitalCity a owl:Class ;
+    rdfs:label "CapitalCity" ;
+    rdfs:subClassOf dbo:City .
+
+cls:CarBodyStyle a owl:Class ;
+    rdfs:label "CarBodyStyle" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+cls:CarType a owl:Class ;
+    rdfs:label "CarType" ;
+    rdfs:subClassOf dbo:Type .
+
+cls:Designer a owl:Class ;
+    rdfs:label "Designer" ;
+    rdfs:subClassOf dbo:Artist .
+
+cls:LaunchBase a owl:Class ;
+    rdfs:label "LaunchBase" ;
+    rdfs:subClassOf dbo:ArchitecturalStructure .
+
+cls:Manufacturer a owl:Class ;
+    rdfs:label "Manufacturer" ;
+    rdfs:subClassOf dbo:Company .
+
+cls:ShipClass a owl:Class ;
+    rdfs:label "ShipClass" ;
+    rdfs:subClassOf dbo:Type .
+
+cls:Status a owl:Class ;
+    rdfs:label "Status" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+cls:Transmission a owl:Class ;
+    rdfs:label "Transmission" ;
+    rdfs:subClassOf dbo:Device .
+
+dbo:Artist a owl:Class ;
+    rdfs:label "Artist" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Building a owl:Class ;
+    rdfs:label "Building" ;
+    rdfs:subClassOf dbo:ArchitecturalStructure .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Company a owl:Class ;
+    rdfs:label "Company" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Engine a owl:Class ;
+    rdfs:label "Engine" ;
+    rdfs:subClassOf dbo:Device .
+
+dbo:MusicalWork a owl:Class ;
+    rdfs:label "MusicalWork" ;
+    rdfs:subClassOf dbo:Work .
+
+dbo:PersonFunction a owl:Class ;
+    rdfs:label "PersonFunction" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:Politician a owl:Class ;
+    rdfs:label "Politician" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Work a owl:Class ;
+    rdfs:label "Work" .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Type a owl:Class ;
+    rdfs:label "Type" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:ArchitecturalStructure a owl:Class ;
+    rdfs:label "ArchitecturalStructure" .
+
+dbo:Device a owl:Class ;
+    rdfs:label "Device" .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:TopicalConcept a owl:Class ;
+    rdfs:label "TopicalConcept" .
+
+dbo:MeanOfTransportation a owl:Class ;
+    rdfs:label "MeanOfTransportation" .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+

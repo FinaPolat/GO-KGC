@@ -1,0 +1,198 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/1_Scientist/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:almaMater a owl:ObjectProperty ;
+    rdfs:label "almaMater" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:areaCode a owl:DatatypeProperty ;
+    rdfs:label "areaCode" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:areaTotal a owl:DatatypeProperty ;
+    rdfs:label "areaTotal" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:award a owl:ObjectProperty ;
+    rdfs:label "award" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Award .
+
+dbo:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birthDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:birthName a owl:DatatypeProperty ;
+    rdfs:label "birthName" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:string .
+
+dbo:birthPlace a owl:ObjectProperty ;
+    rdfs:label "birthPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:chancellor a owl:ObjectProperty ;
+    rdfs:label "chancellor" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:citizenship a owl:ObjectProperty ;
+    rdfs:label "citizenship" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:deathDate a owl:DatatypeProperty ;
+    rdfs:label "deathDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:deathPlace a owl:ObjectProperty ;
+    rdfs:label "deathPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Place dbo:ArchitecturalStructure ) ] .
+
+dbo:demonym a owl:DatatypeProperty ;
+    rdfs:label "demonym" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:foundingDate a owl:DatatypeProperty ;
+    rdfs:label "foundingDate" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:date .
+
+dbo:foundingYear a owl:DatatypeProperty ;
+    rdfs:label "foundingYear" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:gYear .
+
+dbo:governmentType a owl:ObjectProperty ;
+    rdfs:label "governmentType" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:gridReference a owl:DatatypeProperty ;
+    rdfs:label "gridReference" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:influencedBy a owl:ObjectProperty ;
+    rdfs:label "influencedBy" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+dbo:isPartOf a owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:knownFor a owl:ObjectProperty ;
+    rdfs:label "knownFor" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:longName a owl:DatatypeProperty ;
+    rdfs:label "longName" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:nationality a owl:ObjectProperty ;
+    rdfs:label "nationality" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:officialLanguage a owl:ObjectProperty ;
+    rdfs:label "officialLanguage" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:percentageOfAreaWater a owl:DatatypeProperty ;
+    rdfs:label "percentageOfAreaWater" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:populationMetroDensity a owl:DatatypeProperty ;
+    rdfs:label "populationMetroDensity" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:populationTotal a owl:DatatypeProperty ;
+    rdfs:label "populationTotal" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:region a owl:ObjectProperty ;
+    rdfs:label "region" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:residence a owl:ObjectProperty ;
+    rdfs:label "residence" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:spouse a owl:ObjectProperty ;
+    rdfs:label "spouse" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+dbo:timeZone a owl:ObjectProperty ;
+    rdfs:label "timeZone" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:type a owl:ObjectProperty ;
+    rdfs:label "type" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:utcOffset a owl:DatatypeProperty ;
+    rdfs:label "utcOffset" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+rel:areaOfWater a owl:DatatypeProperty ;
+    rdfs:label "areaOfWater" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+rel:professionalField a owl:ObjectProperty ;
+    rdfs:label "professionalField" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:TopicalConcept .
+
+<https://HeraclesWang.github.io/OSKGC/1_Scientist/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 1_Scientist: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/1_Scientist> .
+

@@ -1,0 +1,154 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/1_MusicalWork/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:album a owl:ObjectProperty ;
+    rdfs:label "album" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Work .
+
+dbo:areaCode a owl:DatatypeProperty ;
+    rdfs:label "areaCode" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:areaTotal a owl:DatatypeProperty ;
+    rdfs:label "areaTotal" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:artist a owl:ObjectProperty ;
+    rdfs:label "artist" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+dbo:associatedBand a owl:ObjectProperty ;
+    rdfs:label "associatedBand" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birthDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:derivative a owl:ObjectProperty ;
+    rdfs:label "derivative" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:distributingLabel a owl:ObjectProperty ;
+    rdfs:label "distributingLabel" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:followedBy a owl:ObjectProperty ;
+    rdfs:label "followedBy" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Work .
+
+dbo:formerBandMember a owl:ObjectProperty ;
+    rdfs:label "formerBandMember" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:genre a owl:ObjectProperty ;
+    rdfs:label "genre" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Work ) ] ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:instrument a owl:ObjectProperty ;
+    rdfs:label "instrument" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:Device .
+
+dbo:keyPerson a owl:ObjectProperty ;
+    rdfs:label "keyPerson" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+dbo:musicFusionGenre a owl:ObjectProperty ;
+    rdfs:label "musicFusionGenre" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:musicSubgenre a owl:ObjectProperty ;
+    rdfs:label "musicSubgenre" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:musicalBand a owl:ObjectProperty ;
+    rdfs:label "musicalBand" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Organisation .
+
+dbo:parentCompany a owl:ObjectProperty ;
+    rdfs:label "parentCompany" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:producer a owl:ObjectProperty ;
+    rdfs:label "producer" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:recordLabel a owl:ObjectProperty ;
+    rdfs:label "recordLabel" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Work ) ] ;
+    rdfs:range dbo:Organisation .
+
+dbo:recordedIn a owl:ObjectProperty ;
+    rdfs:label "recordedIn" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Place .
+
+dbo:releaseDate a owl:DatatypeProperty ;
+    rdfs:label "releaseDate" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:date .
+
+dbo:runtime a owl:DatatypeProperty ;
+    rdfs:label "runtime" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+dbo:stylisticOrigin a owl:ObjectProperty ;
+    rdfs:label "stylisticOrigin" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:utcOffset a owl:DatatypeProperty ;
+    rdfs:label "utcOffset" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:writer a owl:ObjectProperty ;
+    rdfs:label "writer" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+rel:certification a owl:ObjectProperty ;
+    rdfs:label "certification" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Award .
+
+rel:precededBy a owl:ObjectProperty ;
+    rdfs:label "precededBy" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Work .
+
+<https://HeraclesWang.github.io/OSKGC/1_MusicalWork/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 1_MusicalWork: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/1_MusicalWork> .
+

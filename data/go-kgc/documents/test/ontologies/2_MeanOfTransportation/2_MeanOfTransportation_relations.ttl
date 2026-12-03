@@ -1,0 +1,349 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/2_MeanOfTransportation/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:activeYearsStartDate a owl:DatatypeProperty ;
+    rdfs:label "activeYearsStartDate" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:date .
+
+dbo:alternativeName a owl:DatatypeProperty ;
+    rdfs:label "alternativeName" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:string .
+
+dbo:anthem a owl:ObjectProperty ;
+    rdfs:label "anthem" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Work .
+
+dbo:areaTotal a owl:DatatypeProperty ;
+    rdfs:label "areaTotal" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:assembly a owl:ObjectProperty ;
+    rdfs:label "assembly" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Organisation dbo:Place ) ] .
+
+dbo:associatedRocket a owl:ObjectProperty ;
+    rdfs:label "associatedRocket" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:MeanOfTransportation .
+
+dbo:bodyStyle a owl:ObjectProperty ;
+    rdfs:label "bodyStyle" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:builder a owl:ObjectProperty ;
+    rdfs:label "builder" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] .
+
+dbo:capital a owl:ObjectProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:christeningDate a owl:DatatypeProperty ;
+    rdfs:label "christeningDate" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:date .
+
+dbo:class a owl:ObjectProperty ;
+    rdfs:label "class" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:comparable a owl:ObjectProperty ;
+    rdfs:label "comparable" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+dbo:completionDate a owl:DatatypeProperty ;
+    rdfs:label "completionDate" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:date .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:MeanOfTransportation dbo:Organisation ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:countryOrigin a owl:ObjectProperty ;
+    rdfs:label "countryOrigin" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:Place .
+
+dbo:cylinderCount a owl:DatatypeProperty ;
+    rdfs:label "cylinderCount" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+dbo:demonym a owl:DatatypeProperty ;
+    rdfs:label "demonym" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:designCompany a owl:ObjectProperty ;
+    rdfs:label "designCompany" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:Organisation .
+
+dbo:designer a owl:ObjectProperty ;
+    rdfs:label "designer" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:Person .
+
+dbo:diameter a owl:DatatypeProperty ;
+    rdfs:label "diameter" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+dbo:division a owl:ObjectProperty ;
+    rdfs:label "division" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:employer a owl:ObjectProperty ;
+    rdfs:label "employer" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:engine a owl:ObjectProperty ;
+    rdfs:label "engine" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:Device .
+
+dbo:ethnicGroup a owl:ObjectProperty ;
+    rdfs:label "ethnicGroup" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:EthnicGroup .
+
+dbo:failedLaunches a owl:DatatypeProperty ;
+    rdfs:label "failedLaunches" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+dbo:fate a owl:DatatypeProperty ;
+    rdfs:label "fate" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:string .
+
+dbo:finalFlight a owl:DatatypeProperty ;
+    rdfs:label "finalFlight" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:date .
+
+dbo:foundationPlace a owl:ObjectProperty ;
+    rdfs:label "foundationPlace" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:foundedBy a owl:ObjectProperty ;
+    rdfs:label "foundedBy" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:keyPerson a owl:ObjectProperty ;
+    rdfs:label "keyPerson" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:launchSite a owl:ObjectProperty ;
+    rdfs:label "launchSite" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:ArchitecturalStructure .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:length a owl:DatatypeProperty ;
+    rdfs:label "length" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Organisation ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:maidenFlight a owl:DatatypeProperty ;
+    rdfs:label "maidenFlight" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:date .
+
+dbo:maidenVoyage a owl:DatatypeProperty ;
+    rdfs:label "maidenVoyage" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:date .
+
+dbo:manufacturer a owl:ObjectProperty ;
+    rdfs:label "manufacturer" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Device dbo:MeanOfTransportation ) ] ;
+    rdfs:range dbo:Organisation .
+
+dbo:operator a owl:ObjectProperty ;
+    rdfs:label "operator" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:MeanOfTransportation ) ] ;
+    rdfs:range dbo:Organisation .
+
+dbo:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:Organisation .
+
+dbo:parentCompany a owl:ObjectProperty ;
+    rdfs:label "parentCompany" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:product a owl:ObjectProperty ;
+    rdfs:label "product" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Device .
+
+dbo:productionEndYear a owl:DatatypeProperty ;
+    rdfs:label "productionEndYear" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:gYear .
+
+dbo:productionStartYear a owl:DatatypeProperty ;
+    rdfs:label "productionStartYear" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:gYear .
+
+dbo:relatedMeanOfTransportation a owl:ObjectProperty ;
+    rdfs:label "relatedMeanOfTransportation" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+dbo:shipBeam a owl:DatatypeProperty ;
+    rdfs:label "shipBeam" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+dbo:shipDisplacement a owl:DatatypeProperty ;
+    rdfs:label "shipDisplacement" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+dbo:shipDraft a owl:DatatypeProperty ;
+    rdfs:label "shipDraft" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+dbo:shipLaunch a owl:DatatypeProperty ;
+    rdfs:label "shipLaunch" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:date .
+
+dbo:status a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:string .
+
+dbo:subsidiary a owl:ObjectProperty ;
+    rdfs:label "subsidiary" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:successor a owl:ObjectProperty ;
+    rdfs:label "successor" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:MeanOfTransportation dbo:Organisation ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:MeanOfTransportation dbo:Organisation ) ] .
+
+dbo:topSpeed a owl:DatatypeProperty ;
+    rdfs:label "topSpeed" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+dbo:totalLaunches a owl:DatatypeProperty ;
+    rdfs:label "totalLaunches" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+dbo:transmission a owl:DatatypeProperty ;
+    rdfs:label "transmission" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:string .
+
+dbo:wheelbase a owl:DatatypeProperty ;
+    rdfs:label "wheelbase" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+rel:engineSize a owl:DatatypeProperty ;
+    rdfs:label "engineSize" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+rel:modelYears a owl:DatatypeProperty ;
+    rdfs:label "modelYears" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:gYear .
+
+rel:partialFailures a owl:DatatypeProperty ;
+    rdfs:label "partialFailures" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+rel:poweredBy a owl:ObjectProperty ;
+    rdfs:label "poweredBy" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:Organisation .
+
+rel:shipClass a owl:ObjectProperty ;
+    rdfs:label "shipClass" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range dbo:TopicalConcept .
+
+rel:shipInService a owl:DatatypeProperty ;
+    rdfs:label "shipInService" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:date .
+
+rel:shipLaidDown a owl:DatatypeProperty ;
+    rdfs:label "shipLaidDown" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:date .
+
+rel:site a owl:ObjectProperty ;
+    rdfs:label "site" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:ArchitecturalStructure .
+
+rel:totalProduction a owl:DatatypeProperty ;
+    rdfs:label "totalProduction" ;
+    rdfs:domain dbo:MeanOfTransportation ;
+    rdfs:range xsd:decimal .
+
+<https://HeraclesWang.github.io/OSKGC/2_MeanOfTransportation/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 2_MeanOfTransportation: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/2_MeanOfTransportation> .
+

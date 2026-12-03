@@ -1,0 +1,288 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/1_Airport/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:aircraftFighter a owl:ObjectProperty ;
+    rdfs:label "aircraftFighter" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+dbo:aircraftHelicopter a owl:ObjectProperty ;
+    rdfs:label "aircraftHelicopter" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+dbo:battle a owl:ObjectProperty ;
+    rdfs:label "battle" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Event .
+
+dbo:capital a owl:ObjectProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:ceremonialCounty a owl:ObjectProperty ;
+    rdfs:label "ceremonialCounty" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:chief a owl:ObjectProperty ;
+    rdfs:label "chief" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:city a owl:ObjectProperty ;
+    rdfs:label "city" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:class a owl:ObjectProperty ;
+    rdfs:label "class" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:countySeat a owl:ObjectProperty ;
+    rdfs:label "countySeat" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:currency a owl:ObjectProperty ;
+    rdfs:label "currency" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Currency .
+
+dbo:demonym a owl:DatatypeProperty ;
+    rdfs:label "demonym" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:division a owl:ObjectProperty ;
+    rdfs:label "division" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:Species .
+
+dbo:foundingYear a owl:DatatypeProperty ;
+    rdfs:label "foundingYear" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:gYear .
+
+dbo:headquarter a owl:ObjectProperty ;
+    rdfs:label "headquarter" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:hubAirport a owl:ObjectProperty ;
+    rdfs:label "hubAirport" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:ArchitecturalStructure .
+
+dbo:iataLocationIdentifier a owl:DatatypeProperty ;
+    rdfs:label "iataLocationIdentifier" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+dbo:icaoLocationIdentifier a owl:DatatypeProperty ;
+    rdfs:label "icaoLocationIdentifier" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+dbo:isPartOf a owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:jurisdiction a owl:ObjectProperty ;
+    rdfs:label "jurisdiction" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:largestCity a owl:ObjectProperty ;
+    rdfs:label "largestCity" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:leaderParty a owl:ObjectProperty ;
+    rdfs:label "leaderParty" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Organisation .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Organisation ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:locationIdentifier a owl:DatatypeProperty ;
+    rdfs:label "locationIdentifier" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+dbo:mayor a owl:ObjectProperty ;
+    rdfs:label "mayor" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+dbo:officialLanguage a owl:ObjectProperty ;
+    rdfs:label "officialLanguage" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:order a owl:ObjectProperty ;
+    rdfs:label "order" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Place .
+
+dbo:runwayLength a owl:DatatypeProperty ;
+    rdfs:label "runwayLength" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:1stRunwayLengthFeet a owl:DatatypeProperty ;
+    rdfs:label "1stRunwayLengthFeet" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:1stRunwayLengthMetre a owl:DatatypeProperty ;
+    rdfs:label "1stRunwayLengthMetre" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:1stRunwayNumber a owl:DatatypeProperty ;
+    rdfs:label "1stRunwayNumber" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:1stRunwaySurfaceType a owl:ObjectProperty ;
+    rdfs:label "1stRunwaySurfaceType" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:TopicalConcept .
+
+rel:2ndRunwaySurfaceType a owl:ObjectProperty ;
+    rdfs:label "2ndRunwaySurfaceType" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:TopicalConcept .
+
+rel:3rdRunwayLengthFeet a owl:DatatypeProperty ;
+    rdfs:label "3rdRunwayLengthFeet" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:3rdRunwaySurfaceType a owl:ObjectProperty ;
+    rdfs:label "3rdRunwaySurfaceType" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:TopicalConcept .
+
+rel:4thRunwayLengthFeet a owl:DatatypeProperty ;
+    rdfs:label "4thRunwayLengthFeet" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:4thRunwaySurfaceType a owl:ObjectProperty ;
+    rdfs:label "4thRunwaySurfaceType" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:TopicalConcept .
+
+rel:5thRunwayNumber a owl:DatatypeProperty ;
+    rdfs:label "5thRunwayNumber" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:administrativeArrondissement a owl:ObjectProperty ;
+    rdfs:label "administrativeArrondissement" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+rel:attackAircraft a owl:ObjectProperty ;
+    rdfs:label "attackAircraft" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+rel:elevationAboveTheSeaLevelInFeet a owl:DatatypeProperty ;
+    rdfs:label "elevationAboveTheSeaLevelInFeet" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:elevationAboveTheSeaLevelInMetres a owl:DatatypeProperty ;
+    rdfs:label "elevationAboveTheSeaLevelInMetres" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:nativeName a owl:DatatypeProperty ;
+    rdfs:label "nativeName" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+rel:operatingOrganisation a owl:ObjectProperty ;
+    rdfs:label "operatingOrganisation" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] .
+
+rel:runwayLengthFeet a owl:DatatypeProperty ;
+    rdfs:label "runwayLengthFeet" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:runwayLengthMetre a owl:DatatypeProperty ;
+    rdfs:label "runwayLengthMetre" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:runwayName a owl:DatatypeProperty ;
+    rdfs:label "runwayName" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+rel:runwaySurfaceType a owl:ObjectProperty ;
+    rdfs:label "runwaySurfaceType" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:ChemicalSubstance .
+
+rel:serves a owl:ObjectProperty ;
+    rdfs:label "serves" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Organisation ) ] ;
+    rdfs:range dbo:Place .
+
+rel:transportAircraft a owl:ObjectProperty ;
+    rdfs:label "transportAircraft" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+<https://HeraclesWang.github.io/OSKGC/1_Airport/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 1_Airport: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/1_Airport> .
+

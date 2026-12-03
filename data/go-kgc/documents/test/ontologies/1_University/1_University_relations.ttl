@@ -1,0 +1,213 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/1_University/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:affiliation a owl:ObjectProperty ;
+    rdfs:label "affiliation" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:anthem a owl:ObjectProperty ;
+    rdfs:label "anthem" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Work .
+
+dbo:campus a owl:ObjectProperty ;
+    rdfs:label "campus" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:city a owl:ObjectProperty ;
+    rdfs:label "city" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:dean a owl:ObjectProperty ;
+    rdfs:label "dean" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:director a owl:ObjectProperty ;
+    rdfs:label "director" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:established a owl:DatatypeProperty ;
+    rdfs:label "established" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:gYear .
+
+dbo:ethnicGroup a owl:ObjectProperty ;
+    rdfs:label "ethnicGroup" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:EthnicGroup .
+
+dbo:founder a owl:ObjectProperty ;
+    rdfs:label "founder" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+dbo:governmentType a owl:ObjectProperty ;
+    rdfs:label "governmentType" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:headquarter a owl:ObjectProperty ;
+    rdfs:label "headquarter" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:isPartOf a owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:largestCity a owl:ObjectProperty ;
+    rdfs:label "largestCity" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:latinName a owl:DatatypeProperty ;
+    rdfs:label "latinName" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:string .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Person dbo:Place ) ] .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:legislature a owl:ObjectProperty ;
+    rdfs:label "legislature" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Organisation .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:longName a owl:DatatypeProperty ;
+    rdfs:label "longName" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:numberOfDoctoralStudents a owl:DatatypeProperty ;
+    rdfs:label "numberOfDoctoralStudents" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+dbo:numberOfPostgraduateStudents a owl:DatatypeProperty ;
+    rdfs:label "numberOfPostgraduateStudents" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+dbo:numberOfStudents a owl:DatatypeProperty ;
+    rdfs:label "numberOfStudents" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+dbo:numberOfUndergraduateStudents a owl:DatatypeProperty ;
+    rdfs:label "numberOfUndergraduateStudents" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+dbo:patronSaint a owl:ObjectProperty ;
+    rdfs:label "patronSaint" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+dbo:postalCode a owl:DatatypeProperty ;
+    rdfs:label "postalCode" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:rector a owl:ObjectProperty ;
+    rdfs:label "rector" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:religion a owl:ObjectProperty ;
+    rdfs:label "religion" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Organisation .
+
+dbo:river a owl:ObjectProperty ;
+    rdfs:label "river" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:sportGoverningBody a owl:ObjectProperty ;
+    rdfs:label "sportGoverningBody" ;
+    rdfs:domain dbo:Sport ;
+    rdfs:range dbo:Organisation .
+
+dbo:staff a owl:DatatypeProperty ;
+    rdfs:label "staff" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+dbo:state a owl:ObjectProperty ;
+    rdfs:label "state" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+rel:academicStaffSize a owl:DatatypeProperty ;
+    rdfs:label "academicStaffSize" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+rel:elevationAboveTheSeaLevel a owl:DatatypeProperty ;
+    rdfs:label "elevationAboveTheSeaLevel" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+rel:hasToItsNortheast a owl:ObjectProperty ;
+    rdfs:label "hasToItsNortheast" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+rel:hasToItsWest a owl:ObjectProperty ;
+    rdfs:label "hasToItsWest" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+rel:nickname a owl:DatatypeProperty ;
+    rdfs:label "nickname" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:string .
+
+rel:outlookRanking a owl:DatatypeProperty ;
+    rdfs:label "outlookRanking" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+rel:sportsOffered a owl:ObjectProperty ;
+    rdfs:label "sportsOffered" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Sport .
+
+rel:wasGivenTheTechnicalCampusStatusBy a owl:ObjectProperty ;
+    rdfs:label "wasGivenTheTechnicalCampusStatusBy" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+<https://HeraclesWang.github.io/OSKGC/1_University/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 1_University: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/1_University> .
+

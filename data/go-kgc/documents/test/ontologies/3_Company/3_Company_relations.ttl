@@ -1,0 +1,137 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/3_Company/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:areaTotal a owl:DatatypeProperty ;
+    rdfs:label "areaTotal" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:capital a owl:ObjectProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:ethnicGroup a owl:ObjectProperty ;
+    rdfs:label "ethnicGroup" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:EthnicGroup .
+
+dbo:foundationPlace a owl:ObjectProperty ;
+    rdfs:label "foundationPlace" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:foundingDate a owl:DatatypeProperty ;
+    rdfs:label "foundingDate" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] ;
+    rdfs:range xsd:date .
+
+dbo:industry a owl:ObjectProperty ;
+    rdfs:label "industry" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:isPartOf a owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:keyPerson a owl:ObjectProperty ;
+    rdfs:label "keyPerson" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Person dbo:PersonFunction ) ] .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:longName a owl:DatatypeProperty ;
+    rdfs:label "longName" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:netIncome a owl:DatatypeProperty ;
+    rdfs:label "netIncome" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+dbo:numberOfEmployees a owl:DatatypeProperty ;
+    rdfs:label "numberOfEmployees" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+dbo:numberOfLocations a owl:DatatypeProperty ;
+    rdfs:label "numberOfLocations" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+dbo:operatingIncome a owl:DatatypeProperty ;
+    rdfs:label "operatingIncome" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+dbo:parentCompany a owl:ObjectProperty ;
+    rdfs:label "parentCompany" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:populationTotal a owl:DatatypeProperty ;
+    rdfs:label "populationTotal" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:decimal .
+
+dbo:product a owl:ObjectProperty ;
+    rdfs:label "product" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:TopicalConcept dbo:Work ) ] .
+
+dbo:revenue a owl:DatatypeProperty ;
+    rdfs:label "revenue" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:decimal .
+
+dbo:service a owl:ObjectProperty ;
+    rdfs:label "service" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:subsidiary a owl:ObjectProperty ;
+    rdfs:label "subsidiary" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:type a owl:ObjectProperty ;
+    rdfs:label "type" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:TopicalConcept .
+
+rel:serves a owl:ObjectProperty ;
+    rdfs:label "serves" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+<https://HeraclesWang.github.io/OSKGC/3_Company/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 3_Company: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/3_Company> .
+

@@ -1,0 +1,209 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/3_Airport/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:Aircraft a owl:Class ;
+    rdfs:label "Aircraft" ;
+    rdfs:subClassOf dbo:MeanOfTransportation .
+
+dbo:Airline a owl:Class ;
+    rdfs:label "Airline" ;
+    rdfs:subClassOf dbo:Company .
+
+dbo:Airport a owl:Class ;
+    rdfs:label "Airport" ;
+    rdfs:subClassOf dbo:ArchitecturalStructure .
+
+dbo:Building a owl:Class ;
+    rdfs:label "Building" ;
+    rdfs:subClassOf dbo:ArchitecturalStructure .
+
+dbo:ChemicalCompound a owl:Class ;
+    rdfs:label "ChemicalCompound" ;
+    rdfs:subClassOf dbo:ChemicalSubstance .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:EthnicGroup a owl:Class ;
+    rdfs:label "EthnicGroup" .
+
+dbo:GovernmentAgency a owl:Class ;
+    rdfs:label "GovernmentAgency" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Governor a owl:Class ;
+    rdfs:label "Governor" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:HistoricalRegion a owl:Class ;
+    rdfs:label "HistoricalRegion" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Language a owl:Class ;
+    rdfs:label "Language" .
+
+dbo:Legislature a owl:Class ;
+    rdfs:label "Legislature" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:MemberOfParliament a owl:Class ;
+    rdfs:label "MemberOfParliament" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:MilitaryConflict a owl:Class ;
+    rdfs:label "MilitaryConflict" ;
+    rdfs:subClassOf dbo:SocietalEvent .
+
+dbo:MilitaryUnit a owl:Class ;
+    rdfs:label "MilitaryUnit" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Minister a owl:Class ;
+    rdfs:label "Minister" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Plant a owl:Class ;
+    rdfs:label "Plant" ;
+    rdfs:subClassOf dbo:Species .
+
+dbo:PoliticalParty a owl:Class ;
+    rdfs:label "PoliticalParty" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:President a owl:Class ;
+    rdfs:label "President" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:PrimeMinister a owl:Class ;
+    rdfs:label "PrimeMinister" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Province a owl:Class ;
+    rdfs:label "Province" ;
+    rdfs:subClassOf dbo:AdministrativeRegion .
+
+dbo:Royalty a owl:Class ;
+    rdfs:label "Royalty" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:State a owl:Class ;
+    rdfs:label "State" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Town a owl:Class ;
+    rdfs:label "Town" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Village a owl:Class ;
+    rdfs:label "Village" ;
+    rdfs:subClassOf dbo:Settlement .
+
+<https://HeraclesWang.github.io/OSKGC/3_Airport> a owl:Ontology ;
+    rdfs:label "3_Airport" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/3_Airport/v1> .
+
+cls:CapitalCity a owl:Class ;
+    rdfs:label "CapitalCity" ;
+    rdfs:subClassOf dbo:City .
+
+cls:ChiefJustice a owl:Class ;
+    rdfs:label "ChiefJustice" ;
+    rdfs:subClassOf dbo:Politician .
+
+cls:Class a owl:Class ;
+    rdfs:label "Class" ;
+    rdfs:subClassOf cls:PlantType .
+
+cls:Code a owl:Class ;
+    rdfs:label "Code" .
+
+cls:County a owl:Class ;
+    rdfs:label "County" ;
+    rdfs:subClassOf dbo:Settlement .
+
+cls:Family a owl:Class ;
+    rdfs:label "Family" ;
+    rdfs:subClassOf cls:PlantType .
+
+cls:Order a owl:Class ;
+    rdfs:label "Order" ;
+    rdfs:subClassOf cls:PlantType .
+
+cls:Runway a owl:Class ;
+    rdfs:label "Runway" ;
+    rdfs:subClassOf dbo:ArchitecturalStructure .
+
+cls:RunwaySurfaceType a owl:Class ;
+    rdfs:label "RunwaySurfaceType" ;
+    rdfs:subClassOf dbo:Type .
+
+dbo:AdministrativeRegion a owl:Class ;
+    rdfs:label "AdministrativeRegion" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:ChemicalSubstance a owl:Class ;
+    rdfs:label "ChemicalSubstance" .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Company a owl:Class ;
+    rdfs:label "Company" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Event a owl:Class ;
+    rdfs:label "Event" .
+
+dbo:MeanOfTransportation a owl:Class ;
+    rdfs:label "MeanOfTransportation" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:SocietalEvent a owl:Class ;
+    rdfs:label "SocietalEvent" ;
+    rdfs:subClassOf dbo:Event .
+
+dbo:Species a owl:Class ;
+    rdfs:label "Species" .
+
+dbo:TopicalConcept a owl:Class ;
+    rdfs:label "TopicalConcept" .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+
+dbo:Type a owl:Class ;
+    rdfs:label "Type" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:ArchitecturalStructure a owl:Class ;
+    rdfs:label "ArchitecturalStructure" .
+
+cls:PlantType a owl:Class ;
+    rdfs:label "PlantType" ;
+    rdfs:subClassOf dbo:Type .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Politician a owl:Class ;
+    rdfs:label "Politician" ;
+    rdfs:subClassOf dbo:Person .
+

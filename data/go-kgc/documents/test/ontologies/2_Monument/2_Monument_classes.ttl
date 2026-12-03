@@ -1,0 +1,124 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/2_Monument/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:Architect a owl:Class ;
+    rdfs:label "Architect" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Currency a owl:Class ;
+    rdfs:label "Currency" .
+
+dbo:EthnicGroup a owl:Class ;
+    rdfs:label "EthnicGroup" .
+
+dbo:GovernmentAgency a owl:Class ;
+    rdfs:label "GovernmentAgency" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Legislature a owl:Class ;
+    rdfs:label "Legislature" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Mineral a owl:Class ;
+    rdfs:label "Mineral" ;
+    rdfs:subClassOf dbo:ChemicalSubstance .
+
+dbo:Monument a owl:Class ;
+    rdfs:label "Monument" ;
+    rdfs:subClassOf dbo:ArchitecturalStructure .
+
+dbo:PoliticalFunction a owl:Class ;
+    rdfs:label "PoliticalFunction" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+dbo:ProtectedArea a owl:Class ;
+    rdfs:label "ProtectedArea" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Royalty a owl:Class ;
+    rdfs:label "Royalty" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Scientist a owl:Class ;
+    rdfs:label "Scientist" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Sculptor a owl:Class ;
+    rdfs:label "Sculptor" ;
+    rdfs:subClassOf dbo:Artist .
+
+dbo:State a owl:Class ;
+    rdfs:label "State" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Town a owl:Class ;
+    rdfs:label "Town" ;
+    rdfs:subClassOf dbo:Settlement .
+
+<https://HeraclesWang.github.io/OSKGC/2_Monument> a owl:Ontology ;
+    rdfs:label "2_Monument" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/2_Monument/v1> .
+
+cls:CapitalCity a owl:Class ;
+    rdfs:label "CapitalCity" ;
+    rdfs:subClassOf dbo:City .
+
+cls:County a owl:Class ;
+    rdfs:label "County" ;
+    rdfs:subClassOf dbo:Settlement .
+
+cls:MonumentType a owl:Class ;
+    rdfs:label "MonumentType" ;
+    rdfs:subClassOf dbo:Type .
+
+dbo:ArchitecturalStructure a owl:Class ;
+    rdfs:label "ArchitecturalStructure" .
+
+dbo:Artist a owl:Class ;
+    rdfs:label "Artist" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:ChemicalSubstance a owl:Class ;
+    rdfs:label "ChemicalSubstance" .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:PersonFunction a owl:Class ;
+    rdfs:label "PersonFunction" .
+
+dbo:TopicalConcept a owl:Class ;
+    rdfs:label "TopicalConcept" .
+
+dbo:Type a owl:Class ;
+    rdfs:label "Type" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+

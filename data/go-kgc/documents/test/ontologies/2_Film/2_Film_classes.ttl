@@ -1,0 +1,111 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/2_Film/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:Actor a owl:Class ;
+    rdfs:label "Actor" ;
+    rdfs:subClassOf dbo:Artist .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Film a owl:Class ;
+    rdfs:label "Film" ;
+    rdfs:subClassOf dbo:Work .
+
+dbo:MovieDirector a owl:Class ;
+    rdfs:label "MovieDirector" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:MusicComposer a owl:Class ;
+    rdfs:label "MusicComposer" ;
+    rdfs:subClassOf dbo:Writer .
+
+dbo:Profession a owl:Class ;
+    rdfs:label "Profession" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+dbo:ScreenWriter a owl:Class ;
+    rdfs:label "ScreenWriter" ;
+    rdfs:subClassOf dbo:Writer .
+
+dbo:SoccerClub a owl:Class ;
+    rdfs:label "SoccerClub" ;
+    rdfs:subClassOf dbo:SportsClub .
+
+dbo:SoccerPlayer a owl:Class ;
+    rdfs:label "SoccerPlayer" ;
+    rdfs:subClassOf dbo:Athlete .
+
+dbo:TelevisionStation a owl:Class ;
+    rdfs:label "TelevisionStation" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Village a owl:Class ;
+    rdfs:label "Village" ;
+    rdfs:subClassOf dbo:Settlement .
+
+<https://HeraclesWang.github.io/OSKGC/2_Film> a owl:Ontology ;
+    rdfs:label "2_Film" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/2_Film/v1> .
+
+cls:Cinematographer a owl:Class ;
+    rdfs:label "Cinematographer" ;
+    rdfs:subClassOf dbo:Artist .
+
+cls:Code a owl:Class ;
+    rdfs:label "Code" .
+
+cls:MovieEditor a owl:Class ;
+    rdfs:label "MovieEditor" ;
+    rdfs:subClassOf dbo:Artist .
+
+dbo:Athlete a owl:Class ;
+    rdfs:label "Athlete" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:PersonFunction a owl:Class ;
+    rdfs:label "PersonFunction" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:SportsClub a owl:Class ;
+    rdfs:label "SportsClub" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Work a owl:Class ;
+    rdfs:label "Work" .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Writer a owl:Class ;
+    rdfs:label "Writer" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Artist a owl:Class ;
+    rdfs:label "Artist" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+

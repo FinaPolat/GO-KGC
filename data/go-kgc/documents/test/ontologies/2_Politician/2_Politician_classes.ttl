@@ -1,0 +1,206 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/2_Politician/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:AdministrativeRegion a owl:Class ;
+    rdfs:label "AdministrativeRegion" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:ArchitecturalStructure a owl:Class ;
+    rdfs:label "ArchitecturalStructure" .
+
+dbo:Award a owl:Class ;
+    rdfs:label "Award" .
+
+dbo:Chancellor a owl:Class ;
+    rdfs:label "Chancellor" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Chief a owl:Class ;
+    rdfs:label "Chief" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:CityDistrict a owl:Class ;
+    rdfs:label "CityDistrict" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Colour a owl:Class ;
+    rdfs:label "Colour" .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Currency a owl:Class ;
+    rdfs:label "Currency" .
+
+dbo:EthnicGroup a owl:Class ;
+    rdfs:label "EthnicGroup" .
+
+dbo:Governor a owl:Class ;
+    rdfs:label "Governor" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:HistoricalRegion a owl:Class ;
+    rdfs:label "HistoricalRegion" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Language a owl:Class ;
+    rdfs:label "Language" .
+
+dbo:Legislature a owl:Class ;
+    rdfs:label "Legislature" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Mayor a owl:Class ;
+    rdfs:label "Mayor" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:MemberOfParliament a owl:Class ;
+    rdfs:label "MemberOfParliament" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:MilitaryConflict a owl:Class ;
+    rdfs:label "MilitaryConflict" ;
+    rdfs:subClassOf dbo:SocietalEvent .
+
+dbo:MilitaryPerson a owl:Class ;
+    rdfs:label "MilitaryPerson" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:MilitaryUnit a owl:Class ;
+    rdfs:label "MilitaryUnit" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Minister a owl:Class ;
+    rdfs:label "Minister" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:PoliticalFunction a owl:Class ;
+    rdfs:label "PoliticalFunction" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+dbo:PoliticalParty a owl:Class ;
+    rdfs:label "PoliticalParty" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:PoliticianSpouse a owl:Class ;
+    rdfs:label "PoliticianSpouse" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:President a owl:Class ;
+    rdfs:label "President" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:PrimeMinister a owl:Class ;
+    rdfs:label "PrimeMinister" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Royalty a owl:Class ;
+    rdfs:label "Royalty" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Senator a owl:Class ;
+    rdfs:label "Senator" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:State a owl:Class ;
+    rdfs:label "State" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Town a owl:Class ;
+    rdfs:label "Town" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:University a owl:Class ;
+    rdfs:label "University" ;
+    rdfs:subClassOf dbo:EducationalInstitution .
+
+dbo:VicePresident a owl:Class ;
+    rdfs:label "VicePresident" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:VicePrimeMinister a owl:Class ;
+    rdfs:label "VicePrimeMinister" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Village a owl:Class ;
+    rdfs:label "Village" ;
+    rdfs:subClassOf dbo:Settlement .
+
+<https://HeraclesWang.github.io/OSKGC/2_Politician> a owl:Ontology ;
+    rdfs:label "2_Politician" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/2_Politician/v1> .
+
+cls:CapitalCity a owl:Class ;
+    rdfs:label "CapitalCity" ;
+    rdfs:subClassOf dbo:City .
+
+cls:ChiefMinister a owl:Class ;
+    rdfs:label "ChiefMinister" ;
+    rdfs:subClassOf dbo:Politician .
+
+cls:County a owl:Class ;
+    rdfs:label "County" ;
+    rdfs:subClassOf dbo:Settlement .
+
+cls:LieutenantGovernor a owl:Class ;
+    rdfs:label "LieutenantGovernor" ;
+    rdfs:subClassOf dbo:Politician .
+
+cls:Representative a owl:Class ;
+    rdfs:label "Representative" ;
+    rdfs:subClassOf dbo:Politician .
+
+cls:Secretary a owl:Class ;
+    rdfs:label "Secretary" ;
+    rdfs:subClassOf dbo:Politician .
+
+cls:SecretaryOfState a owl:Class ;
+    rdfs:label "SecretaryOfState" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:EducationalInstitution a owl:Class ;
+    rdfs:label "EducationalInstitution" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Event a owl:Class ;
+    rdfs:label "Event" .
+
+dbo:PersonFunction a owl:Class ;
+    rdfs:label "PersonFunction" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:SocietalEvent a owl:Class ;
+    rdfs:label "SocietalEvent" ;
+    rdfs:subClassOf dbo:Event .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Politician a owl:Class ;
+    rdfs:label "Politician" ;
+    rdfs:subClassOf dbo:Person .
+

@@ -1,0 +1,262 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/1_WrittenWork/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:abbreviation a owl:DatatypeProperty ;
+    rdfs:label "abbreviation" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:string .
+
+dbo:academicDiscipline a owl:ObjectProperty ;
+    rdfs:label "academicDiscipline" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Disease dbo:Species dbo:TopicalConcept ) ] .
+
+dbo:affiliation a owl:ObjectProperty ;
+    rdfs:label "affiliation" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:almaMater a owl:ObjectProperty ;
+    rdfs:label "almaMater" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:author a owl:ObjectProperty ;
+    rdfs:label "author" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+dbo:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birthDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:birthPlace a owl:ObjectProperty ;
+    rdfs:label "birthPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:capital a owl:ObjectProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:city a owl:ObjectProperty ;
+    rdfs:label "city" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Work ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:deathPlace a owl:ObjectProperty ;
+    rdfs:label "deathPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Place dbo:ArchitecturalStructure ) ] .
+
+dbo:demonym a owl:DatatypeProperty ;
+    rdfs:label "demonym" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:doctoralAdvisor a owl:ObjectProperty ;
+    rdfs:label "doctoralAdvisor" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+dbo:editor a owl:ObjectProperty ;
+    rdfs:label "editor" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+dbo:ethnicGroup a owl:ObjectProperty ;
+    rdfs:label "ethnicGroup" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:EthnicGroup .
+
+dbo:family a owl:ObjectProperty ;
+    rdfs:label "family" ;
+    rdfs:domain dbo:Species ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:firstPublicationYear a owl:DatatypeProperty ;
+    rdfs:label "firstPublicationYear" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:gYear .
+
+dbo:followedBy a owl:ObjectProperty ;
+    rdfs:label "followedBy" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Work .
+
+dbo:founder a owl:ObjectProperty ;
+    rdfs:label "founder" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:genre a owl:ObjectProperty ;
+    rdfs:label "genre" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:genus a owl:ObjectProperty ;
+    rdfs:label "genus" ;
+    rdfs:domain dbo:Species ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:headquarter a owl:ObjectProperty ;
+    rdfs:label "headquarter" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+dbo:impactFactor a owl:DatatypeProperty ;
+    rdfs:label "impactFactor" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+dbo:influencedBy a owl:ObjectProperty ;
+    rdfs:label "influencedBy" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Place dbo:Work ) ] ;
+    rdfs:range dbo:Language .
+
+dbo:largestCity a owl:ObjectProperty ;
+    rdfs:label "largestCity" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] ;
+    rdfs:range dbo:Person .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:literaryGenre a owl:ObjectProperty ;
+    rdfs:label "literaryGenre" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:mediaType a owl:ObjectProperty ;
+    rdfs:label "mediaType" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:nationality a owl:ObjectProperty ;
+    rdfs:label "nationality" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:notableWork a owl:ObjectProperty ;
+    rdfs:label "notableWork" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Work .
+
+dbo:numberOfPages a owl:DatatypeProperty ;
+    rdfs:label "numberOfPages" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+dbo:parentCompany a owl:ObjectProperty ;
+    rdfs:label "parentCompany" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Organisation .
+
+dbo:president a owl:ObjectProperty ;
+    rdfs:label "president" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Person .
+
+dbo:publisher a owl:ObjectProperty ;
+    rdfs:label "publisher" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Organisation .
+
+dbo:releaseDate a owl:DatatypeProperty ;
+    rdfs:label "releaseDate" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:date .
+
+dbo:residence a owl:ObjectProperty ;
+    rdfs:label "residence" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:state a owl:ObjectProperty ;
+    rdfs:label "state" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+rel:LCCN_number a owl:DatatypeProperty ;
+    rdfs:label "LCCN_number" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+rel:codenCode a owl:DatatypeProperty ;
+    rdfs:label "codenCode" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:string .
+
+rel:eissnNumber a owl:DatatypeProperty ;
+    rdfs:label "eissnNumber" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+rel:isbnNumber a owl:DatatypeProperty ;
+    rdfs:label "isbnNumber" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+rel:issnNumber a owl:DatatypeProperty ;
+    rdfs:label "issnNumber" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+rel:nickname a owl:DatatypeProperty ;
+    rdfs:label "nickname" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:string .
+
+rel:oclcNumber a owl:DatatypeProperty ;
+    rdfs:label "oclcNumber" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+rel:precededBy a owl:ObjectProperty ;
+    rdfs:label "precededBy" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Work .
+
+rel:serves a owl:ObjectProperty ;
+    rdfs:label "serves" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Place .
+
+<https://HeraclesWang.github.io/OSKGC/1_WrittenWork/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 1_WrittenWork: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/1_WrittenWork> .
+

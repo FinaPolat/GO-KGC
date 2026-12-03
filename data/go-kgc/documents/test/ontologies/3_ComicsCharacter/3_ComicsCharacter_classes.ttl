@@ -1,0 +1,110 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/3_ComicsCharacter/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:Actor a owl:Class ;
+    rdfs:label "Actor" ;
+    rdfs:subClassOf dbo:Artist .
+
+dbo:Award a owl:Class ;
+    rdfs:label "Award" .
+
+dbo:Building a owl:Class ;
+    rdfs:label "Building" ;
+    rdfs:subClassOf dbo:ArchitecturalStructure .
+
+dbo:Comedian a owl:Class ;
+    rdfs:label "Comedian" ;
+    rdfs:subClassOf dbo:Artist .
+
+dbo:ComicsCharacter a owl:Class ;
+    rdfs:label "ComicsCharacter" ;
+    rdfs:subClassOf dbo:FictionalCharacter .
+
+dbo:ComicsCreator a owl:Class ;
+    rdfs:label "ComicsCreator" ;
+    rdfs:subClassOf dbo:Artist .
+
+dbo:Company a owl:Class ;
+    rdfs:label "Company" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Film a owl:Class ;
+    rdfs:label "Film" ;
+    rdfs:subClassOf dbo:Work .
+
+dbo:MemberOfParliament a owl:Class ;
+    rdfs:label "MemberOfParliament" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:TelevisionStation a owl:Class ;
+    rdfs:label "TelevisionStation" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Town a owl:Class ;
+    rdfs:label "Town" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Writer a owl:Class ;
+    rdfs:label "Writer" ;
+    rdfs:subClassOf dbo:Person .
+
+<https://HeraclesWang.github.io/OSKGC/3_ComicsCharacter> a owl:Ontology ;
+    rdfs:label "3_ComicsCharacter" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/3_ComicsCharacter/v1> .
+
+cls:CapitalCity a owl:Class ;
+    rdfs:label "CapitalCity" ;
+    rdfs:subClassOf dbo:City .
+
+cls:County a owl:Class ;
+    rdfs:label "County" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:ArchitecturalStructure a owl:Class ;
+    rdfs:label "ArchitecturalStructure" .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:FictionalCharacter a owl:Class ;
+    rdfs:label "FictionalCharacter" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:Politician a owl:Class ;
+    rdfs:label "Politician" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Work a owl:Class ;
+    rdfs:label "Work" .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Artist a owl:Class ;
+    rdfs:label "Artist" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+

@@ -1,0 +1,133 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/3_Monument/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:capital a owl:ObjectProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:category a owl:ObjectProperty ;
+    rdfs:label "category" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:currency a owl:ObjectProperty ;
+    rdfs:label "currency" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Currency .
+
+dbo:designer a owl:ObjectProperty ;
+    rdfs:label "designer" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Person .
+
+dbo:district a owl:ObjectProperty ;
+    rdfs:label "district" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Place .
+
+dbo:established a owl:DatatypeProperty ;
+    rdfs:label "established" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range [ a rdfs:Datatype ;
+            owl:unionOf ( xsd:date xsd:gYear ) ] .
+
+dbo:ethnicGroup a owl:ObjectProperty ;
+    rdfs:label "ethnicGroup" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:EthnicGroup .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:largestCity a owl:ObjectProperty ;
+    rdfs:label "largestCity" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Person .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:material a owl:ObjectProperty ;
+    rdfs:label "material" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:ChemicalSubstance .
+
+dbo:nearestCity a owl:ObjectProperty ;
+    rdfs:label "nearestCity" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Organisation .
+
+dbo:religion a owl:ObjectProperty ;
+    rdfs:label "religion" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Organisation .
+
+dbo:state a owl:ObjectProperty ;
+    rdfs:label "state" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Place .
+
+rel:dedicatedTo a owl:ObjectProperty ;
+    rdfs:label "dedicatedTo" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Person .
+
+rel:hasToItsNorth a owl:ObjectProperty ;
+    rdfs:label "hasToItsNorth" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+rel:hasToItsSoutheast a owl:ObjectProperty ;
+    rdfs:label "hasToItsSoutheast" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+rel:hasToItsSouthwest a owl:ObjectProperty ;
+    rdfs:label "hasToItsSouthwest" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+rel:hasToItsWest a owl:ObjectProperty ;
+    rdfs:label "hasToItsWest" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+rel:inaugurationDate a owl:DatatypeProperty ;
+    rdfs:label "inaugurationDate" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:date .
+
+rel:nativeName a owl:DatatypeProperty ;
+    rdfs:label "nativeName" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+<https://HeraclesWang.github.io/OSKGC/3_Monument/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 3_Monument: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/3_Monument> .
+

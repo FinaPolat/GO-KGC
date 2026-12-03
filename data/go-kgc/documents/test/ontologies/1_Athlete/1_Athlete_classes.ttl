@@ -1,0 +1,250 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/1_Athlete/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:AmericanFootballCoach a owl:Class ;
+    rdfs:label "AmericanFootballCoach" ;
+    rdfs:subClassOf dbo:Coach .
+
+dbo:AmericanFootballPlayer a owl:Class ;
+    rdfs:label "AmericanFootballPlayer" ;
+    rdfs:subClassOf dbo:Athlete .
+
+dbo:AmericanFootballTeam a owl:Class ;
+    rdfs:label "AmericanFootballTeam" ;
+    rdfs:subClassOf dbo:SportsTeam .
+
+dbo:BasketballLeague a owl:Class ;
+    rdfs:label "BasketballLeague" ;
+    rdfs:subClassOf dbo:SportsLeague .
+
+dbo:BasketballPlayer a owl:Class ;
+    rdfs:label "BasketballPlayer" ;
+    rdfs:subClassOf dbo:Athlete .
+
+dbo:BasketballTeam a owl:Class ;
+    rdfs:label "BasketballTeam" ;
+    rdfs:subClassOf dbo:SportsTeam .
+
+dbo:BusinessPerson a owl:Class ;
+    rdfs:label "BusinessPerson" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Currency a owl:Class ;
+    rdfs:label "Currency" .
+
+dbo:EthnicGroup a owl:Class ;
+    rdfs:label "EthnicGroup" .
+
+dbo:FootballLeagueSeason a owl:Class ;
+    rdfs:label "FootballLeagueSeason" .
+
+dbo:Governor a owl:Class ;
+    rdfs:label "Governor" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:HockeyTeam a owl:Class ;
+    rdfs:label "HockeyTeam" ;
+    rdfs:subClassOf dbo:SportsTeam .
+
+dbo:IceHockeyLeague a owl:Class ;
+    rdfs:label "IceHockeyLeague" ;
+    rdfs:subClassOf dbo:SportsLeague .
+
+dbo:IceHockeyPlayer a owl:Class ;
+    rdfs:label "IceHockeyPlayer" ;
+    rdfs:subClassOf dbo:Athlete .
+
+dbo:Language a owl:Class ;
+    rdfs:label "Language" .
+
+dbo:Legislature a owl:Class ;
+    rdfs:label "Legislature" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:MartialArtist a owl:Class ;
+    rdfs:label "MartialArtist" ;
+    rdfs:subClassOf dbo:Athlete .
+
+dbo:Mayor a owl:Class ;
+    rdfs:label "Mayor" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:MemberOfParliament a owl:Class ;
+    rdfs:label "MemberOfParliament" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:NationalAnthem a owl:Class ;
+    rdfs:label "NationalAnthem" ;
+    rdfs:subClassOf dbo:MusicalWork .
+
+dbo:PoliticalFunction a owl:Class ;
+    rdfs:label "PoliticalFunction" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+dbo:PoliticalParty a owl:Class ;
+    rdfs:label "PoliticalParty" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:President a owl:Class ;
+    rdfs:label "President" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:PrimeMinister a owl:Class ;
+    rdfs:label "PrimeMinister" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Province a owl:Class ;
+    rdfs:label "Province" ;
+    rdfs:subClassOf dbo:AdministrativeRegion .
+
+dbo:Royalty a owl:Class ;
+    rdfs:label "Royalty" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Senator a owl:Class ;
+    rdfs:label "Senator" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:SoccerClub a owl:Class ;
+    rdfs:label "SoccerClub" ;
+    rdfs:subClassOf dbo:SportsClub .
+
+dbo:SoccerLeague a owl:Class ;
+    rdfs:label "SoccerLeague" ;
+    rdfs:subClassOf dbo:SportsLeague .
+
+dbo:SoccerManager a owl:Class ;
+    rdfs:label "SoccerManager" ;
+    rdfs:subClassOf dbo:SportsManager .
+
+dbo:SoccerPlayer a owl:Class ;
+    rdfs:label "SoccerPlayer" ;
+    rdfs:subClassOf dbo:Athlete .
+
+dbo:Stadium a owl:Class ;
+    rdfs:label "Stadium" ;
+    rdfs:subClassOf dbo:Venue .
+
+dbo:State a owl:Class ;
+    rdfs:label "State" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Town a owl:Class ;
+    rdfs:label "Town" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:University a owl:Class ;
+    rdfs:label "University" ;
+    rdfs:subClassOf dbo:EducationalInstitution .
+
+<https://HeraclesWang.github.io/OSKGC/1_Athlete> a owl:Ontology ;
+    rdfs:label "1_Athlete" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/1_Athlete/v1> .
+
+cls:AthleticFunction a owl:Class ;
+    rdfs:label "AthleticFunction" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+cls:CapitalCity a owl:Class ;
+    rdfs:label "CapitalCity" ;
+    rdfs:subClassOf dbo:City .
+
+cls:Position a owl:Class ;
+    rdfs:label "Position" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+cls:TimeZone a owl:Class ;
+    rdfs:label "TimeZone" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:AdministrativeRegion a owl:Class ;
+    rdfs:label "AdministrativeRegion" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:ArchitecturalStructure a owl:Class ;
+    rdfs:label "ArchitecturalStructure" .
+
+dbo:Building a owl:Class ;
+    rdfs:label "Building" ;
+    rdfs:subClassOf dbo:ArchitecturalStructure .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Coach a owl:Class ;
+    rdfs:label "Coach" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:EducationalInstitution a owl:Class ;
+    rdfs:label "EducationalInstitution" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:MusicalWork a owl:Class ;
+    rdfs:label "MusicalWork" ;
+    rdfs:subClassOf dbo:Work .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:SportsClub a owl:Class ;
+    rdfs:label "SportsClub" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:SportsManager a owl:Class ;
+    rdfs:label "SportsManager" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:TopicalConcept a owl:Class ;
+    rdfs:label "TopicalConcept" .
+
+dbo:Venue a owl:Class ;
+    rdfs:label "Venue" ;
+    rdfs:subClassOf dbo:Building .
+
+dbo:Work a owl:Class ;
+    rdfs:label "Work" .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:PersonFunction a owl:Class ;
+    rdfs:label "PersonFunction" .
+
+dbo:SportsLeague a owl:Class ;
+    rdfs:label "SportsLeague" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:SportsTeam a owl:Class ;
+    rdfs:label "SportsTeam" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Athlete a owl:Class ;
+    rdfs:label "Athlete" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+
+dbo:Politician a owl:Class ;
+    rdfs:label "Politician" ;
+    rdfs:subClassOf dbo:Person .
+

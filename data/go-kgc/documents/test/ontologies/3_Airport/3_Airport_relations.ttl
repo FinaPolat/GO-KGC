@@ -1,0 +1,191 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/3_Airport/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:aircraftFighter a owl:ObjectProperty ;
+    rdfs:label "aircraftFighter" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+dbo:aircraftHelicopter a owl:ObjectProperty ;
+    rdfs:label "aircraftHelicopter" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+dbo:battle a owl:ObjectProperty ;
+    rdfs:label "battle" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:Event .
+
+dbo:capital a owl:ObjectProperty ;
+    rdfs:label "capital" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:class a owl:ObjectProperty ;
+    rdfs:label "class" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:country a owl:ObjectProperty ;
+    rdfs:label "country" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:demonym a owl:DatatypeProperty ;
+    rdfs:label "demonym" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:division a owl:ObjectProperty ;
+    rdfs:label "division" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:Species .
+
+dbo:headquarter a owl:ObjectProperty ;
+    rdfs:label "headquarter" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Place ) ] .
+
+dbo:hubAirport a owl:ObjectProperty ;
+    rdfs:label "hubAirport" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:ArchitecturalStructure .
+
+dbo:icaoLocationIdentifier a owl:DatatypeProperty ;
+    rdfs:label "icaoLocationIdentifier" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+dbo:isPartOf a owl:ObjectProperty ;
+    rdfs:label "isPartOf" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:language a owl:ObjectProperty ;
+    rdfs:label "language" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:largestCity a owl:ObjectProperty ;
+    rdfs:label "largestCity" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Place .
+
+dbo:leader a owl:ObjectProperty ;
+    rdfs:label "leader" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Person ) ] .
+
+dbo:leaderParty a owl:ObjectProperty ;
+    rdfs:label "leaderParty" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Organisation .
+
+dbo:leaderTitle a owl:DatatypeProperty ;
+    rdfs:label "leaderTitle" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:location a owl:ObjectProperty ;
+    rdfs:label "location" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Organisation ) ] ;
+    rdfs:range dbo:Place .
+
+dbo:officialLanguage a owl:ObjectProperty ;
+    rdfs:label "officialLanguage" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range dbo:Language .
+
+dbo:order a owl:ObjectProperty ;
+    rdfs:label "order" ;
+    rdfs:domain dbo:TopicalConcept ;
+    rdfs:range dbo:TopicalConcept .
+
+dbo:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:Place .
+
+dbo:postalCode a owl:DatatypeProperty ;
+    rdfs:label "postalCode" ;
+    rdfs:domain dbo:Place ;
+    rdfs:range xsd:string .
+
+dbo:runwayLength a owl:DatatypeProperty ;
+    rdfs:label "runwayLength" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:1stRunwaySurfaceType a owl:ObjectProperty ;
+    rdfs:label "1stRunwaySurfaceType" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:TopicalConcept .
+
+rel:2ndRunwaySurfaceType a owl:ObjectProperty ;
+    rdfs:label "2ndRunwaySurfaceType" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:TopicalConcept .
+
+rel:3rdRunwaySurfaceType a owl:ObjectProperty ;
+    rdfs:label "3rdRunwaySurfaceType" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:TopicalConcept .
+
+rel:elevationAboveTheSeaLevel a owl:DatatypeProperty ;
+    rdfs:label "elevationAboveTheSeaLevel" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:elevationAboveTheSeaLevelInMetres a owl:DatatypeProperty ;
+    rdfs:label "elevationAboveTheSeaLevelInMetres" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:operatingOrganisation a owl:ObjectProperty ;
+    rdfs:label "operatingOrganisation" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Organisation dbo:Place ) ] .
+
+rel:runwayLengthFeet a owl:DatatypeProperty ;
+    rdfs:label "runwayLengthFeet" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:runwayLengthMetre a owl:DatatypeProperty ;
+    rdfs:label "runwayLengthMetre" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:decimal .
+
+rel:runwayName a owl:DatatypeProperty ;
+    rdfs:label "runwayName" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range xsd:string .
+
+rel:runwaySurfaceType a owl:ObjectProperty ;
+    rdfs:label "runwaySurfaceType" ;
+    rdfs:domain dbo:ArchitecturalStructure ;
+    rdfs:range dbo:ChemicalSubstance .
+
+rel:serves a owl:ObjectProperty ;
+    rdfs:label "serves" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dbo:ArchitecturalStructure dbo:Organisation ) ] ;
+    rdfs:range dbo:Place .
+
+rel:transportAircraft a owl:ObjectProperty ;
+    rdfs:label "transportAircraft" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range dbo:MeanOfTransportation .
+
+<https://HeraclesWang.github.io/OSKGC/3_Airport/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 3_Airport: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/3_Airport> .
+

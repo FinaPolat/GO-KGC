@@ -1,0 +1,132 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/1_Film/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:Actor a owl:Class ;
+    rdfs:label "Actor" ;
+    rdfs:subClassOf dbo:Artist .
+
+dbo:ArchitecturalStructure a owl:Class ;
+    rdfs:label "ArchitecturalStructure" .
+
+dbo:BusinessPerson a owl:Class ;
+    rdfs:label "BusinessPerson" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Film a owl:Class ;
+    rdfs:label "Film" ;
+    rdfs:subClassOf dbo:Work .
+
+dbo:Language a owl:Class ;
+    rdfs:label "Language" .
+
+dbo:MovieDirector a owl:Class ;
+    rdfs:label "MovieDirector" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:MusicComposer a owl:Class ;
+    rdfs:label "MusicComposer" ;
+    rdfs:subClassOf dbo:Writer .
+
+dbo:Profession a owl:Class ;
+    rdfs:label "Profession" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+dbo:ScreenWriter a owl:Class ;
+    rdfs:label "ScreenWriter" ;
+    rdfs:subClassOf dbo:Writer .
+
+dbo:TelevisionStation a owl:Class ;
+    rdfs:label "TelevisionStation" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Village a owl:Class ;
+    rdfs:label "Village" ;
+    rdfs:subClassOf dbo:Settlement .
+
+<https://HeraclesWang.github.io/OSKGC/1_Film> a owl:Ontology ;
+    rdfs:label "1_Film" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/1_Film/v1> .
+
+cls:Background a owl:Class ;
+    rdfs:label "Background" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+cls:CapitalCity a owl:Class ;
+    rdfs:label "CapitalCity" ;
+    rdfs:subClassOf dbo:City .
+
+cls:Cinematographer a owl:Class ;
+    rdfs:label "Cinematographer" ;
+    rdfs:subClassOf dbo:Artist .
+
+cls:Code a owl:Class ;
+    rdfs:label "Code" .
+
+cls:Industry a owl:Class ;
+    rdfs:label "Industry" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+cls:MovieEditor a owl:Class ;
+    rdfs:label "MovieEditor" ;
+    rdfs:subClassOf dbo:Artist .
+
+cls:ProductionCompany a owl:Class ;
+    rdfs:label "ProductionCompany" ;
+    rdfs:subClassOf dbo:Company .
+
+cls:Service a owl:Class ;
+    rdfs:label "Service" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Company a owl:Class ;
+    rdfs:label "Company" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:PersonFunction a owl:Class ;
+    rdfs:label "PersonFunction" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:Work a owl:Class ;
+    rdfs:label "Work" .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Writer a owl:Class ;
+    rdfs:label "Writer" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Artist a owl:Class ;
+    rdfs:label "Artist" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:TopicalConcept a owl:Class ;
+    rdfs:label "TopicalConcept" .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+

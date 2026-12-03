@@ -1,0 +1,166 @@
+@prefix cls: <https://HeraclesWang.github.io/OSKGC/3_WrittenWork/class#> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dbo:AcademicJournal a owl:Class ;
+    rdfs:label "AcademicJournal" ;
+    rdfs:subClassOf dbo:WrittenWork .
+
+dbo:AcademicSubject a owl:Class ;
+    rdfs:label "AcademicSubject" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:Book a owl:Class ;
+    rdfs:label "Book" ;
+    rdfs:subClassOf dbo:WrittenWork .
+
+dbo:BusinessPerson a owl:Class ;
+    rdfs:label "BusinessPerson" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:Disease a owl:Class ;
+    rdfs:label "Disease" .
+
+dbo:EthnicGroup a owl:Class ;
+    rdfs:label "EthnicGroup" .
+
+dbo:Language a owl:Class ;
+    rdfs:label "Language" .
+
+dbo:LiteraryGenre a owl:Class ;
+    rdfs:label "LiteraryGenre" ;
+    rdfs:subClassOf dbo:Genre .
+
+dbo:PoliticalFunction a owl:Class ;
+    rdfs:label "PoliticalFunction" ;
+    rdfs:subClassOf dbo:PersonFunction .
+
+dbo:President a owl:Class ;
+    rdfs:label "President" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:PrimeMinister a owl:Class ;
+    rdfs:label "PrimeMinister" ;
+    rdfs:subClassOf dbo:Politician .
+
+dbo:Professor a owl:Class ;
+    rdfs:label "Professor" ;
+    rdfs:subClassOf dbo:Scientist .
+
+dbo:Publisher a owl:Class ;
+    rdfs:label "Publisher" ;
+    rdfs:subClassOf dbo:Company .
+
+dbo:Royalty a owl:Class ;
+    rdfs:label "Royalty" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:State a owl:Class ;
+    rdfs:label "State" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:University a owl:Class ;
+    rdfs:label "University" ;
+    rdfs:subClassOf dbo:EducationalInstitution .
+
+dbo:Village a owl:Class ;
+    rdfs:label "Village" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Writer a owl:Class ;
+    rdfs:label "Writer" ;
+    rdfs:subClassOf dbo:Person .
+
+<https://HeraclesWang.github.io/OSKGC/3_WrittenWork> a owl:Ontology ;
+    rdfs:label "3_WrittenWork" ;
+    dc:creator <https://orcid.org/0000-0001-6985-9671>,
+        <https://orcid.org/0009-0006-7934-1626> ;
+    rdfs:comment "An ontology in OSKGC" ;
+    owl:versionIRI <https://HeraclesWang.github.io/OSKGC/3_WrittenWork/v1> .
+
+cls:CapitalCity a owl:Class ;
+    rdfs:label "CapitalCity" ;
+    rdfs:subClassOf dbo:City .
+
+cls:Code a owl:Class ;
+    rdfs:label "Code" .
+
+cls:MediaType a owl:Class ;
+    rdfs:label "MediaType" ;
+    rdfs:subClassOf dbo:Type .
+
+cls:Physicist a owl:Class ;
+    rdfs:label "Physicist" ;
+    rdfs:subClassOf dbo:Scientist .
+
+cls:Virus a owl:Class ;
+    rdfs:label "Virus" ;
+    rdfs:subClassOf dbo:Species .
+
+dbo:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:subClassOf dbo:Settlement .
+
+dbo:Company a owl:Class ;
+    rdfs:label "Company" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:EducationalInstitution a owl:Class ;
+    rdfs:label "EducationalInstitution" ;
+    rdfs:subClassOf dbo:Organisation .
+
+dbo:Genre a owl:Class ;
+    rdfs:label "Genre" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:PersonFunction a owl:Class ;
+    rdfs:label "PersonFunction" .
+
+dbo:Place a owl:Class ;
+    rdfs:label "Place" .
+
+dbo:Species a owl:Class ;
+    rdfs:label "Species" .
+
+dbo:Type a owl:Class ;
+    rdfs:label "Type" ;
+    rdfs:subClassOf dbo:TopicalConcept .
+
+dbo:Work a owl:Class ;
+    rdfs:label "Work" .
+
+dbo:Organisation a owl:Class ;
+    rdfs:label "Organisation" .
+
+dbo:Politician a owl:Class ;
+    rdfs:label "Politician" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Scientist a owl:Class ;
+    rdfs:label "Scientist" ;
+    rdfs:subClassOf dbo:Person .
+
+dbo:Settlement a owl:Class ;
+    rdfs:label "Settlement" ;
+    rdfs:subClassOf dbo:PopulatedPlace .
+
+dbo:WrittenWork a owl:Class ;
+    rdfs:label "WrittenWork" ;
+    rdfs:subClassOf dbo:Work .
+
+dbo:PopulatedPlace a owl:Class ;
+    rdfs:label "PopulatedPlace" ;
+    rdfs:subClassOf dbo:Place .
+
+dbo:TopicalConcept a owl:Class ;
+    rdfs:label "TopicalConcept" .
+
+dbo:Person a owl:Class ;
+    rdfs:label "Person" .
+

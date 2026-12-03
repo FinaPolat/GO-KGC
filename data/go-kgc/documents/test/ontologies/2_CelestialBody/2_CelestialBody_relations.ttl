@@ -1,0 +1,137 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:absoluteMagnitude a owl:DatatypeProperty ;
+    rdfs:label "absoluteMagnitude" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:almaMater a owl:ObjectProperty ;
+    rdfs:label "almaMater" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:apoapsis a owl:DatatypeProperty ;
+    rdfs:label "apoapsis" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:averageSpeed a owl:DatatypeProperty ;
+    rdfs:label "averageSpeed" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birthDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:birthPlace a owl:ObjectProperty ;
+    rdfs:label "birthPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:deathPlace a owl:ObjectProperty ;
+    rdfs:label "deathPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Place dbo:ArchitecturalStructure ) ] .
+
+dbo:density a owl:DatatypeProperty ;
+    rdfs:label "density" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:discovered a owl:DatatypeProperty ;
+    rdfs:label "discovered" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:date .
+
+dbo:discoverer a owl:ObjectProperty ;
+    rdfs:label "discoverer" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( dbo:Person dbo:Place dbo:Work dbo:Project ) ] .
+
+dbo:doctoralStudent a owl:ObjectProperty ;
+    rdfs:label "doctoralStudent" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Person .
+
+dbo:epoch a owl:DatatypeProperty ;
+    rdfs:label "epoch" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:date .
+
+dbo:escapeVelocity a owl:DatatypeProperty ;
+    rdfs:label "escapeVelocity" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:formerName a owl:DatatypeProperty ;
+    rdfs:label "formerName" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:string .
+
+dbo:mass a owl:DatatypeProperty ;
+    rdfs:label "mass" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:maximumTemperature a owl:DatatypeProperty ;
+    rdfs:label "maximumTemperature" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:meanTemperature a owl:DatatypeProperty ;
+    rdfs:label "meanTemperature" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:minimumTemperature a owl:DatatypeProperty ;
+    rdfs:label "minimumTemperature" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:nationality a owl:ObjectProperty ;
+    rdfs:label "nationality" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:orbitalPeriod a owl:DatatypeProperty ;
+    rdfs:label "orbitalPeriod" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:periapsis a owl:DatatypeProperty ;
+    rdfs:label "periapsis" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:rotationPeriod a owl:DatatypeProperty ;
+    rdfs:label "rotationPeriod" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:stateOfOrigin a owl:ObjectProperty ;
+    rdfs:label "stateOfOrigin" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:surfaceArea a owl:DatatypeProperty ;
+    rdfs:label "surfaceArea" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+dbo:temperature a owl:DatatypeProperty ;
+    rdfs:label "temperature" ;
+    rdfs:domain dbo:Asteroid ;
+    rdfs:range xsd:decimal .
+
+<https://HeraclesWang.github.io/OSKGC/2_CelestialBody/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 2_CelestialBody: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/2_CelestialBody> .
+

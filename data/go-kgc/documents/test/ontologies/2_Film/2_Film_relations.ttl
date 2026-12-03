@@ -1,0 +1,95 @@
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel: <https://HeraclesWang.github.io/OSKGC/2_Film/relation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dbo:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birthDate" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:date .
+
+dbo:birthPlace a owl:ObjectProperty ;
+    rdfs:label "birthPlace" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Place .
+
+dbo:birthYear a owl:DatatypeProperty ;
+    rdfs:label "birthYear" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range xsd:gYear .
+
+dbo:cinematography a owl:ObjectProperty ;
+    rdfs:label "cinematography" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+dbo:club a owl:ObjectProperty ;
+    rdfs:label "club" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:Organisation .
+
+dbo:director a owl:ObjectProperty ;
+    rdfs:label "director" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+dbo:editor a owl:ObjectProperty ;
+    rdfs:label "editor" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+dbo:formerName a owl:DatatypeProperty ;
+    rdfs:label "formerName" ;
+    rdfs:domain dbo:Organisation ;
+    rdfs:range xsd:string .
+
+dbo:gross a owl:DatatypeProperty ;
+    rdfs:label "gross" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+dbo:imdbId a owl:DatatypeProperty ;
+    rdfs:label "imdbId" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:string .
+
+dbo:musicComposer a owl:ObjectProperty ;
+    rdfs:label "musicComposer" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+dbo:occupation a owl:ObjectProperty ;
+    rdfs:label "occupation" ;
+    rdfs:domain dbo:Person ;
+    rdfs:range dbo:PersonFunction .
+
+dbo:producer a owl:ObjectProperty ;
+    rdfs:label "producer" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+dbo:runtime a owl:DatatypeProperty ;
+    rdfs:label "runtime" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range xsd:decimal .
+
+dbo:starring a owl:ObjectProperty ;
+    rdfs:label "starring" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+dbo:writer a owl:ObjectProperty ;
+    rdfs:label "writer" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Person .
+
+rel:broadcastedBy a owl:ObjectProperty ;
+    rdfs:label "broadcastedBy" ;
+    rdfs:domain dbo:Work ;
+    rdfs:range dbo:Organisation .
+
+<https://HeraclesWang.github.io/OSKGC/2_Film/relations> a owl:Ontology ;
+    rdfs:comment "Relations of 2_Film: declarations, labels, domains and ranges (as OSKGC uses them, also for DBpedia properties)" ;
+    owl:imports <https://HeraclesWang.github.io/OSKGC/2_Film> .
+
