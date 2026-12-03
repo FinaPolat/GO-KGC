@@ -8,8 +8,8 @@ Collect every evaluate.py result under results/ and plot them.
 Each results folder is described by its scores.json, not by its name: the split comes from
 settings.source, components vs pipeline from settings.predictions / run_dir, and the
 in-domain / out-of-domain side from settings.domains / excluded_domains. The model name
-comes from the folder: results/<split>_<model>/ (what run_gokgc.sh writes) or
-results/<model>/<anything>/ (components_dev, pipeline_in, ...). When the same model, part,
+comes from the folder: results/<split>_<model>/ (what run_gokgc.sh writes, also inside a group
+folder such as results/FT_epochs/) or results/<model>/<anything>/ (components_dev, pipeline_in, ...). When the same model, part,
 split and side were scored twice, the newest scores.json is used.
 
 Writes to --out:
@@ -79,13 +79,18 @@ def describe(path, root):
     src = (st.get("source") or st.get("linking_gold") or "").replace("\\", "/")
     split = next((x for x in ("dev", "test", "train") if re.search(rf"(^|/|_){x}(\.|/|_|$)", src)), None)
     side = "out" if st.get("domains") else "in" if st.get("excluded_domains") else "all"
-    rel = path.parent.relative_to(root).parts
-    if len(rel) == 1:
-        m = re.match(r"^(dev|test|train)_(.+)$", rel[0])
-        model = m.group(2) if m else rel[0]
-    else:
-        model = rel[0]
-    return s, norm_model(model), part, split, side
+    return s, norm_model(model_from(path.parent.relative_to(root).parts)), part, split, side
+
+
+def model_from(rel):
+    """The model of a results folder: the <model> of a <split>_<model> folder at any depth
+    (results/test_X/, results/FT_epochs/test_X/), else the folder above the run's own folder
+    (results/X/pipeline_in/), else the folder itself."""
+    for part in reversed(rel):
+        m = re.match(r"^(dev|test|train)_(.+)$", part)
+        if m:
+            return m.group(2)
+    return rel[-2] if len(rel) >= 2 else rel[0]
 
 
 def collect(root):
@@ -374,7 +379,11 @@ def main():
     write_tables(runs, out)
     if a.no_plots:
         return
-    import matplotlib
+    try:
+        import matplotlib
+    except ImportError:
+        sys.exit(f"tables written to {out}/; the figures need matplotlib: pip install -e \".[eval]\" "
+                 "(or pip install matplotlib), or use --no_plots")
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     style(plt)

@@ -98,7 +98,8 @@ held-out or the in-domain side ([section 3](#3-training)).
 To collect every score under `results/` into one table and plot them:
 
 ```bash
-python scripts/plot_results.py --format pdf     # -> figures/summary.csv, summary.md, *.pdf
+python scripts/plot_results.py --format pdf     # -> figures/summary.csv, summary.md, *.pdf (needs matplotlib: pip install -e ".[eval]")
+python scripts/paper_tables.py                  # -> paper_tables/: the paper's tables (LaTeX, Markdown) and the README's
 ```
 
 It writes a model comparison on test, the scores by number of training epochs (dev and test),

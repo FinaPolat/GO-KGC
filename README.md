@@ -1,6 +1,7 @@
 # GO-KGC
 
-**Grounded, Ontology-based Knowledge Graph Construction with Large and Small, locally deployable Language Models.**
+**Grounded, Ontology-based Knowledge Graph Construction with Large and Small, locally deployable
+Language Models.**
 
 GO-KGC builds an RDF knowledge graph from text under a given ontology, using fine-tuned
 Qwen3 models (8B, 14B or 32B) that run locally, on a GPU server or, quantized to 4 bits, on a laptop
@@ -442,7 +443,8 @@ quantization/          GGUF conversion (Q8_0, Q6_K, Q4_K_M), Hugging Face files,
 evaluation/            evaluate.py (all metrics and the error analysis); component/ (levels 1 and 2)
 dataset_construction/  the dataset, stage by stage (1_ontology ... 7_release)
 scripts/               quickstart.sh (one-command setup and first run), run_split.py (a split on
-                       your own machine), plot_results.py, rebuild_prompts.sh, prepare_data.py;
+                       your own machine), plot_results.py, paper_tables.py, rebuild_prompts.sh,
+                       prepare_data.py;
                        slurm/ (cluster jobs)
 tests/                 CPU tests (no GPU, model or network)
 examples/              a small document set, ontology and knowledge base
