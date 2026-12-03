@@ -6,7 +6,7 @@ Collect every evaluate.py result under results/ and plot them.
     python scripts/plot_results.py --results results --out figures --format pdf
 
 Each results folder is described by its scores.json, not by its name: the split comes from
-settings.source, components vs pipeline from settings.predictions / run_dir, and the
+settings.source, independent tasks vs full pipeline from settings.predictions / run_dir, and the
 in-domain / out-of-domain side from settings.domains / excluded_domains. The model name
 comes from the folder: results/<split>_<model>/ (what run_gokgc.sh writes, also inside a group
 folder such as results/FT_epochs/) or results/<model>/<anything>/ (components_dev, pipeline_in, ...). When the same model, part,
@@ -15,7 +15,7 @@ split and side were scored twice, the newest scores.json is used.
 Writes to --out:
   summary.csv            one row per scored run with the headline metrics (all runs found)
   summary.md             the same as a Markdown table
-  models_test.<fmt>      test scores of every model (components and pipeline), one panel per metric
+  models_test.<fmt>      test scores of every model (independent tasks and full pipeline), one panel per metric
   epochs.<fmt>           dev and test scores against the number of training epochs
   heldout.<fmt>          in-domain vs out-of-domain, regular vs held-out model, per size
 A figure is skipped (with a note) when its runs are not found.
@@ -36,7 +36,11 @@ from pathlib import Path
 
 # (key, label, kind, getter); kind says which part of the evaluation has it
 METRICS = [
-    ("triple_f1", "Triple F1 (exact)", "both", lambda s: s["extraction"]["overall"]["oskgc"]["triplet_f1"]),
+    # triple_f1 is AEVS exact (triples.exact, pooled), as in the paper's tables (paper_tables.py);
+    # the OSKGC macro-average per text is kept in summary.csv as triple_f1_oskgc
+    ("triple_f1", "Triple F1 (exact)", "both", lambda s: s["extraction"]["overall"]["triples"]["exact"]["f1"]),
+    ("triple_f1_oskgc", "Triple F1 (OSKGC, per text)", "both",
+     lambda s: s["extraction"]["overall"]["oskgc"]["triplet_f1"]),
     ("triple_f1_strict", "Triple F1 (strict, AEVS)", "both",
      lambda s: s["extraction"]["overall"]["triples"]["strict"]["f1"]),
     ("type_f1", "Typing F1", "both", lambda s: s["extraction"]["overall"]["oskgc"]["type_f1"]),
@@ -45,13 +49,16 @@ METRICS = [
      lambda s: s["extraction"]["overall"]["grounding"]["anchor_detection"]["f1"]),
     ("conformant", "Schema conformance", "both",
      lambda s: s["extraction"]["overall"]["schema"]["conformant_rate"]),
-    ("link_acc", "Linking accuracy", "components", lambda s: s["linking"]["accuracy"]),
-    ("link_f1", "Linking F1", "components", lambda s: s["linking"]["f1"]),
+    ("link_acc", "Linking accuracy", "independent", lambda s: s["linking"]["accuracy"]),
+    ("link_f1", "Linking F1", "independent", lambda s: s["linking"]["f1"]),
     ("e2e_link_f1", "End-to-end linking F1", "pipeline", lambda s: s["linking"]["end_to_end"]["f1"]),
 ]
 LABEL = {k: lab for k, lab, _, _ in METRICS}
 # what the figures show, per part
-SHOW = {"components": ["triple_f1", "ss", "anchor_f1", "link_acc"],
+# how the two parts of the evaluation are named in the figures: each task scored on its own,
+# from gold inputs (extraction on single texts, linking on gold mentions), or the full pipeline
+PART_LABEL = {"independent": "Independent", "pipeline": "Pipeline"}
+SHOW = {"independent": ["triple_f1", "ss", "anchor_f1", "link_acc"],
         "pipeline": ["triple_f1", "ss", "anchor_f1", "e2e_link_f1"]}
 
 # ---------------------------------------------------------------- reading
@@ -74,7 +81,7 @@ def describe(path, root):
     """(model, part, split, side) of one scores.json, or None."""
     s = json.loads(path.read_text(encoding="utf-8"))
     st = s.get("settings", {})
-    part = "pipeline" if st.get("run_dir") else "components" if (st.get("predictions") or st.get(
+    part = "pipeline" if st.get("run_dir") else "independent" if (st.get("predictions") or st.get(
         "linking_predictions")) else None
     src = (st.get("source") or st.get("linking_gold") or "").replace("\\", "/")
     split = next((x for x in ("dev", "test", "train") if re.search(rf"(^|/|_){x}(\.|/|_|$)", src)), None)
@@ -201,7 +208,7 @@ def style(plt):
 def plot_models(plt, runs, out, fmt, exclude):
     """Test scores of every model; one row of panels per part, bars per model."""
     per_part = OrderedDict()
-    for p in ("components", "pipeline"):
+    for p in ("independent", "pipeline"):
         ms = model_order({k[0] for k in runs if k[1] == p and k[2] == "test" and k[3] == "all"
                           and not re.search(exclude, k[0])})
         if ms:
@@ -233,7 +240,7 @@ def plot_models(plt, runs, out, fmt, exclude):
             ax.tick_params(axis="y", length=0)
             ax.set_title(LABEL[key], loc="left")
             if j == 0:
-                ax.set_ylabel(part.capitalize(), fontweight="bold")
+                ax.set_ylabel(PART_LABEL[part], fontweight="bold")
         for j in range(len(SHOW[part]), ncol):
             axes[i][j].axis("off")
     legend = [("#9c9c9c", "base model"), (SERIES[0], "fine-tuned (bf16)"), (SERIES[2], "fine-tuned, GGUF"),
@@ -260,7 +267,7 @@ def plot_epochs(plt, runs, out, fmt, epochs):
     if len(found) < 2:
         print("epochs: fewer than 2 epochs found; skipped")
         return
-    parts = [p for p in ("components", "pipeline") if any(k[0] == m and k[1] == p for _, m in found for k in runs)]
+    parts = [p for p in ("independent", "pipeline") if any(k[0] == m and k[1] == p for _, m in found for k in runs)]
     ncol = max(len(SHOW[p]) for p in parts)
     fig, axes = plt.subplots(len(parts), ncol, figsize=(2.5 * ncol, 2.3 * len(parts) + 0.6), squeeze=False,
                              layout="constrained")
@@ -291,7 +298,7 @@ def plot_epochs(plt, runs, out, fmt, epochs):
             if i == len(parts) - 1:
                 ax.set_xlabel("training epochs")
             if j == 0:
-                ax.set_ylabel(part.capitalize(), fontweight="bold")
+                ax.set_ylabel(PART_LABEL[part], fontweight="bold")
         for j in range(len(SHOW[part]), ncol):
             axes[i][j].axis("off")
     h = [plt.Line2D([], [], color=split_color[s], linewidth=2, marker="o", markersize=4.5) for s in ("dev", "test")]
@@ -310,7 +317,7 @@ def plot_heldout(plt, runs, out, fmt, regular_tmpl, heldout_tmpl):
     if not sizes:
         print("heldout: no in/out-of-domain runs of held-out models found; skipped")
         return
-    parts = [p for p in ("components", "pipeline") if any(k[1] == p and k[3] in ("in", "out") for k in runs)]
+    parts = [p for p in ("independent", "pipeline") if any(k[1] == p and k[3] in ("in", "out") for k in runs)]
     ncol = max(len(SHOW[p]) for p in parts)
     fig, axes = plt.subplots(len(parts), ncol, figsize=(2.7 * ncol, 2.5 * len(parts) + 0.6), squeeze=False,
                              layout="constrained")
@@ -337,7 +344,7 @@ def plot_heldout(plt, runs, out, fmt, regular_tmpl, heldout_tmpl):
             ax.grid(axis="x", visible=False)
             ax.set_title(LABEL[key], loc="left")
             if j == 0:
-                ax.set_ylabel(part.capitalize(), fontweight="bold")
+                ax.set_ylabel(PART_LABEL[part], fontweight="bold")
         for j in range(len(SHOW[part]), ncol):
             axes[i][j].axis("off")
     h = [plt.Rectangle((0, 0), 1, 1, color=c) for _, _, c in kinds]

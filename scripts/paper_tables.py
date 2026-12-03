@@ -9,19 +9,20 @@ Every number is read from a pipeline run's scores.json (found and described as i
 plot_results.py: model from the folder, split and in/out-of-domain side from its settings);
 nothing is typed in. Writes to --out:
 
-  tables.tex   the four tables (booktabs), best value per column in bold
+  tables.tex   the five tables (booktabs), best value per column in bold
   tables.md    the same as Markdown, for the README and for checking
   readme.md    the README's and model cards' tables (epochs with all test metrics; GGUF)
   sources.md   for every cell's row, the scores.json it came from
 
 Tables (all: full pipeline on the multi-sentence documents, scores in %):
-  1. main          test split: triples (AEVS Partial / Strict / Exact), end-to-end linking
-                   (P / R / F1), structural similarity, schema conformance, anchor recall
-                   by type (entity / relation / literal)
-  2. quantization  test split: every model size in bf16, Q8_0, Q6_K and Q4_K_M
-  3. domains       WebNLG 2020 held-out domains: in-domain vs out-of-domain, regular vs
+  1. main          test split: triples (AEVS Partial / Strict / Exact) and end-to-end linking
+                   (P / R / F1)
+  2. grounding     test split, the same runs: structural similarity, schema conformance, anchor
+                   recall by type (entity / relation / literal)
+  3. quantization  test split: every model size in bf16, Q8_0, Q6_K and Q4_K_M
+  4. domains       WebNLG 2020 held-out domains: in-domain vs out-of-domain, regular vs
                    held-out (*) models
-  4. epochs        dev and test against the number of training epochs (8B)
+  5. epochs        dev and test against the number of training epochs (8B)
 
 "Exact" is triples.exact: a triple counts when it matches a gold triple exactly after the
 WebNLG normalization, pooled over all triples. A missing run is printed and shown as "--".
@@ -40,22 +41,22 @@ from plot_results import describe  # noqa: E402
 GPT = ("GPT-6-luna", ["gpt-6-luna", "gpt_luna_6", "GPT-6-luna"])
 BEST8 = ["Qwen3-8B-GO-KGC", "Qwen3-8B-GO-KGC-sft-joint-plus1-cont-epoch2"]
 
-G = "#"   # ("#", title): a group heading; the rows under it are indented
+G = "#"   # ("#", title): a group heading (not used by the default tables)
+Q4 = "Q4\\_K\\_M"
+# (label, model folder names, training epochs, version); "" = a rule between blocks
 ROWS_MAIN = [
-    GPT,
-    (G, "Qwen3-8B"),
-    ("Base", ["Qwen3-8B"]),
-    ("GO-KGC, 1 ep.", ["Qwen3-8B-GO-KGC-sft-joint-epoch1"]),
-    ("GO-KGC, 4 ep.$^\\dagger$", BEST8),
-    ("\\quad Q4\\_K\\_M", ["Qwen3-8B-GO-KGC-joint-gguf-Q4_K_M"]),
-    (G, "Qwen3-14B"),
-    ("Base", ["Qwen3-14B"]),
-    ("GO-KGC, 1 ep.", ["Qwen3-14B-GO-KGC-sft-joint-epoch1"]),
-    ("\\quad Q4\\_K\\_M", ["Qwen3-14B-GO-KGC-joint-gguf-Q4_K_M"]),
-    (G, "Qwen3-32B"),
-    ("Base", ["Qwen3-32B"]),
-    ("GO-KGC, 1 ep.", ["Qwen3-32B-GO-KGC-sft-joint-epoch1"]),
-    ("\\quad Q4\\_K\\_M", ["Qwen3-32B-GO-KGC-joint-gguf-Q4_K_M"]),
+    ("GPT-6-luna", GPT[1], "--", "--"),
+    ("Qwen3-8B", ["Qwen3-8B"], "--", "bf16"),
+    ("Qwen3-14B", ["Qwen3-14B"], "--", "bf16"),
+    ("Qwen3-32B", ["Qwen3-32B"], "--", "bf16"),
+    "",
+    ("GO-KGC 8B", ["Qwen3-8B-GO-KGC-sft-joint-epoch1"], "1", "bf16"),
+    ("GO-KGC 8B$^\\dagger$", BEST8, "4", "bf16"),
+    ("GO-KGC 8B", ["Qwen3-8B-GO-KGC-joint-gguf-Q4_K_M"], "4", Q4),
+    ("GO-KGC 14B", ["Qwen3-14B-GO-KGC-sft-joint-epoch1"], "1", "bf16"),
+    ("GO-KGC 14B", ["Qwen3-14B-GO-KGC-joint-gguf-Q4_K_M"], "1", Q4),
+    ("GO-KGC 32B", ["Qwen3-32B-GO-KGC-sft-joint-epoch1"], "1", "bf16"),
+    ("GO-KGC 32B", ["Qwen3-32B-GO-KGC-joint-gguf-Q4_K_M"], "1", Q4),
 ]
 
 # bf16 sizes: parameters x 2 bytes (Qwen3-8B 8.2B, 14B 14.8B, 32B 32.8B); GGUF: the files
@@ -66,19 +67,17 @@ FULL = {"8B": BEST8, "14B": ["Qwen3-14B-GO-KGC-sft-joint-epoch1"], "32B": ["Qwen
 EPOCHS_OF = {"8B": 4, "14B": 1, "32B": 1}
 
 ROWS_DOMAINS = [
-    GPT,
-    (G, "Qwen3-8B"),
-    ("Base", ["Qwen3-8B"]),
-    ("GO-KGC", ["Qwen3-8B-GO-KGC-sft-joint-epoch1"]),
-    ("GO-KGC*", ["Qwen3-8B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]),
-    (G, "Qwen3-14B"),
-    ("Base", ["Qwen3-14B"]),
-    ("GO-KGC", ["Qwen3-14B-GO-KGC-sft-joint-epoch1"]),
-    ("GO-KGC*", ["Qwen3-14B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]),
-    (G, "Qwen3-32B"),
-    ("Base", ["Qwen3-32B"]),
-    ("GO-KGC", ["Qwen3-32B-GO-KGC-sft-joint-epoch1"]),
-    ("GO-KGC*", ["Qwen3-32B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]),
+    ("GPT-6-luna", GPT[1]),
+    ("Qwen3-8B", ["Qwen3-8B"]),
+    ("Qwen3-14B", ["Qwen3-14B"]),
+    ("Qwen3-32B", ["Qwen3-32B"]),
+    "",
+    ("GO-KGC 8B", ["Qwen3-8B-GO-KGC-sft-joint-epoch1"]),
+    ("GO-KGC 8B*", ["Qwen3-8B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]),
+    ("GO-KGC 14B", ["Qwen3-14B-GO-KGC-sft-joint-epoch1"]),
+    ("GO-KGC 14B*", ["Qwen3-14B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]),
+    ("GO-KGC 32B", ["Qwen3-32B-GO-KGC-sft-joint-epoch1"]),
+    ("GO-KGC 32B*", ["Qwen3-32B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]),
 ]
 
 ROWS_EPOCHS = [(1, ["Qwen3-8B-GO-KGC-sft-joint-epoch1"]), (2, ["Qwen3-8B-GO-KGC-sft-joint-plus1-epoch1"])] + \
@@ -151,6 +150,8 @@ class Table:
 
 
 def fmt(v, signed=False, tex=True):
+    if isinstance(v, str):
+        return v if tex else v.replace("\\_", "_").replace("--", "\u2013")
     if v is None:
         return "--"
     if signed:
@@ -164,7 +165,7 @@ def ranks(rows, skip):
     data = [r[1] for r in rows if r and r[0] != G]
     out = []
     for j in range(len(data[0]) if data else 0):
-        vals = sorted({round(r[j], 1) for r in data if r[j] is not None}, reverse=True)
+        vals = sorted({round(r[j], 1) for r in data if isinstance(r[j], (int, float))}, reverse=True)
         out.append((None, None) if j in skip or not vals else (vals[0], vals[1] if len(vals) > 1 else None))
     return out
 
@@ -174,11 +175,13 @@ def render(title, caption, label, head_tex, head_md, rows, bold=True, skip=(), s
     """rows: (label, values), (G, group title) or "" (a rule). Best per column in bold, second
     best underlined (not for the columns in skip); columns in signed are shown with a sign."""
     rk = ranks(rows, set(skip)) if bold else []
-    ncol = len(next(r[1] for r in rows if r and r[0] != G))
+    first_vals = next(r[1] for r in rows if r and r[0] != G)
+    ncol = len(first_vals)
+    text_cols = next((k for k, v in enumerate(first_vals) if not isinstance(v, str)), ncol)
 
     def cell(v, j, tex):
         s = fmt(v, j in signed, tex)
-        if bold and v is not None:
+        if bold and isinstance(v, (int, float)):
             b, s2 = rk[j]
             if round(v, 1) == b:
                 return f"\\textbf{{{s}}}" if tex else f"**{s}**"
@@ -187,7 +190,8 @@ def render(title, caption, label, head_tex, head_md, rows, bold=True, skip=(), s
         return s
     tex = ["\\begin{table}[tb]", "\\centering", f"\\caption{{{caption}}}", f"\\label{{{label}}}", size,
            f"\\setlength{{\\tabcolsep}}{{{sep}}}",
-           f"\\begin{{tabular}}{{@{{}}l{'r' * ncol}@{{}}}}", "\\toprule", *head_tex, "\\midrule"]
+           f"\\begin{{tabular}}{{@{{}}l{text_cols * 'c'}{'r' * (ncol - text_cols)}@{{}}}}", "\\toprule",
+           *head_tex, "\\midrule"]
     md = [f"### {title}", "", *head_md]
     indent, first = False, True
     for r in rows:
@@ -226,28 +230,47 @@ def main():
     def build(spec, fn):
         return [r if (not r or r[0] == G) else (r[0], fn(r)) for r in spec]
 
-    # 1. main
-    cols = ["partial", "strict", "exact", "link_p", "link_r", "link_f1", "ss", "conf", "anc_e", "anc_r", "anc_l"]
-    rows = [GPT and (GPT[0], T.get(GPT[0], GPT[1], "test", "all", cols)), ""] + \
-        build(ROWS_MAIN[1:], lambda r: T.get(r[0], r[1], "test", "all", cols))
+    # 1. main: triples and linking
+    cols = ["partial", "strict", "exact", "link_p", "link_r", "link_f1"]
+    rows = build(ROWS_MAIN, lambda r: [r[2], r[3]] + T.get(f"{r[0]} {r[3]}", r[1], "test", "all", cols))
     t, m = render(
-        "Table 1. Full pipeline, test split",
+        "Table 1. Full pipeline, test split: triples and linking",
         "Results of the full pipeline (sliding windows, extraction, merging, linking) on the "
         "GO-KGC test documents, in \\%. \\emph{Triples}: AEVS F1 with partial, strict and exact "
         "matching; exact counts a triple only if it matches a gold triple, pooled over all triples. "
         "\\emph{Linking}: end-to-end precision, recall and F1 over all gold mentions, with "
-        "candidates from the GO-KGC dictionary (which contains the gold pages). \\emph{SS}: OSKGC "
-        "structural similarity. \\emph{Conf.}: triples that conform to the ontology. \\emph{Anchor "
-        "recall}: gold entity, relation and literal anchors found. Q4\\_K\\_M: the 4-bit GGUF "
-        "version of the model above it. $^\\dagger$The released model. "
-        "Best in bold, second best underlined; one run each, greedy decoding.",
+        "candidates from the GO-KGC dictionary (which contains the gold pages). \\emph{Ep.}: "
+        "training epochs; \\emph{Version}: full precision (bf16) or the 4-bit GGUF version "
+        "(Q4\\_K\\_M). $^\\dagger$The released model. Best in bold, second best underlined; one run "
+        "each, greedy decoding.",
         "tab:main",
-        ["& \\multicolumn{3}{c}{Triples} & \\multicolumn{3}{c}{Linking} & & & \\multicolumn{3}{c}{Anchor recall} \\\\",
-         "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(l){10-12}",
-         "Model & Part. & Strict & Exact & P & R & F1 & SS & Conf. & Ent. & Rel. & Lit. \\\\"],
-        ["| Model | Partial | Strict | Exact | Link P | Link R | Link F1 | SS | Conf. | Anchor ent. | Anchor rel. | Anchor lit. |",
-         "|---|" + "---|" * 11],
-        rows, size="\\scriptsize", sep="3.5pt")
+        ["& & & \\multicolumn{3}{c}{Triples} & \\multicolumn{3}{c}{Linking} \\\\",
+         "\\cmidrule(lr){4-6}\\cmidrule(l){7-9}",
+         "Model & Ep. & Version & Partial & Strict & Exact & P & R & F1 \\\\"],
+        ["| Model | Ep. | Version | Partial | Strict | Exact | Link P | Link R | Link F1 |",
+         "|---|" + "---|" * 8],
+        rows)
+    tex.append(t)
+    md.append(m)
+
+    # 2. ontology and grounding
+    cols = ["ss", "conf", "anc_e", "anc_r", "anc_l"]
+    rows = build(ROWS_MAIN, lambda r: [r[2], r[3]] + T.get(f"{r[0]} {r[3]}", r[1], "test", "all", cols))
+    t, m = render(
+        "Table 2. Full pipeline, test split: ontology and grounding",
+        "How well the extracted graphs fit the ontology and the text, for the runs of "
+        "Table~\\ref{tab:main}, in \\%. \\emph{SS}: OSKGC structural similarity of the predicted "
+        "and gold types, using the class hierarchy. \\emph{Conformance}: triples whose relation is "
+        "in the ontology and whose subject and object types fit its domain and range. "
+        "\\emph{Anchor recall}: gold entity, relation and literal anchors found in the text. Best "
+        "in bold, second best underlined.",
+        "tab:grounding",
+        ["& & & & & \\multicolumn{3}{c}{Anchor recall} \\\\",
+         "\\cmidrule(l){6-8}",
+         "Model & Ep. & Version & SS & Conformance & Entity & Relation & Literal \\\\"],
+        ["| Model | Ep. | Version | SS | Conformance | Anchor recall: entity | relation | literal |",
+         "|---|" + "---|" * 7],
+        rows)
     tex.append(t)
     md.append(m)
 
@@ -260,7 +283,7 @@ def main():
             vals += [SIZE_GB[size][q]] + T.get(f"{size} {q}", names, "test", "all", ["exact", "link_f1"])
         rows.append((q.replace("_", "\\_"), vals))
     t, m = render(
-        "Table 2. Quantization, test split",
+        "Table 3. Quantization, test split",
         "Full-precision (bf16, served with vLLM) and quantized GGUF versions (served with llama.cpp) "
         "of the GO-KGC models on the test documents, in \\%. GB: file size; Exact: triple F1 with "
         "exact matching; Link: end-to-end linking F1. The 8B model was trained for 4 epochs, the "
@@ -282,9 +305,9 @@ def main():
         i_, o_ = T.get(r[0], r[1], "test", "in", cols), T.get(r[0], r[1], "test", "out", cols)
         d = o_[2] - i_[2] if o_[2] is not None and i_[2] is not None else None
         return i_ + o_ + [d]
-    rows = [(GPT[0], dom(GPT)), ""] + build(ROWS_DOMAINS[1:], dom)
+    rows = build(ROWS_DOMAINS, dom)
     t, m = render(
-        "Table 3. Held-out domains (WebNLG 2020), test split",
+        "Table 4. Held-out domains (WebNLG 2020), test split",
         "Generalisation to unseen domains, in \\%: the test documents of the domains held out in "
         "WebNLG 2020 (out-of-domain) and of the other domains (in-domain). GO-KGC: trained on all "
         "domains; GO-KGC*: trained without the held-out domains; both for 1 epoch. $\\Delta$: "
@@ -306,7 +329,7 @@ def main():
         rows.append((lab, T.get(f"epoch {ep}", names, "dev", "all", ["exact", "link_f1"])
                      + T.get(f"epoch {ep}", names, "test", "all", ["exact", "link_f1"])))
     t, m = render(
-        "Table 4. Training epochs (8B), dev and test",
+        "Table 5. Training epochs (8B), dev and test",
         "GO-KGC 8B after 1 to 7 training epochs: full pipeline on the dev and test documents, in \\%. "
         "Exact: triple F1 with exact matching; Link: end-to-end linking F1. $^\\dagger$The released "
         "model, chosen on the dev set; the test set was not used to choose. Best in bold, second "
