@@ -119,20 +119,20 @@ with your files, the browser page `python apps/kg_app_ui.py`, or the pipeline
 
 Full pipeline on the GO-KGC multi-sentence documents (windows, extraction, merging, linking),
 Qwen3-8B, scores in %. The checkpoint was chosen on the development set: after **4 epochs** it
-had the best end-to-end linking F1 and a triple F1 within 0.1 of the best; it is published as
+had the best triple F1 and the best end-to-end linking F1; it is published as
 [Qwen3-8B-GO-KGC](https://huggingface.co/FinaPolat/Qwen3-8B-GO-KGC).
 
 | Training epochs | Dev triple F1 | Dev linking F1 | Test triple F1 | Test typing F1 | Test structural similarity | Test anchor F1 | Test schema conformance | Test linking F1 |
 |---|---|---|---|---|---|---|---|---|
-| 2 | 88.1 | 87.8 | 86.5 | 91.6 | 66.3 | 83.8 | 95.8 | 86.6 |
-| 3 | 89.5 | 87.8 | 88.4 | 92.1 | **68.1** | **84.3** | **96.6** | 86.6 |
-| **4 (Qwen3-8B-GO-KGC)** | 89.5 | **89.4** | 88.1 | **92.5** | **68.1** | 84.1 | 96.4 | **87.4** |
-| 5 | **89.6** | 88.8 | 88.3 | 91.5 | 66.6 | 83.6 | 96.2 | 87.1 |
-| 6 | 89.2 | 88.9 | **88.9** | 92.3 | 67.0 | 83.5 | 96.2 | 87.1 |
-| 7 | 88.6 | 88.7 | 88.1 | 91.7 | 66.5 | 83.3 | 95.6 | 86.9 |
+| 2 | 86.9 | 87.8 | 86.0 | 91.6 | 66.3 | 83.8 | 95.8 | 86.6 |
+| 3 | 88.1 | 87.8 | 87.9 | 92.1 | **68.1** | **84.3** | **96.6** | 86.6 |
+| **4 (Qwen3-8B-GO-KGC)** | **88.3** | **89.4** | 87.6 | **92.5** | **68.1** | 84.1 | 96.4 | **87.4** |
+| 5 | 88.2 | 88.8 | 87.9 | 91.5 | 66.6 | 83.6 | 96.2 | 87.1 |
+| 6 | 88.0 | 88.9 | **88.6** | 92.3 | 67.0 | 83.5 | 96.2 | 87.1 |
+| 7 | 87.3 | 88.7 | 87.6 | 91.7 | 66.5 | 83.3 | 95.6 | 86.9 |
 
 - **Triple F1:** a predicted triple counts when subject, relation and object all match a gold
-  triple exactly.
+  triple exactly (AEVS exact match, after WebNLG normalisation, pooled over all triples).
 - **Typing F1:** the (entity, class) pairs.
 - **Structural similarity:** the OSKGC graph-level similarity of the predicted and gold graphs,
   using the class hierarchy.
@@ -151,14 +151,14 @@ plot the results.
 
 **The quantized model on your own computer.** The apps and the Quick start use the 4-bit GGUF
 version of the same model (Q4_K_M). On the test set, all three GGUF versions score within
-0.2 points of the full-precision model (pipeline on llama.cpp, same settings):
+0.4 points of the full-precision model (pipeline on llama.cpp, same settings):
 
 | Version | Test triple F1 | Test linking F1 |
 |---|---|---|
-| Full precision (vLLM, the table above) | 88.1 | 87.4 |
-| Q8_0 | 88.0 | 87.4 |
-| Q6_K | 88.3 | 87.3 |
-| Q4_K_M (the apps' default) | 88.2 | 87.2 |
+| Full precision (vLLM, the table above) | 87.6 | 87.4 |
+| Q8_0 | 87.8 | 87.4 |
+| Q6_K | 88.0 | 87.3 |
+| Q4_K_M (the apps' default) | 87.5 | 87.2 |
 
 ## 1. The apps
 
@@ -265,7 +265,7 @@ development set; the 14B and 32B models were trained for 1 epoch.
   loading it again takes a while. Between runs, set `OLLAMA_KEEP_ALIVE=1h` the same way as
   above.
 - **Use the smallest version that fits.** Q4_K_M is the fastest and the smallest, and scores
-  within 0.2 points of full precision ([Results](#results)).
+  within 0.4 points of full precision ([Results](#results)).
 - **Link to a local knowledge base.** `--dictionary` (the example's `examples/entities.json`,
   or the dataset's `kb/entities.json`) works offline; `--kb wikipedia` asks the Wikipedia API
   for every mention.
@@ -322,7 +322,7 @@ python scripts/run_split.py data/go-kgc/documents/test --config configs/pipeline
 ```
 
 The main Results table comes from the full-precision model on a GPU server (vLLM); a run
-with Q4_K_M scores within 0.2 points ([Results](#results)). The cluster setups (vLLM for the
+with Q4_K_M scores within 0.4 points ([Results](#results)). The cluster setups (vLLM for the
 full-precision model, llama.cpp for the GGUFs) are in
 [docs/reproducing.md](docs/reproducing.md#1-the-pipeline-on-a-cluster).
 

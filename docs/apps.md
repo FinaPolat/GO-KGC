@@ -62,8 +62,8 @@ The Ollama name is `hf.co/<repo>:<quantization>`, e.g.
 `hf.co/FinaPolat/Qwen3-14B-GO-KGC-joint-gguf:Q4_K_M`. A model needs about its file size in
 memory (RAM, or GPU memory if it fits there) plus 1-2 GB for the context: the 8B Q4_K_M runs
 in 8 GB of RAM without a GPU; the 32B needs a machine with 24 GB or more. Q4_K_M is the
-smallest; on the test set, all three 8B versions score within 0.2 points of the full-precision
-model (test triple F1: Q8_0 88.0, Q6_K 88.3, Q4_K_M 88.2; full precision 88.1).
+smallest; on the test set, all three 8B versions score within 0.4 points of the full-precision
+model (test triple F1, exact match: Q8_0 87.8, Q6_K 88.0, Q4_K_M 87.5; full precision 87.6).
 
 ```bash
 M=hf.co/FinaPolat/Qwen3-8B-GO-KGC-joint-gguf

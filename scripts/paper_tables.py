@@ -298,25 +298,31 @@ def main():
     tex.append(t)
     md.append(m)
 
-    # 3. domains: in, out, and the drop out - in for Exact
+    # 4. domains: in, out, and for a held-out model (*) the cost of leaving the domains out
+    # of training: its out-of-domain Exact minus that of the same size trained on all domains
     cols = ["partial", "strict", "exact", "link_f1"]
+    regular = {r[0]: r[1] for r in ROWS_DOMAINS if r and not r[0].endswith("*")}
 
     def dom(r):
         i_, o_ = T.get(r[0], r[1], "test", "in", cols), T.get(r[0], r[1], "test", "out", cols)
-        d = o_[2] - i_[2] if o_[2] is not None and i_[2] is not None else None
-        return i_ + o_ + [d]
+        d = None
+        if r[0].endswith("*") and r[0][:-1] in regular:
+            o_reg = T.get(r[0][:-1], regular[r[0][:-1]], "test", "out", ["exact"])[0]
+            d = o_[2] - o_reg if o_[2] is not None and o_reg is not None else None
+        return i_ + o_ + [d if d is not None else "--"]
     rows = build(ROWS_DOMAINS, dom)
     t, m = render(
         "Table 4. Held-out domains (WebNLG 2020), test split",
         "Generalisation to unseen domains, in \\%: the test documents of the domains held out in "
         "WebNLG 2020 (out-of-domain) and of the other domains (in-domain). GO-KGC: trained on all "
         "domains; GO-KGC*: trained without the held-out domains; both for 1 epoch. $\\Delta$: "
-        "exact triple F1 out-of-domain minus in-domain. Best in bold, second best underlined.",
+        "out-of-domain Exact of GO-KGC* minus that of GO-KGC of the same size, i.e.\\ what leaving "
+        "the domains out of training costs. Best in bold, second best underlined.",
         "tab:domains",
         ["& \\multicolumn{4}{c}{In-domain} & \\multicolumn{4}{c}{Out-of-domain} & \\\\",
          "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}",
          "Model & Part. & Strict & Exact & Link & Part. & Strict & Exact & Link & $\\Delta$ \\\\"],
-        ["| Model | In: Partial | In: Strict | In: Exact | In: Link F1 | Out: Partial | Out: Strict | Out: Exact | Out: Link F1 | Δ Exact |",
+        ["| Model | In: Partial | In: Strict | In: Exact | In: Link F1 | Out: Partial | Out: Strict | Out: Exact | Out: Link F1 | Δ (GO-KGC* − GO-KGC, Out Exact) |",
          "|---|" + "---|" * 9],
         rows, skip=(8,), signed=(8,), size="\\scriptsize", sep="3.5pt")
     tex.append(t)

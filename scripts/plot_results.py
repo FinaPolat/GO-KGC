@@ -17,6 +17,7 @@ Writes to --out:
   summary.md             the same as a Markdown table
   models_test.<fmt>      test scores of every model (independent tasks and full pipeline), one panel per metric
   epochs.<fmt>           dev and test scores against the number of training epochs
+  epochs_paper.<fmt>     the same for the paper: pipeline triple F1 and linking F1, LNCS width
   heldout.<fmt>          in-domain vs out-of-domain, regular vs held-out model, per size
 A figure is skipped (with a note) when its runs are not found.
 
@@ -312,6 +313,55 @@ def plot_epochs(plt, runs, out, fmt, epochs):
     print(f"-> {out / f'epochs.{fmt}'} (epochs {', '.join(map(str, xs_all))})")
 
 
+def plot_epochs_paper(plt, runs, out, fmt, epochs, chosen=4):
+    """The paper's version: pipeline triple F1 (exact) and end-to-end linking F1, dev and test,
+    LNCS text width, one shared y-axis so the two panels can be compared, the chosen epoch
+    marked; no title (the caption is in LaTeX)."""
+    found = [(n, m) for n, m in epochs if any(k[0] == m and k[1] == "pipeline" for k in runs)]
+    if len(found) < 2:
+        return
+    keys = ["triple_f1", "e2e_link_f1"]
+    split_color = {"dev": SERIES[0], "test": SERIES[1]}
+    with plt.rc_context({"font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8,
+                         "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5}):
+        fig, axes = plt.subplots(1, 2, figsize=(4.8, 2.0), sharey=True, layout="constrained")
+        xs = [n for n, _ in found]
+        allv = []
+        for ax, key in zip(axes, keys):
+            for split in ("dev", "test"):
+                pts = [(n, 100 * runs[(m, "pipeline", split, "all")][key]) for n, m in found
+                       if (m, "pipeline", split, "all") in runs
+                       and runs[(m, "pipeline", split, "all")].get(key) is not None]
+                if not pts:
+                    continue
+                x, y = zip(*pts)
+                allv += y
+                ax.plot(x, y, color=split_color[split], linewidth=1.6, marker="o", markersize=3.5,
+                        markeredgecolor="white", markeredgewidth=0.8, label=split, zorder=3)
+                if chosen in x:
+                    k = x.index(chosen)
+                    ax.plot(chosen, y[k], marker="o", markersize=7.5, markerfacecolor="none",
+                            markeredgecolor=INK, markeredgewidth=1.0, zorder=4)
+            ax.set_xticks(xs)
+            ax.set_xlim(min(xs) - 0.4, max(xs) + 0.4)
+            ax.set_title(LABEL[key].replace("End-to-end linking F1", "Linking F1 (end-to-end)"), loc="left")
+            ax.set_xlabel("training epochs")
+            ax.grid(axis="x", visible=False)
+        if allv:
+            lo, hi = min(allv), max(allv)
+            axes[0].set_ylim(lo - 0.5, hi + 0.5)
+        axes[0].set_ylabel("score (%)")
+        h = [plt.Line2D([], [], color=split_color[s], linewidth=1.6, marker="o", markersize=3.5)
+             for s in ("dev", "test")]
+        h.append(plt.Line2D([], [], linestyle="none", marker="o", markersize=7.5, markerfacecolor="none",
+                            markeredgecolor=INK))
+        fig.legend(h, ["dev", "test", f"released ({chosen} epochs)"], loc="outside lower center", ncol=3,
+                   frameon=False)
+        fig.savefig(out / f"epochs_paper.{fmt}")
+        plt.close(fig)
+    print(f"-> {out / f'epochs_paper.{fmt}'} (pipeline, epochs {', '.join(map(str, xs))})")
+
+
 def plot_heldout(plt, runs, out, fmt, regular_tmpl, heldout_tmpl):
     sizes = sorted({size_of(k[0]) for k in runs if k[3] in ("in", "out") and "heldout" in k[0]})
     if not sizes:
@@ -376,6 +426,8 @@ def main():
     ap.add_argument("--exclude", default=r"plus1",
                     help="regex of models left out of models_test (default: the epoch runs, shown in epochs)")
     ap.add_argument("--no_plots", action="store_true", help="only write summary.csv and summary.md")
+    ap.add_argument("--chosen_epoch", type=int, default=4,
+                    help="the released model's number of epochs, marked in epochs_paper (default 4)")
     a = ap.parse_args()
 
     runs = collect(a.results)
@@ -396,6 +448,7 @@ def main():
     style(plt)
     plot_models(plt, runs, out, a.format, a.exclude)
     plot_epochs(plt, runs, out, a.format, parse_epochs(a.epochs))
+    plot_epochs_paper(plt, runs, out, a.format, parse_epochs(a.epochs), a.chosen_epoch)
     plot_heldout(plt, runs, out, a.format, a.regular, a.heldout)
 
 
