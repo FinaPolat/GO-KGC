@@ -150,7 +150,8 @@ experiments; [docs/reproducing.md](docs/reproducing.md#2-evaluation) shows how t
 plot the results.
 
 **The quantized model on your own computer.** The apps and the Quick start use the 4-bit GGUF
-version of the same model (Q4_K_M), so their scores differ slightly from the table above:
+version of the same model (Q4_K_M). On the test set, all three GGUF versions score within
+0.6 points of the full-precision model (pipeline on llama.cpp, same settings):
 
 | Version | Test triple F1 | Test linking F1 |
 |---|---|---|
@@ -263,8 +264,8 @@ development set; the 14B and 32B models were trained for 1 epoch.
 - **Keep the model loaded.** Ollama unloads a model 5 minutes after its last request, and
   loading it again takes a while. Between runs, set `OLLAMA_KEEP_ALIVE=1h` the same way as
   above.
-- **Use the smallest version that fits.** Q4_K_M is the fastest; Q8_0 is closest to the
-  full-precision model.
+- **Use the smallest version that fits.** Q4_K_M is the fastest and the smallest, and scores
+  within 0.6 points of full precision ([Results](#results)).
 - **Link to a local knowledge base.** `--dictionary` (the example's `examples/entities.json`,
   or the dataset's `kb/entities.json`) works offline; `--kb wikipedia` asks the Wikipedia API
   for every mention.
@@ -310,16 +311,18 @@ python scripts/run_split.py data/go-kgc/documents/dev --config configs/pipeline/
 # -> kg_out/dev_go-kgc_ollama/1_Airport/ (the graph) and results/dev_go-kgc_ollama/report.txt (the scores)
 ```
 
-**c. A whole split** (hours on a laptop). The test
-split has 237 documents in 57 categories. An interrupted run resumes when the same command is
-run again:
+**c. A whole split** (hours on a laptop). The test split, 237 documents in 57 categories with
+their ontologies and gold, is in this repository (`data/go-kgc/documents/test/`). Linking uses
+the dataset's knowledge base, so download the dataset first ([4. The dataset](#4-the-dataset)),
+or link to Wikipedia instead by adding `-- --kb wikipedia --user_agent "my-project/1.0 (me@example.org)"`.
+An interrupted run resumes when the same command is run again:
 
 ```bash
 python scripts/run_split.py data/go-kgc/documents/test --config configs/pipeline/go-kgc_ollama.yaml
 ```
 
-The Results table comes from the full-precision model on a GPU server (vLLM), so a run with
-Q4_K_M scores slightly differently ([Results](#results)). The cluster setups (vLLM for the
+The main Results table comes from the full-precision model on a GPU server (vLLM); a run
+with Q4_K_M scores up to 0.6 points lower ([Results](#results)). The cluster setups (vLLM for the
 full-precision model, llama.cpp for the GGUFs) are in
 [docs/reproducing.md](docs/reproducing.md#1-the-pipeline-on-a-cluster).
 
@@ -331,15 +334,18 @@ and model server of every experiment).
 
 The pipeline on the dataset (3b, 3c), training, evaluation and the dataset rebuild read the
 dataset from `data/go-kgc/` in the repository folder. The apps and the demo run without it.
+The repository already holds the test split's documents (`data/go-kgc/documents/test/`); the
+rest comes from the release.
 
 **1. Download** the release from Zenodo,
 [10.5281/zenodo.24691470](https://doi.org/10.5281/zenodo.24691470): `GO-KGC-dataset-v1.0.zip`
-(97 MB). The zip holds one folder, `GO-KGC-dataset-v1.0/`, which becomes `data/go-kgc/`:
+(97 MB). The zip holds one folder, `GO-KGC-dataset-v1.0/`, whose contents go into
+`data/go-kgc/` next to the test documents already there (they are the same files):
 
 ```bash
 curl -L -o GO-KGC-dataset-v1.0.zip "https://zenodo.org/records/24691470/files/GO-KGC-dataset-v1.0.zip?download=1"
 unzip -q GO-KGC-dataset-v1.0.zip
-mkdir -p data && mv GO-KGC-dataset-v1.0 data/go-kgc
+mkdir -p data/go-kgc && cp -R GO-KGC-dataset-v1.0/. data/go-kgc/ && rm -r GO-KGC-dataset-v1.0 GO-KGC-dataset-v1.0.zip
 ```
 
 **2. Check that it is complete:**
@@ -356,8 +362,8 @@ dataset viewer; `datasets` loads them: `load_dataset("FinaPolat/GO-KGC", "texts"
 not have the pipeline's documents, ontologies or knowledge base, so the pipeline needs the
 Zenodo release.
 
-If the data lives elsewhere (e.g. on a scratch disk), a link works too:
-`mkdir -p data && ln -s /path/to/GO-KGC-dataset-v1.0 data/go-kgc`.
+If the data lives elsewhere (e.g. on a scratch disk), give its path instead of
+`data/go-kgc/...` in the commands (`--dictionary`, the split folder, `--source`).
 
 **3. Only to rebuild the dataset** ([docs/reproducing.md](docs/reproducing.md#4-rebuilding-the-dataset)): the DBpedia ontology, which is not
 redistributed, goes next to it:
@@ -366,7 +372,8 @@ redistributed, goes next to it:
 curl -L -o data/dbo.ttl https://raw.githubusercontent.com/dbpedia/ontology-tracker/master/databus/dbpedia/ontology/dbo-snapshots/dbo-snapshots.ttl
 ```
 
-The repository then looks like this (`data/` and `build/` are in `.gitignore`):
+The repository then looks like this (`data/` and `build/` are in `.gitignore`, except the
+test documents):
 
 ```
 GO-KGC/
@@ -375,7 +382,7 @@ GO-KGC/
 │   ├── go-kgc/                 the dataset
 │   │   ├── README.md           the dataset card: contents, format, licences
 │   │   ├── data/               train / dev / test.jsonl: texts, ontology, grounded triples, entities
-│   │   ├── documents/          dev/, test/, train/: the pipeline's input documents and ontologies
+│   │   ├── documents/          dev/, test/ (also in the repository), train/: the pipeline's input
 │   │   ├── ontology/           classes/, relations/ (DBpedia-aligned), alignments/, hierarchy.xml
 │   │   ├── prompts/            extraction/ and linking/ training and evaluation prompts
 │   │   ├── kb/entities.json    the closed knowledge base
