@@ -1,7 +1,6 @@
 # GO-KGC
 
-**Grounded, Ontology-based Knowledge Graph Construction with Large and Small, locally deployable
-Language Models.**
+**Grounded, Ontology-based Knowledge Graph Construction with Large and Small, locally deployable Language Models.**
 
 GO-KGC builds an RDF knowledge graph from text under a given ontology, using fine-tuned
 Qwen3 models (8B, 14B or 32B) that run locally, on a GPU server or, quantized to 4 bits, on a laptop
@@ -151,14 +150,14 @@ plot the results.
 
 **The quantized model on your own computer.** The apps and the Quick start use the 4-bit GGUF
 version of the same model (Q4_K_M). On the test set, all three GGUF versions score within
-0.6 points of the full-precision model (pipeline on llama.cpp, same settings):
+0.2 points of the full-precision model (pipeline on llama.cpp, same settings):
 
 | Version | Test triple F1 | Test linking F1 |
 |---|---|---|
 | Full precision (vLLM, the table above) | 88.1 | 87.4 |
-| Q8_0 | 87.8 | 87.4 |
-| Q6_K | 88.0 | 87.3 |
-| Q4_K_M (the apps' default) | 87.5 | 87.2 |
+| Q8_0 | 88.0 | 87.4 |
+| Q6_K | 88.3 | 87.3 |
+| Q4_K_M (the apps' default) | 88.2 | 87.2 |
 
 ## 1. The apps
 
@@ -265,7 +264,7 @@ development set; the 14B and 32B models were trained for 1 epoch.
   loading it again takes a while. Between runs, set `OLLAMA_KEEP_ALIVE=1h` the same way as
   above.
 - **Use the smallest version that fits.** Q4_K_M is the fastest and the smallest, and scores
-  within 0.6 points of full precision ([Results](#results)).
+  within 0.2 points of full precision ([Results](#results)).
 - **Link to a local knowledge base.** `--dictionary` (the example's `examples/entities.json`,
   or the dataset's `kb/entities.json`) works offline; `--kb wikipedia` asks the Wikipedia API
   for every mention.
@@ -322,7 +321,7 @@ python scripts/run_split.py data/go-kgc/documents/test --config configs/pipeline
 ```
 
 The main Results table comes from the full-precision model on a GPU server (vLLM); a run
-with Q4_K_M scores up to 0.6 points lower ([Results](#results)). The cluster setups (vLLM for the
+with Q4_K_M scores within 0.2 points ([Results](#results)). The cluster setups (vLLM for the
 full-precision model, llama.cpp for the GGUFs) are in
 [docs/reproducing.md](docs/reproducing.md#1-the-pipeline-on-a-cluster).
 
