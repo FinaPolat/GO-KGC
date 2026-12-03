@@ -155,9 +155,9 @@ version of the same model (Q4_K_M), so their scores differ slightly from the tab
 | Version | Test triple F1 | Test linking F1 |
 |---|---|---|
 | Full precision (vLLM, the table above) | 88.1 | 87.4 |
-| Q8_0 | *TBD* | *TBD* |
-| Q6_K | *TBD* | *TBD* |
-| Q4_K_M (the apps' default) | *TBD* | *TBD* |
+| Q8_0 | 87.8 | 87.4 |
+| Q6_K | 88.0 | 87.3 |
+| Q4_K_M (the apps' default) | 87.5 | 87.2 |
 
 ## 1. The apps
 
