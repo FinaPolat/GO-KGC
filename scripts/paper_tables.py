@@ -40,18 +40,22 @@ from plot_results import describe  # noqa: E402
 GPT = ("GPT-6-luna", ["gpt-6-luna", "gpt_luna_6", "GPT-6-luna"])
 BEST8 = ["Qwen3-8B-GO-KGC", "Qwen3-8B-GO-KGC-sft-joint-plus1-cont-epoch2"]
 
+G = "#"   # ("#", title): a group heading; the rows under it are indented
 ROWS_MAIN = [
-    GPT, "",
-    ("Qwen3-8B (base)", ["Qwen3-8B"]),
-    ("GO-KGC 8B, 1 epoch", ["Qwen3-8B-GO-KGC-sft-joint-epoch1"]),
-    ("GO-KGC 8B, 4 epochs", BEST8),
-    ("GO-KGC 8B, 4 epochs, Q4\\_K\\_M", ["Qwen3-8B-GO-KGC-joint-gguf-Q4_K_M"]), "",
-    ("Qwen3-14B (base)", ["Qwen3-14B"]),
-    ("GO-KGC 14B, 1 epoch", ["Qwen3-14B-GO-KGC-sft-joint-epoch1"]),
-    ("GO-KGC 14B, 1 epoch, Q4\\_K\\_M", ["Qwen3-14B-GO-KGC-joint-gguf-Q4_K_M"]), "",
-    ("Qwen3-32B (base)", ["Qwen3-32B"]),
-    ("GO-KGC 32B, 1 epoch", ["Qwen3-32B-GO-KGC-sft-joint-epoch1"]),
-    ("GO-KGC 32B, 1 epoch, Q4\\_K\\_M", ["Qwen3-32B-GO-KGC-joint-gguf-Q4_K_M"]),
+    GPT,
+    (G, "Qwen3-8B"),
+    ("Base", ["Qwen3-8B"]),
+    ("GO-KGC, 1 ep.", ["Qwen3-8B-GO-KGC-sft-joint-epoch1"]),
+    ("GO-KGC, 4 ep.$^\\dagger$", BEST8),
+    ("\\quad Q4\\_K\\_M", ["Qwen3-8B-GO-KGC-joint-gguf-Q4_K_M"]),
+    (G, "Qwen3-14B"),
+    ("Base", ["Qwen3-14B"]),
+    ("GO-KGC, 1 ep.", ["Qwen3-14B-GO-KGC-sft-joint-epoch1"]),
+    ("\\quad Q4\\_K\\_M", ["Qwen3-14B-GO-KGC-joint-gguf-Q4_K_M"]),
+    (G, "Qwen3-32B"),
+    ("Base", ["Qwen3-32B"]),
+    ("GO-KGC, 1 ep.", ["Qwen3-32B-GO-KGC-sft-joint-epoch1"]),
+    ("\\quad Q4\\_K\\_M", ["Qwen3-32B-GO-KGC-joint-gguf-Q4_K_M"]),
 ]
 
 # bf16 sizes: parameters x 2 bytes (Qwen3-8B 8.2B, 14B 14.8B, 32B 32.8B); GGUF: the files
@@ -62,16 +66,19 @@ FULL = {"8B": BEST8, "14B": ["Qwen3-14B-GO-KGC-sft-joint-epoch1"], "32B": ["Qwen
 EPOCHS_OF = {"8B": 4, "14B": 1, "32B": 1}
 
 ROWS_DOMAINS = [
-    GPT, "",
-    ("Qwen3-8B (base)", ["Qwen3-8B"]),
-    ("GO-KGC 8B", ["Qwen3-8B-GO-KGC-sft-joint-epoch1"]),
-    ("GO-KGC 8B*", ["Qwen3-8B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]), "",
-    ("Qwen3-14B (base)", ["Qwen3-14B"]),
-    ("GO-KGC 14B", ["Qwen3-14B-GO-KGC-sft-joint-epoch1"]),
-    ("GO-KGC 14B*", ["Qwen3-14B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]), "",
-    ("Qwen3-32B (base)", ["Qwen3-32B"]),
-    ("GO-KGC 32B", ["Qwen3-32B-GO-KGC-sft-joint-epoch1"]),
-    ("GO-KGC 32B*", ["Qwen3-32B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]),
+    GPT,
+    (G, "Qwen3-8B"),
+    ("Base", ["Qwen3-8B"]),
+    ("GO-KGC", ["Qwen3-8B-GO-KGC-sft-joint-epoch1"]),
+    ("GO-KGC*", ["Qwen3-8B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]),
+    (G, "Qwen3-14B"),
+    ("Base", ["Qwen3-14B"]),
+    ("GO-KGC", ["Qwen3-14B-GO-KGC-sft-joint-epoch1"]),
+    ("GO-KGC*", ["Qwen3-14B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]),
+    (G, "Qwen3-32B"),
+    ("Base", ["Qwen3-32B"]),
+    ("GO-KGC", ["Qwen3-32B-GO-KGC-sft-joint-epoch1"]),
+    ("GO-KGC*", ["Qwen3-32B-GO-KGC-sft-joint-heldout-webnlg2020-epoch1"]),
 ]
 
 ROWS_EPOCHS = [(1, ["Qwen3-8B-GO-KGC-sft-joint-epoch1"]), (2, ["Qwen3-8B-GO-KGC-sft-joint-plus1-epoch1"])] + \
@@ -143,41 +150,65 @@ class Table:
 # ---------------------------------------------------------------- output
 
 
-def fmt(v):
-    return "--" if v is None else f"{v:.1f}"
+def fmt(v, signed=False, tex=True):
+    if v is None:
+        return "--"
+    if signed:
+        s = f"{v:+.1f}"
+        return s.replace("-", "$-$") if tex else s.replace("-", "\u2212")
+    return f"{v:.1f}"
 
 
-def best_of(rows):
-    """Index of the best (highest) value per column, over the data rows."""
-    data = [r[1] for r in rows if r]
+def ranks(rows, skip):
+    """Best and second-best value per column (highest is best), over the data rows."""
+    data = [r[1] for r in rows if r and r[0] != G]
     out = []
     for j in range(len(data[0]) if data else 0):
-        vals = [round(r[j], 1) for r in data if r[j] is not None]
-        out.append(max(vals) if vals else None)
+        vals = sorted({round(r[j], 1) for r in data if r[j] is not None}, reverse=True)
+        out.append((None, None) if j in skip or not vals else (vals[0], vals[1] if len(vals) > 1 else None))
     return out
 
 
-def render(title, caption, label, head_tex, head_md, rows, bold=True, wide=False):
-    best = best_of(rows) if bold else []
+def render(title, caption, label, head_tex, head_md, rows, bold=True, skip=(), signed=(),
+           size="\\footnotesize", sep="4pt"):
+    """rows: (label, values), (G, group title) or "" (a rule). Best per column in bold, second
+    best underlined (not for the columns in skip); columns in signed are shown with a sign."""
+    rk = ranks(rows, set(skip)) if bold else []
+    ncol = len(next(r[1] for r in rows if r and r[0] != G))
 
     def cell(v, j, tex):
-        s = fmt(v)
-        if bold and v is not None and round(v, 1) == best[j]:
-            return f"\\textbf{{{s}}}" if tex else f"**{s}**"
+        s = fmt(v, j in signed, tex)
+        if bold and v is not None:
+            b, s2 = rk[j]
+            if round(v, 1) == b:
+                return f"\\textbf{{{s}}}" if tex else f"**{s}**"
+            if round(v, 1) == s2:
+                return f"\\underline{{{s}}}" if tex else f"_{s}_"
         return s
-    ncol = len(next(r for r in rows if r)[1])
-    tex = ["\\begin{table}[t]", "\\centering", f"\\caption{{{caption}}}", f"\\label{{{label}}}", "\\small",
-           "\\setlength{\\tabcolsep}{3pt}", "\\resizebox{\\textwidth}{!}{%" if wide else "{%",
-           f"\\begin{{tabular}}{{l{'r' * ncol}}}", "\\toprule", *head_tex, "\\midrule"]
+    tex = ["\\begin{table}[tb]", "\\centering", f"\\caption{{{caption}}}", f"\\label{{{label}}}", size,
+           f"\\setlength{{\\tabcolsep}}{{{sep}}}",
+           f"\\begin{{tabular}}{{@{{}}l{'r' * ncol}@{{}}}}", "\\toprule", *head_tex, "\\midrule"]
     md = [f"### {title}", "", *head_md]
+    indent, first = False, True
     for r in rows:
         if not r:
             tex.append("\\midrule")
             continue
+        if r[0] == G:
+            if not first:
+                tex.append("\\addlinespace[2pt]")
+            tex.append(f"\\multicolumn{{{ncol + 1}}}{{@{{}}l}}{{\\textit{{{r[1]}}}}} \\\\")
+            md.append(f"| *{r[1]}* |" + " |" * ncol)
+            indent, first = True, False
+            continue
+        first = False
         lab, vals = r
-        tex.append(f"{lab} & " + " & ".join(cell(v, j, True) for j, v in enumerate(vals)) + " \\\\")
-        md.append(f"| {lab.replace(chr(92), '')} | " + " | ".join(cell(v, j, False) for j, v in enumerate(vals)) + " |")
-    tex += ["\\bottomrule", "\\end{tabular}}", "\\end{table}", ""]
+        tex.append(("\\quad " if indent else "") + f"{lab} & "
+                   + " & ".join(cell(v, j, True) for j, v in enumerate(vals)) + " \\\\")
+        plain = lab.replace("\\quad ", "&nbsp;&nbsp;").replace("\\_", "_").replace("$^\\dagger$", " \u2020").replace("\\", "")
+        md.append(f"| {'&nbsp;&nbsp;' if indent else ''}{plain} | "
+                  + " | ".join(cell(v, j, False) for j, v in enumerate(vals)) + " |")
+    tex += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
     return "\n".join(tex), "\n".join(md + [""])
 
 
@@ -192,84 +223,98 @@ def main():
     T = Table(runs)
     tex, md = [], []
 
+    def build(spec, fn):
+        return [r if (not r or r[0] == G) else (r[0], fn(r)) for r in spec]
+
     # 1. main
     cols = ["partial", "strict", "exact", "link_p", "link_r", "link_f1", "ss", "conf", "anc_e", "anc_r", "anc_l"]
-    rows = [r and (r[0], T.get(r[0], r[1], "test", "all", cols)) for r in ROWS_MAIN]
+    rows = [GPT and (GPT[0], T.get(GPT[0], GPT[1], "test", "all", cols)), ""] + \
+        build(ROWS_MAIN[1:], lambda r: T.get(r[0], r[1], "test", "all", cols))
     t, m = render(
         "Table 1. Full pipeline, test split",
-        "Full pipeline on the GO-KGC test documents (sliding windows, extraction, merging, linking), "
-        "scores in \\%. Triples: AEVS Partial, Strict and Exact F1; Exact counts a triple when it "
-        "matches a gold triple exactly, pooled over all triples. Linking: end-to-end over all gold "
-        "mentions, with candidates from the GO-KGC dictionary (which contains the gold pages, so "
-        "linking is optimistic). SS: OSKGC structural similarity. Conf.: share of triples that fit "
-        "the ontology. Anchors: recall of the gold anchors by type. One run each, greedy decoding.",
+        "Results of the full pipeline (sliding windows, extraction, merging, linking) on the "
+        "GO-KGC test documents, in \\%. \\emph{Triples}: AEVS F1 with partial, strict and exact "
+        "matching; exact counts a triple only if it matches a gold triple, pooled over all triples. "
+        "\\emph{Linking}: end-to-end precision, recall and F1 over all gold mentions, with "
+        "candidates from the GO-KGC dictionary (which contains the gold pages). \\emph{SS}: OSKGC "
+        "structural similarity. \\emph{Conf.}: triples that conform to the ontology. \\emph{Anchor "
+        "recall}: gold entity, relation and literal anchors found. Q4\\_K\\_M: the 4-bit GGUF "
+        "version of the model above it. $^\\dagger$The released model. "
+        "Best in bold, second best underlined; one run each, greedy decoding.",
         "tab:main",
         ["& \\multicolumn{3}{c}{Triples} & \\multicolumn{3}{c}{Linking} & & & \\multicolumn{3}{c}{Anchor recall} \\\\",
-         "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){10-12}",
-         "Model & Partial & Strict & Exact & P & R & F1 & SS & Conf. & Ent. & Rel. & Lit. \\\\"],
+         "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(l){10-12}",
+         "Model & Part. & Strict & Exact & P & R & F1 & SS & Conf. & Ent. & Rel. & Lit. \\\\"],
         ["| Model | Partial | Strict | Exact | Link P | Link R | Link F1 | SS | Conf. | Anchor ent. | Anchor rel. | Anchor lit. |",
          "|---|" + "---|" * 11],
-        rows, wide=True)
+        rows, size="\\scriptsize", sep="3.5pt")
     tex.append(t)
     md.append(m)
 
-    # 2. quantization
+    # 2. quantization: versions as rows, model sizes side by side
     rows = []
-    for size in ("8B", "14B", "32B"):
-        if rows:
-            rows.append("")
-        ep = EPOCHS_OF[size]
-        for q in ("bf16", "Q8_0", "Q6_K", "Q4_K_M"):
+    for q in ("bf16", "Q8_0", "Q6_K", "Q4_K_M"):
+        vals = []
+        for size in ("8B", "14B", "32B"):
             names = FULL[size] if q == "bf16" else [f"Qwen3-{size}-GO-KGC-joint-gguf-{q}"]
-            lab = f"GO-KGC {size} ({ep} ep.), {q.replace('_', chr(92) + '_')}"
-            vals = T.get(lab, names, "test", "all", ["exact", "link_f1", "ss", "conf"])
-            rows.append((lab, [SIZE_GB[size][q]] + vals))
+            vals += [SIZE_GB[size][q]] + T.get(f"{size} {q}", names, "test", "all", ["exact", "link_f1"])
+        rows.append((q.replace("_", "\\_"), vals))
     t, m = render(
         "Table 2. Quantization, test split",
-        "Full-precision (bf16, served with vLLM) and GGUF versions (llama.cpp) of each model on the "
-        "GO-KGC test documents, scores in \\%; size in GB. The 8B model was trained for 4 epochs, "
-        "the 14B and 32B models for 1.",
+        "Full-precision (bf16, served with vLLM) and quantized GGUF versions (served with llama.cpp) "
+        "of the GO-KGC models on the test documents, in \\%. GB: file size; Exact: triple F1 with "
+        "exact matching; Link: end-to-end linking F1. The 8B model was trained for 4 epochs, the "
+        "14B and 32B models for 1.",
         "tab:quant",
-        ["Model & Size & Exact & Link F1 & SS & Conf. \\\\"],
-        ["| Model | Size (GB) | Exact | Link F1 | SS | Conf. |", "|---|---|---|---|---|---|"],
+        ["& \\multicolumn{3}{c}{GO-KGC 8B} & \\multicolumn{3}{c}{GO-KGC 14B} & \\multicolumn{3}{c}{GO-KGC 32B} \\\\",
+         "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(l){8-10}",
+         "Version & GB & Exact & Link & GB & Exact & Link & GB & Exact & Link \\\\"],
+        ["| Version | 8B GB | 8B Exact | 8B Link F1 | 14B GB | 14B Exact | 14B Link F1 | 32B GB | 32B Exact | 32B Link F1 |",
+         "|---|" + "---|" * 9],
         rows, bold=False)
     tex.append(t)
     md.append(m)
 
-    # 3. domains
+    # 3. domains: in, out, and the drop out - in for Exact
     cols = ["partial", "strict", "exact", "link_f1"]
-    rows = [r and (r[0], T.get(r[0], r[1], "test", "in", cols) + T.get(r[0], r[1], "test", "out", cols))
-            for r in ROWS_DOMAINS]
+
+    def dom(r):
+        i_, o_ = T.get(r[0], r[1], "test", "in", cols), T.get(r[0], r[1], "test", "out", cols)
+        d = o_[2] - i_[2] if o_[2] is not None and i_[2] is not None else None
+        return i_ + o_ + [d]
+    rows = [(GPT[0], dom(GPT)), ""] + build(ROWS_DOMAINS[1:], dom)
     t, m = render(
         "Table 3. Held-out domains (WebNLG 2020), test split",
-        "Generalisation to unseen domains: the test documents of the domains WebNLG 2020 held out "
-        "(out-of-domain) and of the other domains (in-domain), scores in \\%. GO-KGC: trained on "
-        "all domains; GO-KGC*: trained without the held-out domains; both 1 epoch.",
+        "Generalisation to unseen domains, in \\%: the test documents of the domains held out in "
+        "WebNLG 2020 (out-of-domain) and of the other domains (in-domain). GO-KGC: trained on all "
+        "domains; GO-KGC*: trained without the held-out domains; both for 1 epoch. $\\Delta$: "
+        "exact triple F1 out-of-domain minus in-domain. Best in bold, second best underlined.",
         "tab:domains",
-        ["& \\multicolumn{4}{c}{In-domain} & \\multicolumn{4}{c}{Out-of-domain} \\\\",
+        ["& \\multicolumn{4}{c}{In-domain} & \\multicolumn{4}{c}{Out-of-domain} & \\\\",
          "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}",
-         "Model & Partial & Strict & Exact & Link F1 & Partial & Strict & Exact & Link F1 \\\\"],
-        ["| Model | In: Partial | In: Strict | In: Exact | In: Link F1 | Out: Partial | Out: Strict | Out: Exact | Out: Link F1 |",
-         "|---|" + "---|" * 8],
-        rows, wide=True)
+         "Model & Part. & Strict & Exact & Link & Part. & Strict & Exact & Link & $\\Delta$ \\\\"],
+        ["| Model | In: Partial | In: Strict | In: Exact | In: Link F1 | Out: Partial | Out: Strict | Out: Exact | Out: Link F1 | Δ Exact |",
+         "|---|" + "---|" * 9],
+        rows, skip=(8,), signed=(8,), size="\\scriptsize", sep="3.5pt")
     tex.append(t)
     md.append(m)
 
     # 4. epochs
     rows = []
     for ep, names in ROWS_EPOCHS:
-        lab = f"{ep}" + (" (GO-KGC 8B)" if ep == CHOSEN_EPOCH else "")
+        lab = f"{ep}" + ("$^\\dagger$" if ep == CHOSEN_EPOCH else "")
         rows.append((lab, T.get(f"epoch {ep}", names, "dev", "all", ["exact", "link_f1"])
                      + T.get(f"epoch {ep}", names, "test", "all", ["exact", "link_f1"])))
     t, m = render(
         "Table 4. Training epochs (8B), dev and test",
-        "Qwen3-8B fine-tuned for 1 to 7 epochs: full pipeline on the dev and test documents, scores in "
-        "\\%. The released model (4 epochs) was chosen on the dev set among 2 to 7 epochs (the "
-        "1-epoch model was not run on dev); the test set was not used to choose.",
+        "GO-KGC 8B after 1 to 7 training epochs: full pipeline on the dev and test documents, in \\%. "
+        "Exact: triple F1 with exact matching; Link: end-to-end linking F1. $^\\dagger$The released "
+        "model, chosen on the dev set; the test set was not used to choose. Best in bold, second "
+        "best underlined.",
         "tab:epochs",
         ["& \\multicolumn{2}{c}{Dev} & \\multicolumn{2}{c}{Test} \\\\",
-         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
-         "Epochs & Exact & Link F1 & Exact & Link F1 \\\\"],
+         "\\cmidrule(lr){2-3}\\cmidrule(l){4-5}",
+         "Epochs & Exact & Link & Exact & Link \\\\"],
         ["| Epochs | Dev Exact | Dev Link F1 | Test Exact | Test Link F1 |", "|---|---|---|---|---|"],
         rows)
     tex.append(t)
@@ -294,7 +339,7 @@ def main():
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "tables.tex").write_text("% \\usepackage{booktabs,graphicx}\n" + "\n".join(tex), encoding="utf-8")
+    (out / "tables.tex").write_text("% needs \\usepackage{booktabs}\n" + "\n".join(tex), encoding="utf-8")
     (out / "tables.md").write_text("\n".join(md), encoding="utf-8")
     (out / "readme.md").write_text("\n".join(readme), encoding="utf-8")
     (out / "sources.md").write_text("| Row | Split, side | scores.json |\n|---|---|---|\n"
