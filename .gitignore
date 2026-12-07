@@ -46,3 +46,5 @@ figures/
 paper_tables/
 # Text2KGBench outputs (benchmarks/text2kgbench)
 tekgen/
+# baseline runs (AEVS, OSKGC)
+baselines/

@@ -169,6 +169,19 @@ rarely does. The report lists the counts per ontology and examples. Exact matchi
 this gold rewards Wikidata's conventions as well as extraction, and caps the recall of a
 system that extracts only what the text states.
 
+Examples from the manually verified test sentences (`gold_check.md` lists more):
+
+| Sentence | Gold triple | Why it cannot be extracted |
+|---|---|---|
+| "Directed by Noriyuki Abe, the film was released December 13, 2008 in Japan, later to be released in the US." | (Bleach: Fade to Black, director, Noriyuki Abe) | the subject is not named ("the film") |
+| "The series was created by writer/illustrator Trudy Cooper and co-writer Danny Murphy." | (Platinum Grit, author, Danny Murphy) | the subject is not named ("the series") |
+| "Following the death of Islam Karimov in 2016, the second president, Shavkat Mirziyoyev, started a new course, ..." | (Uzbekistan, head of state, Shavkat Mirziyoyev) | the subject is not named |
+| "Spirited Away (...) is a 2001 Japanese animated fantasy film ..." | (Spirited Away, publication date, 20 July 2001) | Wikidata's date; the sentence gives the year only |
+| "Soyuz TMA-18M was a 2015 Soyuz spaceflight to the International Space Station." | (Soyuz TMA-18M, spacecraft docking/undocking date, 04 September 2015) | Wikidata's date; the sentence gives the year only |
+| "Veterinary Record was established in 1888." | (Veterinary Record, inception, 01 January 1888) | Wikidata writes a year alone as 1 January |
+| "Libelloides coccajus, the "owly sulphur", is an owlfly species belonging to the family Ascalaphidae, subfamily Ascalaphinae." | (Libelloides coccajus, taxon synonym, Ascalaphus libelluloides) | the object is not in the sentence; the fact is not stated |
+| "Guy Scott served briefly as interim president until new elections were held on 20 January 2015, in which Edgar Lungu was elected as the sixth President." | (Zambia, head of state, Guy Scott) | the subject is not named; the fact comes from Wikidata |
+
 **Scores on the sentences the gold supports.** `tekgen_supported.py` scores the systems again,
 with Text2KGBench's `run_eval.py` unchanged, on the test sentences whose every gold triple
 passes two checks on the gold and the sentence only: the gold subject and object are found in
