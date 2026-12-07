@@ -48,3 +48,4 @@ paper_tables/
 tekgen/
 # baseline runs (AEVS, OSKGC)
 baselines/
+benchmarks/text2kgbench/
