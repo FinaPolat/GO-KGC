@@ -41,3 +41,8 @@ logs/
 # quickstart.sh
 pip_install.log
 ollama_serve.log
+# outputs of plot_results.py and paper_tables.py
+figures/
+paper_tables/
+# Text2KGBench outputs (benchmarks/text2kgbench)
+tekgen/
