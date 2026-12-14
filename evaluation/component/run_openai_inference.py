@@ -100,8 +100,17 @@ def check_messages(messages):
 
 
 def parse_json(text):
+    """The answer as JSON: the whole text, the inside of a code fence, or else the first JSON
+    object in it, ignoring text before or after (chat models sometimes add a sentence)."""
     m = FENCE.match(text)
-    return json.loads(m.group(1) if m else text)
+    body = m.group(1) if m else text
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError:
+        start = body.find("{")
+        if start < 0:
+            raise
+        return json.JSONDecoder().raw_decode(body[start:])[0]
 
 
 # ------------------------------------------------------------ model call
@@ -176,8 +185,16 @@ async def run_one(client, idx, messages, json_mode):
                 return text or "", None, usage, "length", None
             if not text:
                 raise RuntimeError("empty output")
-            answer = parse_json(text) if json_mode else text
-            return text, answer, usage, "stop", None
+            if not json_mode:
+                return text, text, usage, "stop", None
+            try:
+                return text, parse_json(text), usage, "stop", None
+            except json.JSONDecodeError:
+                if attempt >= 1:
+                    # a second answer that is not JSON either: keep it as it is (evaluate.py
+                    # counts it as unparseable) rather than paying for more attempts
+                    return text, None, usage, "stop", None
+                raise
         except Exception as exc:  # noqa: BLE001 - every failure is retried, then logged
             error = f"{type(exc).__name__}: {exc}"
             if attempt < MAX_RETRIES - 1:
