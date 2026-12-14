@@ -28,8 +28,20 @@ one per entity mention, use their own ID with --index_field (e.g. --index_field 
     python run_openai_inference.py --input_file gold_prompts.jsonl \
         --output_dir llm_out/ --json [--temperature 0] [--index_field mention_id]
 
-Environment: OPENAI_API_KEY, MODEL, CONCURRENCY, MAX_RETRIES, BACKOFF_BASE,
-REQUEST_TIMEOUT, MAX_OUTPUT_TOKENS, INDEX_FIELD, MESSAGES_FIELD.
+Another OpenAI-compatible API, e.g. a LiteLLM proxy serving Claude or Gemini: set
+OPENAI_BASE_URL (e.g. https://llmproxy.uva.nl/v1) and give --endpoint chat, which uses chat
+completions instead of the Responses API. With --endpoint chat, --json asks for no JSON mode
+(a proxy may implement it with a forced tool call, which thinking models reject): the prompt
+asks for JSON and the answer is parsed as above. --reasoning_effort low|medium|high is sent
+as is; a proxy maps it to the provider's setting (for Claude, extended thinking). Thinking
+counts against MAX_OUTPUT_TOKENS, so raise it (e.g. 16000).
+
+    OPENAI_BASE_URL=https://llmproxy.uva.nl/v1 MODEL=<model> MAX_OUTPUT_TOKENS=16000 \
+        python run_openai_inference.py --input_file test.jsonl --output_dir out/ --json \
+        --endpoint chat --reasoning_effort low
+
+Environment: OPENAI_API_KEY, OPENAI_BASE_URL, MODEL, CONCURRENCY, MAX_RETRIES, BACKOFF_BASE,
+REQUEST_TIMEOUT, MAX_OUTPUT_TOKENS, INDEX_FIELD, MESSAGES_FIELD, ENDPOINT, REASONING_EFFORT.
 """
 import argparse
 import asyncio
@@ -52,6 +64,8 @@ MAX_OUTPUT_TOKENS = int(os.environ.get("MAX_OUTPUT_TOKENS", "4000"))
 TEMPERATURE = 0.0
 _send_temperature = True
 INDEX_FIELD = os.environ.get("INDEX_FIELD", "index")
+ENDPOINT = os.environ.get("ENDPOINT", "responses")             # or "chat"
+REASONING_EFFORT = os.environ.get("REASONING_EFFORT") or None
 MESSAGES_FIELD = os.environ.get("MESSAGES_FIELD", "messages")
 
 ROLES = {"system", "developer", "user", "assistant"}
@@ -92,9 +106,40 @@ def parse_json(text):
 
 # ------------------------------------------------------------ model call
 
+async def call_chat(client, messages):
+    """Chat completions (--endpoint chat): (text, usage, cut_off)."""
+    global _send_temperature
+    kwargs = {"model": MODEL, "messages": messages, "max_completion_tokens": MAX_OUTPUT_TOKENS}
+    if REASONING_EFFORT:
+        kwargs["reasoning_effort"] = REASONING_EFFORT
+    if TEMPERATURE is not None and _send_temperature:
+        try:
+            response = await client.chat.completions.create(**kwargs, temperature=TEMPERATURE)
+        except Exception as exc:  # noqa: BLE001
+            if "temperature" not in str(exc).lower():
+                raise
+            if _send_temperature:     # e.g. Claude with thinking: only its own temperature
+                _send_temperature = False
+                print(f"[warning] {MODEL} rejected temperature; continuing without it ({exc})")
+            response = await client.chat.completions.create(**kwargs)
+    else:
+        response = await client.chat.completions.create(**kwargs)
+    choice = response.choices[0]
+    usage = None
+    if response.usage is not None:
+        usage = {"input_tokens": response.usage.prompt_tokens,
+                 "output_tokens": response.usage.completion_tokens,
+                 "total_tokens": response.usage.total_tokens}
+    return choice.message.content or "", usage, choice.finish_reason == "length"
+
+
 async def call_model(client, messages, json_mode):
     global _send_temperature
+    if ENDPOINT == "chat":
+        return await call_chat(client, messages)
     kwargs = {"model": MODEL, "input": messages, "max_output_tokens": MAX_OUTPUT_TOKENS}
+    if REASONING_EFFORT:
+        kwargs["reasoning"] = {"effort": REASONING_EFFORT}
     if json_mode:
         kwargs["text"] = {"format": {"type": "json_object"}}
     if TEMPERATURE is not None and _send_temperature:
@@ -212,7 +257,9 @@ async def main(input_file, output_dir, json_mode):
             queue.put_nowait(row)
             pending += 1
 
-    print(f"model={MODEL} temperature={TEMPERATURE if TEMPERATURE is not None else 'not sent'} "
+    print(f"model={MODEL} endpoint={ENDPOINT} api={os.environ.get('OPENAI_BASE_URL', 'api.openai.com')} "
+          f"temperature={TEMPERATURE if TEMPERATURE is not None else 'not sent'} "
+          f"reasoning_effort={REASONING_EFFORT or 'not sent'} "
           f"concurrency={CONCURRENCY} json={json_mode} id_field={INDEX_FIELD}")
     print(f"pending={pending} already_done={len(done & seen)} -> {output_file}")
 
@@ -242,7 +289,15 @@ if __name__ == "__main__":
     p.add_argument("--index_field", default=INDEX_FIELD,
                    help=f"field holding each row's unique ID (default {INDEX_FIELD!r}), "
                         "e.g. mention_id for one row per entity mention")
+    p.add_argument("--endpoint", choices=("responses", "chat"), default=ENDPOINT,
+                   help="responses: the OpenAI Responses API (default); chat: chat completions, "
+                        "for other OpenAI-compatible APIs such as a LiteLLM proxy (OPENAI_BASE_URL)")
+    p.add_argument("--reasoning_effort", choices=("minimal", "low", "medium", "high"),
+                   default=REASONING_EFFORT,
+                   help="for reasoning models (Claude: extended thinking through a proxy); "
+                        "raise MAX_OUTPUT_TOKENS too")
     args = p.parse_args()
     TEMPERATURE = None if args.temperature < 0 else args.temperature
     INDEX_FIELD = args.index_field
+    ENDPOINT, REASONING_EFFORT = args.endpoint, args.reasoning_effort
     raise SystemExit(asyncio.run(main(args.input_file, args.output_dir, args.json)))

@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=8G
-#SBATCH -t 03:05:00
+#SBATCH -t 02:15:00
 ##SBATCH --mail-type=BEGIN,END,FAIL
 ##SBATCH --mail-user=you@example.org     # remove one # to get job e-mails
 
@@ -31,6 +31,9 @@ set -u
 #   CATEGORIES="1_Airport 2_Airport" sbatch scripts/slurm/run_gokgc_openai.sh data/go-kgc/documents/test kg_out_openai/test/gpt-4.1 gpt-4.1
 #   CONCURRENCY=4 MAX_TOKENS=16000 REASONING_EFFORT=low sbatch scripts/slurm/run_gokgc_openai.sh data/go-kgc/documents/test \
 #       kg_out_openai/test/o4-mini o4-mini          # a reasoning model
+#   API_URL=https://llmproxy.uva.nl/v1 MAX_TOKENS=16000 REASONING_EFFORT=low sbatch scripts/slurm/run_gokgc_openai.sh \
+#       data/go-kgc/documents/test kg_out_api/test/<model> <model>   # another OpenAI-compatible API,
+#                                                   # e.g. a LiteLLM proxy (Claude, Gemini, ...)
 #
 # Writes <out_root>/<category>/ (kg.ttl, prov.ttl, report.json, ...) per category, then
 # scores them all with evaluate.py into results/<split>_<model>/ (set RESULTS to change,
@@ -43,6 +46,8 @@ set -u
 #
 # Optional settings, set on the command line:
 #   CATEGORIES="..."  CONCURRENCY=8  MAX_TOKENS=4096  REASONING_EFFORT=low
+#   API_URL=https://.../v1  (an OpenAI-compatible API instead of api.openai.com; the key in
+#                            OPENAI_API_KEY or ~/.openai_api_key is then that API's key)
 #   RESULTS=results/...  EVALUATE=0  HIERARCHY=data/go-kgc/ontology/hierarchy.xml
 # -------------------------
 
@@ -106,7 +111,11 @@ ERR=$(python -c "import go_kgc.pipeline" 2>&1) || {
 
 CONCURRENCY=${CONCURRENCY:-8}
 MAX_TOKENS=${MAX_TOKENS:-4096}
-MODEL_OPTS=( --api openai --model "$MODEL_NAME" --concurrency "$CONCURRENCY" --max_tokens "$MAX_TOKENS" )
+API_URL=${API_URL:-https://api.openai.com/v1}
+API_URL=${API_URL%/}
+API_URL=${API_URL%/chat/completions}
+MODEL_OPTS=( --api openai --model "$MODEL_NAME" --concurrency "$CONCURRENCY" --max_tokens "$MAX_TOKENS"
+             --url "$API_URL/chat/completions" )
 [ -n "${REASONING_EFFORT:-}" ] && MODEL_OPTS+=( --reasoning_effort "$REASONING_EFFORT" )
 
 if [ -n "${CATEGORIES:-}" ]; then
@@ -116,15 +125,15 @@ else
 fi
 
 echo "Starting GO-KGC with OpenAI at $(date) on $(hostname)"
-echo "model=$MODEL_NAME concurrency=$CONCURRENCY max_tokens=$MAX_TOKENS reasoning_effort=${REASONING_EFFORT:-none}"
+echo "model=$MODEL_NAME api=$API_URL concurrency=$CONCURRENCY max_tokens=$MAX_TOKENS reasoning_effort=${REASONING_EFFORT:-none}"
 echo "split=$SPLIT (${#CATS[@]} categories) -> $OUT_ROOT"
 echo "pipeline options: ${EXTRA[*]}"
 
 # Fail fast if this node cannot reach the API (some clusters block outbound traffic
 # from compute nodes). pipeline.py then also checks the key and the model name.
-if ! python -c "import urllib.request; urllib.request.urlopen('https://api.openai.com/v1/models', timeout=15)" 2>/tmp/net_err_$$; then
-  if ! grep -q "HTTP Error 401" /tmp/net_err_$$; then   # 401 = reachable, just no key sent
-    echo "ERROR: cannot reach api.openai.com from $(hostname):"
+if ! python -c "import urllib.request; urllib.request.urlopen('$API_URL/models', timeout=15)" 2>/tmp/net_err_$$; then
+  if ! grep -q "HTTP Error 40[13]" /tmp/net_err_$$; then   # 401/403 = reachable, just no key sent
+    echo "ERROR: cannot reach $API_URL from $(hostname):"
     cat /tmp/net_err_$$
     rm -f /tmp/net_err_$$
     exit 1
@@ -135,15 +144,24 @@ rm -f /tmp/net_err_$$
 # Check the key and the model once (free: GET /v1/models/<model>), so a wrong key or model
 # name stops the job here instead of failing in every category
 echo "API key from: $KEY_SOURCE"
-CHECK=$(python - "$MODEL_NAME" <<'PYEOF'
-import os, sys, urllib.request, urllib.error
-req = urllib.request.Request("https://api.openai.com/v1/models/" + sys.argv[1],
-                             headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]})
+CHECK=$(python - "$MODEL_NAME" "$API_URL" <<'PYEOF'
+import json, os, sys, urllib.request, urllib.error
+model, base = sys.argv[1], sys.argv[2]
+headers = {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]}
+def get(url):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20)
 try:
-    urllib.request.urlopen(req, timeout=20)
+    get(f"{base}/models/{model}")
     print("ok")
 except urllib.error.HTTPError as e:
-    print(e.code)
+    if e.code in (403, 404, 405):   # a proxy that does not allow that route (e.g. LiteLLM): look in the list
+        try:
+            names = [m.get("id") for m in json.load(get(f"{base}/models")).get("data", [])]
+            print("ok" if model in names else "404 " + ", ".join(sorted(n for n in names if n)[:40]))
+        except Exception as e2:
+            print(f"error {e2}")
+    else:
+        print(e.code)
 except Exception as e:
     print(f"error {e}")
 PYEOF
@@ -154,7 +172,8 @@ case "$CHECK" in
        echo "  If that is the shell variable, run 'unset OPENAI_API_KEY' and resubmit to use ~/.openai_api_key;"
        echo "  otherwise put a valid key in ~/.openai_api_key."
        exit 1;;
-  404) echo "ERROR: model '$MODEL_NAME' is not available for this key (404). Check the name."
+  404*) echo "ERROR: model '$MODEL_NAME' is not available for this key at $API_URL. Check the name."
+       [ "${CHECK#404 }" != "$CHECK" ] && echo "  Available: ${CHECK#404 }"
        exit 1;;
   *)   echo "ERROR: API check failed: $CHECK"
        exit 1;;

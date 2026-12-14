@@ -39,6 +39,13 @@ set -u
 #
 # Optional settings, set on the command line:
 #   CONCURRENCY=16 MAX_OUTPUT_TOKENS=4000 TEMPERATURE=0 sbatch evaluation/component/run_openai_inference.sh ...
+#   API_URL=https://llmproxy.uva.nl/v1   another OpenAI-compatible API (e.g. a LiteLLM proxy
+#                                        serving Claude); uses chat completions, and the key in
+#                                        OPENAI_API_KEY or ~/.openai_api_key is that API's key
+#   REASONING_EFFORT=low|medium|high     for reasoning models; raise MAX_OUTPUT_TOKENS (16000)
+#
+#   API_URL=https://llmproxy.uva.nl/v1 REASONING_EFFORT=low MAX_OUTPUT_TOKENS=16000 CONCURRENCY=8 \
+#       sbatch evaluation/component/run_openai_inference.sh eval_inputs predictions/<model> <model>
 # -------------------------
 
 INPUT_DIR=${1:-}
@@ -85,6 +92,15 @@ export MODEL="$MODEL_NAME"
 export CONCURRENCY=${CONCURRENCY:-16}
 export MAX_OUTPUT_TOKENS=${MAX_OUTPUT_TOKENS:-4000}
 export MAX_RETRIES=${MAX_RETRIES:-5}
+export REASONING_EFFORT=${REASONING_EFFORT:-}
+if [ -n "${API_URL:-}" ]; then
+  API_URL=${API_URL%/}
+  export OPENAI_BASE_URL="$API_URL"
+  export ENDPOINT=chat
+else
+  API_URL=https://api.openai.com/v1
+  export ENDPOINT=${ENDPOINT:-responses}
+fi
 TEMPERATURE=${TEMPERATURE:-0}
 if [ "$JSON_MODE" != "0" ] && [ "$JSON_MODE" != "1" ]; then
   echo "ERROR: the 5th argument (json) must be 1 or 0, got '$JSON_MODE'"
@@ -94,13 +110,13 @@ JSON_FLAG=""
 [ "$JSON_MODE" = "1" ] && JSON_FLAG="--json"
 
 echo "Starting OpenAI inference at $(date)"
-echo "model=$MODEL concurrency=$CONCURRENCY max_output_tokens=$MAX_OUTPUT_TOKENS temperature=$TEMPERATURE json=$JSON_MODE id_field=$ID_FIELD"
+echo "model=$MODEL api=$API_URL endpoint=$ENDPOINT reasoning_effort=${REASONING_EFFORT:-none} concurrency=$CONCURRENCY max_output_tokens=$MAX_OUTPUT_TOKENS temperature=$TEMPERATURE json=$JSON_MODE id_field=$ID_FIELD"
 
 # Fail fast if this node cannot reach the API (some clusters block outbound traffic
 # from compute nodes)
-if ! python -c "import urllib.request; urllib.request.urlopen('https://api.openai.com/v1/models', timeout=15)" 2>/tmp/net_err_$$; then
-  if ! grep -q "HTTP Error 401" /tmp/net_err_$$; then   # 401 = reachable, just no key sent
-    echo "ERROR: cannot reach api.openai.com from $(hostname):"
+if ! python -c "import urllib.request; urllib.request.urlopen('$API_URL/models', timeout=15)" 2>/tmp/net_err_$$; then
+  if ! grep -q "HTTP Error 40[13]" /tmp/net_err_$$; then   # 401/403 = reachable, just no key sent
+    echo "ERROR: cannot reach $API_URL from $(hostname):"
     cat /tmp/net_err_$$
     exit 1
   fi

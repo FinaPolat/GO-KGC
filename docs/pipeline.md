@@ -467,6 +467,24 @@ How `--api openai` works:
 The job evaluates its output itself; to score a run by hand, use `evaluate.py --run_dir
 kg_out_openai/test/gpt-4.1` as for any run (see [Evaluation](#evaluation)).
 
+**Another OpenAI-compatible API** (e.g. a university LiteLLM proxy serving Claude or Gemini):
+set `API_URL` to its base URL and put that API's key in `OPENAI_API_KEY`. List the model
+names it offers first:
+
+```bash
+export OPENAI_API_KEY=$(tr -d '[:space:]' < ~/.uva_llmproxy_key)
+curl -s https://llmproxy.uva.nl/v1/models -H "Authorization: Bearer $OPENAI_API_KEY" | python -m json.tool
+API_URL=https://llmproxy.uva.nl/v1 REASONING_EFFORT=low MAX_TOKENS=16000 CONCURRENCY=8 \
+    sbatch scripts/slurm/run_gokgc_openai.sh data/go-kgc/documents/test kg_out_api/test/<model>_low <model>
+```
+
+The proxy turns `reasoning_effort` into the provider's own setting (for Claude, extended
+thinking). Claude refuses `temperature` 0 while thinking; the request is then sent again
+without it and the model's own temperature applies (`parameters_dropped` in
+`report.json`). A proxy without `GET /v1/models/<model>` is checked against its model list.
+For the level-1 evaluation, `evaluation/component/run_openai_inference.sh` takes the same
+`API_URL` and `REASONING_EFFORT` (with `MAX_OUTPUT_TOKENS`).
+
 ### All categories
 
 `--split` runs every category of a split in one job: it checks the server once, then

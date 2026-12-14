@@ -37,12 +37,21 @@ class _Fatal(Exception):
 
 def check_openai(url, model, api_key, timeout=20):
     """Before any request: is the API reachable, the key valid and the model known?
-    GET <base>/models/<model> costs nothing. Returns None if fine, else a message."""
+    GET <base>/models/<model> costs nothing; a proxy without that route (e.g. LiteLLM) is
+    asked for the whole list, GET <base>/models (LiteLLM refuses that route to user keys with 403). Returns None if fine, else a message."""
     import requests
     base = url.rsplit("/chat/completions", 1)[0]
+    headers = {"Authorization": f"Bearer {api_key}"}
     try:
-        r = requests.get(f"{base}/models/{model}", headers={"Authorization": f"Bearer {api_key}"},
-                         timeout=timeout)
+        r = requests.get(f"{base}/models/{model}", headers=headers, timeout=timeout)
+        if r.status_code in (403, 404, 405):
+            listing = requests.get(f"{base}/models", headers=headers, timeout=timeout)
+            if listing.status_code == 200:
+                names = [m.get("id") for m in listing.json().get("data", [])]
+                if model in names:
+                    return None
+                return (f"model {model!r} is not offered for this key; available: "
+                        f"{', '.join(sorted(n for n in names if n)[:40])}")
     except Exception as e:
         return f"cannot reach {base} from this machine ({e.__class__.__name__}: {e})"
     if r.status_code == 401:
@@ -188,6 +197,10 @@ class LLMClient:
         payload_keys = {"temperature", "reasoning_effort"}
         if param in payload_keys and "support" in msg:
             return param
+        # Claude through a LiteLLM proxy: "temperature may only be set to 1 when thinking is
+        # enabled" (no "param" field), so the model's own temperature applies
+        if param is None and "temperature" in msg and self.reasoning_effort:
+            return "temperature"
         return None
 
     async def _fetch(self, session, messages, headers):
@@ -211,7 +224,15 @@ class LLMClient:
                         ra = resp.headers.get("Retry-After")
                         wait = float(ra) if ra and ra.replace(".", "", 1).isdigit() else None
                         raise RuntimeError(msg)
-                    choice = (await resp.json(content_type=None))["choices"][0]   # any Content-Type
+                    data = await resp.json(content_type=None)                     # any Content-Type
+                    usage = data.get("usage") or {}
+                    if self.api == "openai" and usage:     # tokens billed, for the cost of a run
+                        self.stats["input_tokens"] = self.stats.get("input_tokens", 0) + (usage.get("prompt_tokens") or 0)
+                        self.stats["output_tokens"] = self.stats.get("output_tokens", 0) + (usage.get("completion_tokens") or 0)
+                        r = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
+                        if r:
+                            self.stats["reasoning_tokens"] = self.stats.get("reasoning_tokens", 0) + r
+                    choice = data["choices"][0]
                     return choice["message"].get("content") or "", choice.get("finish_reason")
             except _Fatal as e:
                 self._error(str(e))
