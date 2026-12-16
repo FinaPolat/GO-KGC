@@ -710,7 +710,7 @@ def build_ui(default_quant=f"8B:{DEFAULT_QUANT}", default_model="", default_url=
                                     "the GO-KGC pipeline: give documents and the ontology they should follow.")
                         doc_files = gr.File(label="Documents (.txt, .md)", file_count="multiple", file_types=[".txt", ".md"])
                         pasted = gr.Textbox(label="…or paste a text", lines=3)
-                        onto_files = gr.File(label="Ontology (one ontology, with its constraints file if any)",
+                        onto_files = gr.File(label="Ontology (one ontology, with its classes and relations file if any)",
                                              file_count="multiple", file_types=ONTOLOGY_TYPES)
                         dict_file = gr.File(label="Candidate dictionary (optional)", file_count="single",
                                             file_types=[".json", ".jsonl"])
