@@ -1,7 +1,7 @@
 # GO-KGC
 
-**Grounded, Ontology-based Knowledge Graph Construction with Large and Small, locally deployable
-Language Models.**
+A family of finetuned models for **G**rounded, **O**ntology-based **K**nowledge **G**raph
+**C**onstruction, with entities linked.
 
 GO-KGC builds an RDF knowledge graph from text under a given ontology, using fine-tuned
 Qwen3 models (8B, 14B or 32B) that run locally, on a GPU server or, quantized to 4 bits, on a laptop
