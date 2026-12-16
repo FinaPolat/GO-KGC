@@ -3,6 +3,8 @@
 A family of finetuned models for **G**rounded, **O**ntology-based **K**nowledge **G**raph
 **C**onstruction, with entities linked.
 
+🤗 **Models and dataset:** [GO-KGC collection on Hugging Face](https://huggingface.co/collections/indelab/go-kgc)
+
 GO-KGC builds an RDF knowledge graph from text under a given ontology, using fine-tuned
 Qwen3 models (8B, 14B or 32B) that run locally, on a GPU server or, quantized to 4 bits, on a laptop
 without a GPU. **To try it on your own computer, go to the [Quick start](#quick-start-about-15-minutes).**

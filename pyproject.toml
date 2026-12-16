@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "go-kgc"
 version = "0.1.0"
-description = "Grounded, ontology-based knowledge graph construction with small, locally deployable language models"
+description = "A family of finetuned models for Grounded, Ontology-based Knowledge Graph Construction, with entities linked"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -19,6 +19,7 @@ dependencies = [
     "numpy",
     "nltk>=3.9",
     "pyyaml",
+    "gradio",
 ]
 
 # The core package needs no GPU, PyTorch or vLLM: it talks to a model server over HTTP
