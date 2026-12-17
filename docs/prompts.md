@@ -1,77 +1,100 @@
-# Changing the prompts
+# GO-KGC prompts
 
-The model is trained on exact prompts, and the pipeline sends it the same prompts. A
-change to the templates therefore means: new prompt files, a model trained on them, and
-the pipeline building the same new prompts.
+This page gives condensed versions of the three prompts used in GO-KGC, for reading. The full prompts are built by the scripts named under each heading; those scripts are the source of truth.
 
-## Where the prompts are
+- **Extraction** and **entity linking** are the two tasks of the GO-KGC models (paper, Sect. 4). Both prompts are zero-shot.
+- **Anchor annotation** is the prompt given to GPT-6-luna to place the anchor spans when building the GO-KGC dataset (paper, Sect. 3).
 
-| File | Contents | Used for |
-|---|---|---|
-| `go_kgc/prompts.py` | `SYSTEM_PROMPT`, `EXTRACTION_TEMPLATE`, `LINKING_TEMPLATE`, the candidate format | the pipeline and the apps |
-| `go_kgc/schema_verbalizer.py` | the ontology as text in the extraction prompt | both (one copy) |
-| `dataset_construction/5_extraction_prompts/compile_extraction_prompts.py` | its own copy of `SYSTEM_PROMPT` and the extraction template | the training and evaluation prompt files |
-| `dataset_construction/6_linking/compile_linking_prompts.py` | its own copy of `SYSTEM_PROMPT` and the linking template | the same, for linking |
+Both model tasks share a one-sentence system prompt:
 
-The templates use `string.Template` placeholders (extraction: `$text`, `$schema_block`; linking:
-`$text`, `$anchor_text`, `$mention`, `$entity_type`, `$candidates`);
-keep them when editing. `tests/test_prompts.py` checks that the copies agree and that the
-pipeline builds exactly the training prompts.
-
-## Steps
-
-**1. Edit the templates** in all three files the same way, then check:
-
-```bash
-python tests/test_prompts.py --data build/full/dev_full.jsonl
+```text
+You are a knowledge graph construction assistant, expert in ontology-based information extraction, entity and relation recognition, coreference resolution, relation canonicalization, hierarchical type prediction, and entity linking. Use your expertise and follow the user instructions to complete the task and satisfy the output requirements.
 ```
 
-It must say `PASS`: the pipeline then builds exactly the prompts the model will be trained on.
+Variables marked with `$` (model prompts) or `{}` (annotation prompt) are filled in by the scripts.
 
-**2. Rebuild the prompt files** into a folder of their own; the release's files stay as they
-are. This needs the dataset in `data/go-kgc/` and the rebuild in `build/` (once:
-`python dataset_construction/7_release/assemble_release.py --release data/go-kgc --dbpedia data/dbo.ttl --out build/release`):
+## 1. Extraction
 
-```bash
-bash scripts/rebuild_prompts.sh build/prompts/v2
+Full prompt: `go_kgc/prompts.py`
+
+```text
+Extract a knowledge graph from the input text according to the provided ontology schema.
+
+## ANCHORS
+List every "entity", "relation" and "literal" mention; anchor_text must reproduce the source text exactly. Sweep the whole text first, then extract triplets from that list.
+
+## COREFERENCE
+Resolve pronouns, aliases and abbreviations to a clearly supported antecedent; do not create a separate entity for another expression of the same thing.
+
+## RELATIONS
+A relation anchor is the exact surface expression of an ontology relation (may be multi-word). Map it to a canonical relation; reverse subject and object if the text expresses the relation in the opposite direction.
+
+## COMPLETENESS
+One triplet per stated relation, including coordinated or shared arguments.
+
+## GROUNDING
+Ground every subject and object in an anchor. subject/object is the canonical value and may differ from the anchor (capitalization, literal normalization). Anchor type and ontology type are independent.
+
+## TYPES
+Use the hierarchy to choose the most specific type the text supports, not a merely plausible subtype.
+
+## VALIDITY
+Omit any triplet without grounded elements, a canonical relation and valid types. Extract only what the text explicitly or unambiguously supports.
+
+## OUTPUT
+Return ONLY valid JSON:
+{"anchors": [{"anchor_text": str, "anchor_type": str}],
+ "triplets": [{"subject_grounding": {...}, "subject": str, "subject_type": str,
+               "relation_grounding": {...}, "relation": str,
+               "object_grounding": {...}, "object": str, "object_type": str}]}
+
+Input text: $text
+Ontology schema: $schema_block
+Output:
 ```
 
-It writes `extraction/{train,dev,test}.jsonl` and `linking/{train,dev,test}.jsonl` with the
-samples `train_sampled.jsonl` (3,000) and `dev_sampled.jsonl` (500), in the layout of the
-dataset's `prompts/` folder, and lists which files changed compared with the release. With
-unchanged templates, every file equals the release's byte for byte (checked).
+## 2. Entity linking
 
-**3. Train** on them (`docs/training.md`):
+Full prompt: `go_kgc/prompts.py`
 
-```bash
-sbatch --export=ALL,PROMPT_DIR=build/prompts/v2,RUN_NAME=Qwen3-8B-GO-KGC-sft-joint-prompts-v2 training/run_sft.sh
+```text
+Entity linking: decide which Wikipedia entity a marked mention in a text refers to.
+
+## INPUT
+The text with the mention marked [[ ... ]]; the mention as written and the entity it refers to (they differ for pronouns); its types (several joined by " / "); candidates with Wikipedia page ID, title and short description.
+
+## DECISION
+Use the text, the entity name and the type. Check qualifiers in parentheses, e.g. "Labour Party (Argentina)"; prefer the candidate that fits the role, place, time or domain. If none is the entity, answer "None of the candidates"; never choose a candidate that is only related to it or merely shares its name.
+
+## OUTPUT
+Exactly the page ID (digits only) or: None of the candidates. No other text.
+
+Text: $text
+Mention as written: $anchor_text   Refers to: $mention   Entity type: $entity_type
+Candidates: $candidates
+Answer:
 ```
 
-**4. Evaluate** with the new test prompts for the components, and the pipeline as usual
-(it builds the new prompts itself):
+## 3. Anchor annotation (dataset construction)
 
-```bash
-mkdir -p eval_inputs_v2
-ln -sf ../build/prompts/v2/extraction/test.jsonl eval_inputs_v2/test_extraction.jsonl
-ln -sf ../build/prompts/v2/linking/test.jsonl    eval_inputs_v2/test_linking.jsonl
-M=Qwen3-8B-GO-KGC-sft-joint-prompts-v2-epoch1
-S=$(sbatch --parsable -t 02:30:00 serving/vllm/serve_vllm.sh FinaPolat/$M)
-sbatch -t 02:00:00 --dependency=after:$S evaluation/component/batch_client_inference.sh \
-    eval_inputs_v2 predictions/$M server_registry/server_info_$S.json
-sbatch -t 02:00:00 --dependency=after:$S scripts/slurm/run_gokgc.sh --split data/go-kgc/documents/test \
-    server_registry/server_info_$S.json kg_out/test_$M -- --config configs/pipeline/go-kgc.yaml
+Full prompt: `dataset_construction/4_anchors/build_anchor_prompts.py`
+
+```text
+Given a sentence, class and relation descriptions, and a JSON skeleton of KG triples, annotate the exact textual spans expressing each triple component. Replace every "annotate_here" value; do NOT change any other value, key or the structure.
+
+## ANCHOR_TEXT
+The exact substring of the sentence. Entities: the shortest unambiguous span, without leading articles; it may differ from the KG label ("American" for "United States"). Relations: the minimal predicate phrase, without subject and object words; the sentence order may reverse the triple. Split relations: join the pieces with " ... ". Implicit relations: the minimal cue, e.g. the "(" of a parenthetical, the comma of an apposition, "'s", or a modifier ("Italian" in "the Italian film").
+
+## OCCURRENCE
+The 1-based index of the intended case-sensitive, whole-word match ("in" does not occur in "Washington"); for short anchors, the one next to the subject or object it connects; for split relations, the first piece.
+
+## CONSISTENCY
+The same mention gets the same anchor_text and occurrence in every triple.
+
+Sentence: {text}
+Class and Relation Descriptions: {descriptions}
+Triplets Skeleton: {skeleton}
+
+Before responding, verify that no "annotate_here" remains, nothing else changed, every anchor_text appears verbatim and every occurrence is correct.
+Return ONLY the completed JSON object.
 ```
-
-Score them as in [reproducing.md](reproducing.md#2-evaluation), with `--linking_gold build/prompts/v2/linking/test.jsonl`.
-
-## Keep in mind
-
-- **The released models expect the original prompts.** `go_kgc/prompts.py` is used by the
-  pipeline and the apps for every model, so with changed templates the released models get
-  prompts they were not trained on, which lowers their scores. Keep the changed version on a
-  branch of its own, or restore the original templates before running the released models.
-- **The answer formats are part of the prompts.** If a template asks for a different JSON
-  shape or linking answer, `training/parsing.py` (sanity check) and `evaluation/evaluate.py`
-  must read it too.
-- **Extraction and linking are independent.** A change to one template only changes that
-  task's files; `rebuild_prompts.sh` lists which files differ.
