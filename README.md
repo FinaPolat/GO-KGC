@@ -4,6 +4,7 @@ A family of finetuned models for **G**rounded, **O**ntology-based **K**nowledge 
 **C**onstruction, with entities linked.
 
 🤗 **Models and dataset:** [GO-KGC collection on Hugging Face](https://huggingface.co/collections/indelab/go-kgc)
+
 **Paper:** https://arxiv.org/abs/2612.31092, submitted to the ESWC 2027 Resources Track.
 
 GO-KGC builds an RDF knowledge graph from text under a given ontology, using fine-tuned
